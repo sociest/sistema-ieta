@@ -89,11 +89,86 @@ class AutoresPersonasSeeder extends Seeder
             }
         }
 
+        $this->limpiarAutoresDuplicados();
+
         Model::reguard();
 
         if (DB::getDriverName() === 'pgsql') {
             DB::statement("SELECT setval(pg_get_serial_sequence('personas', 'id'), COALESCE(MAX(id), 1)) FROM personas;");
             DB::statement("SELECT setval(pg_get_serial_sequence('cms_autores', 'id'), COALESCE(MAX(id), 1)) FROM cms_autores;");
+        }
+    }
+
+    /**
+     * Fusiona y elimina registros duplicados heredados de importaciones previas,
+     * conservando siempre el registro con fotografía y nombre completo.
+     */
+    private function limpiarAutoresDuplicados(): void
+    {
+        $dupMap = [
+            57 => 18, 187 => 18, 227 => 18,
+            58 => 26, 191 => 26, 195 => 26, 231 => 26, 241 => 26,
+            173 => 48,
+            174 => 54,
+            175 => 13,
+            177 => 24,
+            178 => 21, 185 => 21, 197 => 21, 198 => 21, 200 => 21, 201 => 21, 206 => 21,
+            209 => 21, 212 => 21, 214 => 21, 221 => 21, 230 => 21, 236 => 21, 240 => 21,
+            179 => 22, 211 => 22, 215 => 22, 223 => 22, 238 => 22,
+            182 => 27, 218 => 27,
+            183 => 53, 219 => 53,
+            184 => 181, 205 => 181, 217 => 181, 220 => 181, 226 => 181,
+            186 => 36, 199 => 36, 202 => 36, 210 => 36, 222 => 36, 237 => 36,
+            190 => 19, 229 => 19,
+            193 => 55, 208 => 55, 233 => 55, 235 => 55,
+            194 => 51, 213 => 51, 239 => 51, 243 => 51,
+            196 => 46, 242 => 46,
+            203 => 180, 216 => 180, 225 => 180,
+            207 => 50, 232 => 50,
+            224 => 32,
+            228 => 188,
+            234 => 192,
+        ];
+
+        foreach ($dupMap as $dupId => $keepId) {
+            $dup = Autor::withTrashed()->find($dupId);
+            if (! $dup || ! Autor::withTrashed()->where('id', $keepId)->exists()) {
+                continue;
+            }
+
+            foreach (DB::table('cms_autor_especialidad')->where('autor_id', $dupId)->pluck('especialidad_id') as $espId) {
+                DB::table('cms_autor_especialidad')->insertOrIgnore([
+                    'autor_id' => $keepId,
+                    'especialidad_id' => $espId,
+                ]);
+            }
+            DB::table('cms_autor_especialidad')->where('autor_id', $dupId)->delete();
+
+            foreach (DB::table('articulo_autor')->where('autor_id', $dupId)->get() as $ar) {
+                DB::table('articulo_autor')->insertOrIgnore([
+                    'articulo_id' => $ar->articulo_id,
+                    'autor_id' => $keepId,
+                    'tipo_participaciones_id' => $ar->tipo_participaciones_id,
+                ]);
+            }
+            DB::table('articulo_autor')->where('autor_id', $dupId)->delete();
+
+            DB::table('memorias_investigaciones')->where('autor_id', $dupId)->update(['autor_id' => $keepId]);
+
+            $personaId = $dup->persona_id;
+            $dup->forceDelete();
+
+            if ($personaId) {
+                $inUse = DB::table('cms_autores')->where('persona_id', $personaId)->exists()
+                    || DB::table('personal')->where('persona_id', $personaId)->exists()
+                    || DB::table('cms_comite_editoriales')->where('persona_id', $personaId)->exists()
+                    || DB::table('cms_noticias')->where('persona_id', $personaId)->exists()
+                    || DB::table('cms_cursos')->where('docente_id', $personaId)->exists();
+
+                if (! $inUse) {
+                    Persona::withTrashed()->where('id', $personaId)->forceDelete();
+                }
+            }
         }
     }
 }
