@@ -62,9 +62,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA)",
-        "ev_fecha_publicacion": "2024-10-30",
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1WTDsRbGEbFlH2CuPdsmm7MjXVyrmETtQ/view"
+        "ev_fecha_publicacion": "2024-10-30T00:00:00.000000Z",
+        "ev_enlace_url": "https://drive.google.com/file/d/1WTDsRbGEbFlH2CuPdsmm7MjXVyrmETtQ/view",
+        "ev_vistas": 0
     },
     {
         "id": 3,
@@ -115,9 +118,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": "2024-04-01",
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1B2K34Qk8jMDCA0eBJfXaIXvIjXV9LhxD/view?pli=1"
+        "ev_fecha_publicacion": "2024-04-01T00:00:00.000000Z",
+        "ev_enlace_url": "https://drive.google.com/file/d/1B2K34Qk8jMDCA0eBJfXaIXvIjXV9LhxD/view?pli=1",
+        "ev_vistas": 0
     },
     {
         "id": 4,
@@ -168,9 +174,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1dTaa9SCipSupz6UG_B-L6OwRgvTFGION/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/1dTaa9SCipSupz6UG_B-L6OwRgvTFGION/view",
+        "ev_vistas": 0
     },
     {
         "id": 5,
@@ -182,7 +191,7 @@
         "ev_slug": "varianza-n-1-noviembre-2001",
         "ev_issn_ver_impresa": null,
         "ev_issn_ver_electronica": null,
-        "ev_num_art_originales": null,
+        "ev_num_art_originales": 9,
         "ev_notas_cientificas": null,
         "ev_num_paginas": null,
         "ev_doi": null,
@@ -242,9 +251,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1LLReOB_4HkgobuhBs20P6q65IzdBjMNx/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/1LLReOB_4HkgobuhBs20P6q65IzdBjMNx/view",
+        "ev_vistas": 0
     },
     {
         "id": 6,
@@ -256,7 +268,7 @@
         "ev_slug": "varianza-n-2-noviembre-2002",
         "ev_issn_ver_impresa": null,
         "ev_issn_ver_electronica": null,
-        "ev_num_art_originales": null,
+        "ev_num_art_originales": 13,
         "ev_notas_cientificas": null,
         "ev_num_paginas": null,
         "ev_doi": null,
@@ -316,9 +328,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1lrQcDlkSfuozijGLx_nYBZrJlo9og2eX/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/1lrQcDlkSfuozijGLx_nYBZrJlo9og2eX/view",
+        "ev_vistas": 0
     },
     {
         "id": 7,
@@ -330,7 +345,7 @@
         "ev_slug": "varianza-n-3-diciembre-2003",
         "ev_issn_ver_impresa": null,
         "ev_issn_ver_electronica": null,
-        "ev_num_art_originales": null,
+        "ev_num_art_originales": 9,
         "ev_notas_cientificas": null,
         "ev_num_paginas": null,
         "ev_doi": null,
@@ -376,9 +391,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/19FNHfNBlj410zt-XXmLuz9T6FBoY0gwP/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/19FNHfNBlj410zt-XXmLuz9T6FBoY0gwP/view",
+        "ev_vistas": 0
     },
     {
         "id": 8,
@@ -390,7 +408,7 @@
         "ev_slug": "varianza-n-4-octubre-2005",
         "ev_issn_ver_impresa": null,
         "ev_issn_ver_electronica": null,
-        "ev_num_art_originales": null,
+        "ev_num_art_originales": 9,
         "ev_notas_cientificas": null,
         "ev_num_paginas": null,
         "ev_doi": null,
@@ -436,9 +454,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/14kzCQb3YEOfzYLBM5ZNfUOlZwUk0umgk/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/14kzCQb3YEOfzYLBM5ZNfUOlZwUk0umgk/view",
+        "ev_vistas": 0
     },
     {
         "id": 9,
@@ -450,7 +471,7 @@
         "ev_slug": "varianza-n-5-octubre-2006",
         "ev_issn_ver_impresa": null,
         "ev_issn_ver_electronica": null,
-        "ev_num_art_originales": null,
+        "ev_num_art_originales": 9,
         "ev_notas_cientificas": null,
         "ev_num_paginas": null,
         "ev_doi": null,
@@ -489,9 +510,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1m24FpEWSQc2-W16An4wwzJK8xBCFoAQi/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/1m24FpEWSQc2-W16An4wwzJK8xBCFoAQi/view",
+        "ev_vistas": 0
     },
     {
         "id": 10,
@@ -503,7 +527,7 @@
         "ev_slug": "varianza-n-6-noviembre-2007",
         "ev_issn_ver_impresa": null,
         "ev_issn_ver_electronica": null,
-        "ev_num_art_originales": null,
+        "ev_num_art_originales": 7,
         "ev_notas_cientificas": null,
         "ev_num_paginas": null,
         "ev_doi": null,
@@ -511,9 +535,12 @@
             "blocks": []
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1uUy8EGh5Mf00cCpRei6TAxp3TEojT8Mf/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/1uUy8EGh5Mf00cCpRei6TAxp3TEojT8Mf/view",
+        "ev_vistas": 0
     },
     {
         "id": 11,
@@ -525,7 +552,7 @@
         "ev_slug": "varianza-n-7-noviembre-2010",
         "ev_issn_ver_impresa": null,
         "ev_issn_ver_electronica": null,
-        "ev_num_art_originales": null,
+        "ev_num_art_originales": 5,
         "ev_notas_cientificas": null,
         "ev_num_paginas": null,
         "ev_doi": null,
@@ -564,9 +591,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1kAwMJLbkRSTvEcreoMRtlj9blvzAlvR9/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/1kAwMJLbkRSTvEcreoMRtlj9blvzAlvR9/view",
+        "ev_vistas": 0
     },
     {
         "id": 12,
@@ -578,7 +608,7 @@
         "ev_slug": "varianza-n-8-noviembre-2011",
         "ev_issn_ver_impresa": null,
         "ev_issn_ver_electronica": null,
-        "ev_num_art_originales": null,
+        "ev_num_art_originales": 7,
         "ev_notas_cientificas": null,
         "ev_num_paginas": null,
         "ev_doi": null,
@@ -624,9 +654,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1DVCyORiqq0bsvmblVm1Sz_MnKvNCcxBy/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/1DVCyORiqq0bsvmblVm1Sz_MnKvNCcxBy/view",
+        "ev_vistas": 0
     },
     {
         "id": 13,
@@ -638,7 +671,7 @@
         "ev_slug": "varianza-n-9-noviembre-2012",
         "ev_issn_ver_impresa": null,
         "ev_issn_ver_electronica": null,
-        "ev_num_art_originales": null,
+        "ev_num_art_originales": 9,
         "ev_notas_cientificas": null,
         "ev_num_paginas": null,
         "ev_doi": null,
@@ -684,9 +717,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1ZL_UYpQBtHn516mvYQrz6g_-tIgKjgWC/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/1ZL_UYpQBtHn516mvYQrz6g_-tIgKjgWC/view",
+        "ev_vistas": 0
     },
     {
         "id": 14,
@@ -698,7 +734,7 @@
         "ev_slug": "varianza-n-10-noviembre-2013",
         "ev_issn_ver_impresa": null,
         "ev_issn_ver_electronica": null,
-        "ev_num_art_originales": null,
+        "ev_num_art_originales": 6,
         "ev_notas_cientificas": null,
         "ev_num_paginas": null,
         "ev_doi": null,
@@ -751,9 +787,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1hdVIi55kD3RRkEyxeiYp3qpCS-rgg3vt/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/1hdVIi55kD3RRkEyxeiYp3qpCS-rgg3vt/view",
+        "ev_vistas": 0
     },
     {
         "id": 15,
@@ -765,7 +804,7 @@
         "ev_slug": "varianza-n-11-febrero-2015",
         "ev_issn_ver_impresa": null,
         "ev_issn_ver_electronica": null,
-        "ev_num_art_originales": null,
+        "ev_num_art_originales": 12,
         "ev_notas_cientificas": null,
         "ev_num_paginas": null,
         "ev_doi": null,
@@ -804,9 +843,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1A7doiUworj-EuCbgEL-PHauMoDMMz7zj/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/1A7doiUworj-EuCbgEL-PHauMoDMMz7zj/view",
+        "ev_vistas": 0
     },
     {
         "id": 16,
@@ -818,7 +860,7 @@
         "ev_slug": "varianza-n-12-septiembre-2016",
         "ev_issn_ver_impresa": null,
         "ev_issn_ver_electronica": null,
-        "ev_num_art_originales": null,
+        "ev_num_art_originales": 10,
         "ev_notas_cientificas": null,
         "ev_num_paginas": null,
         "ev_doi": null,
@@ -864,9 +906,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1v_ahbqjmARTrHPMKNPb18CodSCNnYKeS/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/1v_ahbqjmARTrHPMKNPb18CodSCNnYKeS/view",
+        "ev_vistas": 0
     },
     {
         "id": 17,
@@ -878,7 +923,7 @@
         "ev_slug": "varianza-n-13-septiembre-2017",
         "ev_issn_ver_impresa": null,
         "ev_issn_ver_electronica": null,
-        "ev_num_art_originales": null,
+        "ev_num_art_originales": 9,
         "ev_notas_cientificas": null,
         "ev_num_paginas": null,
         "ev_doi": null,
@@ -931,9 +976,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1My89YFlsttSCC64HwyXrhDdhx5SloOId/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/1My89YFlsttSCC64HwyXrhDdhx5SloOId/view",
+        "ev_vistas": 0
     },
     {
         "id": 18,
@@ -945,7 +993,7 @@
         "ev_slug": "varianza-n-14-diciembre-2017",
         "ev_issn_ver_impresa": null,
         "ev_issn_ver_electronica": null,
-        "ev_num_art_originales": null,
+        "ev_num_art_originales": 7,
         "ev_notas_cientificas": null,
         "ev_num_paginas": null,
         "ev_doi": null,
@@ -984,9 +1032,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/145_aKG-RXVlXKGHxoUnRJaUTFy0g9tgm/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/145_aKG-RXVlXKGHxoUnRJaUTFy0g9tgm/view",
+        "ev_vistas": 0
     },
     {
         "id": 19,
@@ -998,7 +1049,7 @@
         "ev_slug": "varianza-n-15-noviembre-2018",
         "ev_issn_ver_impresa": null,
         "ev_issn_ver_electronica": null,
-        "ev_num_art_originales": null,
+        "ev_num_art_originales": 8,
         "ev_notas_cientificas": null,
         "ev_num_paginas": null,
         "ev_doi": null,
@@ -1044,9 +1095,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1lHwjwKaoX2GZy6aYz7QoWctNB87aJkUs/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/1lHwjwKaoX2GZy6aYz7QoWctNB87aJkUs/view",
+        "ev_vistas": 0
     },
     {
         "id": 20,
@@ -1058,7 +1112,7 @@
         "ev_slug": "varianza-n-16-octubre-2019",
         "ev_issn_ver_impresa": null,
         "ev_issn_ver_electronica": null,
-        "ev_num_art_originales": null,
+        "ev_num_art_originales": 8,
         "ev_notas_cientificas": null,
         "ev_num_paginas": null,
         "ev_doi": null,
@@ -1104,9 +1158,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1RbtEvQdQJns1wAnlAqeRp49MnFCxlucg/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/1RbtEvQdQJns1wAnlAqeRp49MnFCxlucg/view",
+        "ev_vistas": 0
     },
     {
         "id": 21,
@@ -1118,7 +1175,7 @@
         "ev_slug": "varianza-n-17-noviembre-2020",
         "ev_issn_ver_impresa": null,
         "ev_issn_ver_electronica": null,
-        "ev_num_art_originales": null,
+        "ev_num_art_originales": 7,
         "ev_notas_cientificas": null,
         "ev_num_paginas": null,
         "ev_doi": null,
@@ -1150,9 +1207,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1w9Q-Xv2IGuObqUrlxyDwR2956m0jrBIX/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/1w9Q-Xv2IGuObqUrlxyDwR2956m0jrBIX/view",
+        "ev_vistas": 0
     },
     {
         "id": 22,
@@ -1224,9 +1284,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1lDzdNUQlg1A68UFVed96Fp3W1V9fCVTS/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/1lDzdNUQlg1A68UFVed96Fp3W1V9fCVTS/view",
+        "ev_vistas": 0
     },
     {
         "id": 23,
@@ -1263,9 +1326,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1G6i-npIGFdYgSzRd0P5JP57jIhuYtVoc/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/1G6i-npIGFdYgSzRd0P5JP57jIhuYtVoc/view",
+        "ev_vistas": 0
     },
     {
         "id": 24,
@@ -1309,9 +1375,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1Bw2oPRHInoiYtj2524ygRuAr630mV0te/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/1Bw2oPRHInoiYtj2524ygRuAr630mV0te/view",
+        "ev_vistas": 0
     },
     {
         "id": 25,
@@ -1355,9 +1424,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": null,
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": "https://drive.google.com/file/d/1UEX36iomry4_0NDEBYmS3vg2rHI5C0ei/view"
+        "ev_fecha_publicacion": null,
+        "ev_enlace_url": "https://drive.google.com/file/d/1UEX36iomry4_0NDEBYmS3vg2rHI5C0ei/view",
+        "ev_vistas": 0
     },
     {
         "id": 26,
@@ -1415,9 +1487,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": "2025-04-01",
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": null
+        "ev_fecha_publicacion": "2025-04-01T00:00:00.000000Z",
+        "ev_enlace_url": null,
+        "ev_vistas": 0
     },
     {
         "id": 27,
@@ -1475,9 +1550,12 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": "2025-10-01",
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": null
+        "ev_fecha_publicacion": "2025-10-01T00:00:00.000000Z",
+        "ev_enlace_url": null,
+        "ev_vistas": 0
     },
     {
         "id": 28,
@@ -1535,8 +1613,11 @@
             "version": "2.31.7"
         },
         "ev_editorial": "Instituto de Estadística Teórica y Aplicada (IETA) - UMSA",
-        "ev_fecha_publicacion": "2026-05-01",
+        "ev_creditos": null,
+        "ev_notas": null,
         "ev_estado": true,
-        "ev_enlace_url": null
+        "ev_fecha_publicacion": "2026-05-01T00:00:00.000000Z",
+        "ev_enlace_url": null,
+        "ev_vistas": 0
     }
 ]

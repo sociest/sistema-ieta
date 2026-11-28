@@ -10,9 +10,9 @@ test('la suite completa de DatabaseSeeder se ejecuta al 100% sin errores de colu
     $this->assertDatabaseHas('area_tematicas', ['at_nombre' => 'Agropecuario']);
     $this->assertDatabaseHas('tipo_articulos', ['tar_nombre' => 'Artículo Original']);
     $this->assertDatabaseHas('cms_configuracion', ['cfg_siglas' => 'IETA']);
-    $this->assertDatabaseCount('cms_autores', 68);
+    $this->assertDatabaseCount('cms_autores', 148);
     $this->assertDatabaseCount('ediciones_varianzas', 27);
-    $this->assertDatabaseCount('articulos', 32);
+    $this->assertDatabaseCount('articulos', 189);
     $this->assertDatabaseCount('cms_cursos', 2);
     $this->assertDatabaseCount('cms_comunicados', 2);
     $this->assertDatabaseCount('cms_noticias', 4);
