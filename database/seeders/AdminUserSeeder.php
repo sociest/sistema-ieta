@@ -35,17 +35,32 @@ class AdminUserSeeder extends Seeder
                     $user->save();
                 }
             }
-        } else {
-            $admin = User::firstOrCreate(
-                ['email' => 'ieta@umsa.bo'],
+        }
+
+        $defaultAdmins = [
+            [
+                'email' => 'ieta@umsa.bo',
+                'name' => 'Administrador IETA',
+                'password' => 'Admin*2026',
+            ],
+            [
+                'email' => 'ieta.estadistica@umsa.bo',
+                'name' => 'Administrador Estadística IETA',
+                'password' => 'Admin2*2026',
+            ],
+        ];
+
+        foreach ($defaultAdmins as $adminData) {
+            $admin = User::updateOrCreate(
+                ['email' => $adminData['email']],
                 [
-                    'name' => 'Administrador IETA',
-                    'password' => Hash::make('Admin*2026'),
+                    'name' => $adminData['name'],
+                    'password' => Hash::make($adminData['password']),
                     'is_active' => true,
                     'email_verified_at' => now(),
                 ]
             );
-            $admin->assignRole($adminRole);
+            $admin->syncRoles([$adminRole]);
         }
 
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
