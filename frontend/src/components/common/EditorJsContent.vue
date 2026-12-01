@@ -21,16 +21,20 @@ function escapeHtml(value: string): string {
     .replaceAll("'", '&#39;')
 }
 
+function normalizeNbsp(value: string): string {
+  return value.replaceAll('&nbsp;', ' ').replaceAll('\u00a0', ' ')
+}
+
 function renderList(items: unknown, ordered: boolean, depth = 0): string {
   if (!Array.isArray(items) || depth > 8) return ''
 
   const tag = ordered ? 'ol' : 'ul'
   const listItems = items
     .map((item) => {
-      if (typeof item === 'string') return `<li>${item}</li>`
+      if (typeof item === 'string') return `<li>${normalizeNbsp(item)}</li>`
       if (!isRecord(item)) return ''
 
-      const text = typeof item.content === 'string' ? item.content : ''
+      const text = typeof item.content === 'string' ? normalizeNbsp(item.content) : ''
       const children = renderList(item.items, ordered, depth + 1)
       return `<li>${text}${children}</li>`
     })
@@ -65,12 +69,12 @@ function normalizeEditorJs(content: unknown): RenderBlock[] {
     const key = typeof block.id === 'string' ? block.id : `editor-block-${index}`
 
     if (type === 'paragraph' && typeof data.text === 'string') {
-      return [{ key, html: `<p>${data.text}</p>` }]
+      return [{ key, html: `<p>${normalizeNbsp(data.text)}</p>` }]
     }
 
     if (type === 'header' && typeof data.text === 'string') {
       const level = typeof data.level === 'number' ? Math.min(Math.max(data.level, 2), 6) : 2
-      return [{ key, html: `<h${level}>${data.text}</h${level}>` }]
+      return [{ key, html: `<h${level}>${normalizeNbsp(data.text)}</h${level}>` }]
     }
 
     if (type === 'list') {
@@ -138,8 +142,21 @@ const blocks = computed(() => normalizeEditorJs(props.content))
 <style scoped>
 .editor-content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-2);
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.editor-content :deep(p),
+.editor-content :deep(li),
+.editor-content :deep(h2),
+.editor-content :deep(h3),
+.editor-content :deep(h4) {
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .editor-content :deep(p) {

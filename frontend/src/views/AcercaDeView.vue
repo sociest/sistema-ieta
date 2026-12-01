@@ -874,7 +874,9 @@ onMounted(() => {
 
 /* Mission & Vision Showcase */
 .about-panel--showcase {
+  width: 100%;
   max-width: 1040px;
+  min-width: 0;
   margin-inline: auto;
 }
 
@@ -1031,6 +1033,10 @@ onMounted(() => {
   display: grid;
   grid-template-columns: 22rem minmax(0, 1fr);
   gap: 2.25rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
   background: var(--color-blanco);
   border-radius: var(--radius-md);
   border: 1px solid rgba(220, 224, 235, 0.85);
@@ -1041,6 +1047,8 @@ onMounted(() => {
 
 .objectives-visual-col {
   display: flex;
+  min-width: 0;
+  width: 100%;
 }
 
 .objectives-img-frame {
@@ -1084,6 +1092,15 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-width: 0;
+  width: 100%;
+}
+
+.objectives-editor-box {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .objectives-feature-list {
@@ -1626,7 +1643,7 @@ onMounted(() => {
     padding: 1.5rem;
   }
   .objectives-showcase-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 1.25rem;
     gap: 1.5rem;
   }
