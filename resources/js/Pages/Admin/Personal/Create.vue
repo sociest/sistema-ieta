@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { Link, useForm } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import InputLabel from '@/Components/InputLabel.vue';
@@ -10,6 +10,10 @@ import SecondaryButton from '@/Components/SecondaryButton.vue';
 import AccountAccessSection from '@/Components/AccountAccessSection.vue';
 
 const props = defineProps({
+    personas: {
+        type: Array,
+        default: () => [],
+    },
     cargos: {
         type: Array,
         default: () => [],
@@ -21,6 +25,9 @@ const props = defineProps({
 });
 
 const form = useForm({
+    // Vinculación opcional a Persona existente
+    persona_id: null,
+
     // Datos de Persona
     p_nombre: '',
     p_apellido_paterno: '',
@@ -44,8 +51,55 @@ const form = useForm({
     pers_estado: true,
 });
 
+const personSearch = ref('');
+const selectedPersona = ref(null);
 const photoInput = ref(null);
 const photoPreview = ref(null);
+
+const filteredPersonas = computed(() => {
+    const q = personSearch.value.trim().toLowerCase();
+    if (!q) return [];
+    return props.personas
+        .filter((p) => {
+            const full = `${p.nombre_completo || ''} ${p.p_nombre || ''} ${p.p_apellido_paterno || ''} ${p.p_apellido_materno || ''} ${p.p_correo || ''}`.toLowerCase();
+            return full.includes(q);
+        })
+        .slice(0, 12);
+});
+
+const selectExistingPersona = (persona) => {
+    if (persona.personal) return;
+    selectedPersona.value = persona;
+    form.persona_id = persona.id;
+    form.p_nombre = persona.p_nombre || '';
+    form.p_apellido_paterno = persona.p_apellido_paterno || '';
+    form.p_apellido_materno = persona.p_apellido_materno || '';
+    form.p_correo = persona.p_correo || '';
+    form.p_celular = persona.p_celular || '';
+    form.p_sitio_web = persona.p_sitio_web || '';
+    form.foto = null;
+    photoPreview.value = persona.foto_url || null;
+    personSearch.value = '';
+
+    if (persona.user) {
+        form.crear_usuario = false;
+        form.password = '';
+    }
+};
+
+const clearSelectedPersona = () => {
+    selectedPersona.value = null;
+    form.persona_id = null;
+    form.p_nombre = '';
+    form.p_apellido_paterno = '';
+    form.p_apellido_materno = '';
+    form.p_correo = '';
+    form.p_celular = '';
+    form.p_sitio_web = '';
+    form.foto = null;
+    photoPreview.value = null;
+    form.crear_usuario = true;
+};
 
 const selectNewPhoto = () => {
     photoInput.value?.click();
@@ -119,6 +173,96 @@ const submit = () => {
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                     <!-- COLUMNA PRINCIPAL (8 COLUMNAS) -->
                     <div class="lg:col-span-8 space-y-6">
+                        <!-- BUSCADOR DE PERSONA EXISTENTE (AUTOR / INVESTIGADOR) -->
+                        <div class="bg-white rounded-2xl p-6 border border-indigo-200/80 shadow-2xs">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-gray-100 pb-3 mb-4">
+                                <div>
+                                    <h2 class="text-[17px] font-black text-gray-900 tracking-tight">
+                                        Verificar si la persona ya existe
+                                    </h2>
+                                    <p class="text-[13.5px] text-gray-600 font-medium mt-0.5">
+                                        Si el colaborador ya está registrado como Autor o Investigador, selecciónalo aquí para vincularlo sin duplicar sus datos ni su foto.
+                                    </p>
+                                </div>
+                                <button
+                                    v-if="selectedPersona"
+                                    type="button"
+                                    @click="clearSelectedPersona"
+                                    class="shrink-0 text-[13px] font-bold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 px-3 py-1.5 rounded-lg transition cursor-pointer"
+                                >
+                                    Desvincular y crear nueva
+                                </button>
+                            </div>
+
+                            <div v-if="selectedPersona" class="flex items-center gap-3.5 p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200">
+                                <img
+                                    v-if="selectedPersona.foto_url"
+                                    :src="selectedPersona.foto_url"
+                                    :alt="selectedPersona.nombre_completo"
+                                    class="size-11 rounded-full object-cover border border-indigo-200 shrink-0"
+                                />
+                                <div v-else class="size-11 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center shrink-0">
+                                    {{ (selectedPersona.p_nombre || 'P').charAt(0).toUpperCase() }}
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="text-[15px] font-bold text-gray-900 truncate">{{ selectedPersona.nombre_completo }}</span>
+                                        <span v-if="selectedPersona.autor" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Autor</span>
+                                        <span v-if="selectedPersona.user" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Con cuenta</span>
+                                    </div>
+                                    <p class="text-[13px] text-gray-600 truncate">{{ selectedPersona.p_correo || 'Sin correo registrado' }}</p>
+                                </div>
+                            </div>
+
+                            <div v-else class="relative">
+                                <TextInput
+                                    v-model="personSearch"
+                                    type="text"
+                                    class="block w-full text-[15px] font-medium"
+                                    placeholder="Buscar por nombre, apellido o correo (ej: Dindo, Chirino, ronal...)..."
+                                />
+                                <div
+                                    v-if="personSearch.trim().length > 0"
+                                    class="mt-2 border border-gray-200 rounded-xl divide-y divide-gray-100 max-h-64 overflow-y-auto bg-white shadow-sm"
+                                >
+                                    <div v-if="filteredPersonas.length === 0" class="px-4 py-3 text-[13.5px] text-gray-500">
+                                        No se encontró ninguna persona registrada con "{{ personSearch }}". Puedes llenar el formulario abajo para crearla.
+                                    </div>
+                                    <button
+                                        v-for="persona in filteredPersonas"
+                                        :key="persona.id"
+                                        type="button"
+                                        :disabled="Boolean(persona.personal)"
+                                        @click="selectExistingPersona(persona)"
+                                        class="w-full px-4 py-2.5 flex items-center justify-between gap-3 text-left transition"
+                                        :class="persona.personal ? 'bg-gray-50 opacity-60 cursor-not-allowed' : 'hover:bg-indigo-50/70 cursor-pointer'"
+                                    >
+                                        <div class="flex items-center gap-3 min-w-0">
+                                            <img
+                                                v-if="persona.foto_url"
+                                                :src="persona.foto_url"
+                                                :alt="persona.nombre_completo"
+                                                class="size-9 rounded-full object-cover border border-gray-200 shrink-0"
+                                            />
+                                            <div v-else class="size-9 rounded-full bg-slate-200 text-slate-700 font-bold text-[13px] flex items-center justify-center shrink-0">
+                                                {{ (persona.p_nombre || 'P').charAt(0).toUpperCase() }}
+                                            </div>
+                                            <div class="min-w-0">
+                                                <div class="text-[14px] font-bold text-gray-900 truncate">{{ persona.nombre_completo }}</div>
+                                                <div class="text-[12.5px] text-gray-500 truncate">{{ persona.p_correo || 'Sin correo' }}</div>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-1.5 shrink-0">
+                                            <span v-if="persona.autor" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Autor</span>
+                                            <span v-if="persona.personal" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Ya es Personal</span>
+                                            <span v-else class="text-[12px] font-bold text-indigo-600">Seleccionar →</span>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                            <InputError :message="form.errors.persona_id" class="mt-2" />
+                        </div>
+
                         <!-- CARD 1: DATOS PERSONALES Y USUARIO -->
                         <div class="bg-white rounded-2xl p-6 border border-gray-200/90 shadow-2xs">
                             <div class="border-b border-gray-100 pb-3 mb-5">
@@ -216,6 +360,7 @@ const submit = () => {
                         <AccountAccessSection
                             :form="form"
                             :roles="roles"
+                            :user="selectedPersona?.user || null"
                             default-role="administrador"
                             entity-label="Personal"
                         />

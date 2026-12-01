@@ -107,10 +107,10 @@
             ],
             "version": "2.31.7"
         },
-        "li_slug": "analisis-de-sobrevivencia",
+        "li_slug": "análisis-de-sobrevivencia",
         "created_at": "2026-10-10T19:46:53.000000Z",
         "updated_at": "2026-10-11T15:59:52.000000Z",
-        "portada_url": "\/storage\/8\/portadanalais.png",
+        "portada_url": "/storage/8/portadanalais.png",
         "media": [
             {
                 "id": 8,
@@ -120,7 +120,7 @@
                 "collection_name": "li_imagen",
                 "name": "portadanalais",
                 "file_name": "portadanalais.png",
-                "mime_type": "image\/png",
+                "mime_type": "image/png",
                 "disk": "public",
                 "conversions_disk": "public",
                 "size": 37030,
@@ -131,7 +131,7 @@
                 "order_column": 1,
                 "created_at": "2026-10-11T15:59:52.000000Z",
                 "updated_at": "2026-10-11T15:59:52.000000Z",
-                "original_url": "http:\/\/localhost:8000\/storage\/8\/portadanalais.png",
+                "original_url": "http://localhost:8000/storage/8/portadanalais.png",
                 "preview_url": ""
             }
         ]
@@ -155,7 +155,7 @@
                     "id": "oppfVPyT5K",
                     "type": "paragraph",
                     "data": {
-                        "text": "<b>1. ¿Qué es exactamente?<\/b>"
+                        "text": "<b>1. ¿Qué es exactamente?</b>"
                     }
                 },
                 {
@@ -169,7 +169,7 @@
                     "id": "JMpkxVEsKE",
                     "type": "paragraph",
                     "data": {
-                        "text": "<b>2. ¿Qué hace y para qué sirve?<\/b>"
+                        "text": "<b>2. ¿Qué hace y para qué sirve?</b>"
                     }
                 },
                 {
@@ -200,7 +200,7 @@
                     "id": "EX-grlnRVP",
                     "type": "paragraph",
                     "data": {
-                        "text": "<b>3. Componentes esenciales de una línea de investigación<\/b>"
+                        "text": "<b>3. Componentes esenciales de una línea de investigación</b>"
                     }
                 },
                 {
@@ -250,7 +250,7 @@
         "li_slug": "demografias",
         "created_at": "2026-10-10T20:13:34.000000Z",
         "updated_at": "2026-10-10T20:37:12.000000Z",
-        "portada_url": "\/storage\/7\/Demografia.png",
+        "portada_url": "/storage/7/Demografia.png",
         "media": [
             {
                 "id": 7,
@@ -260,7 +260,7 @@
                 "collection_name": "li_imagen",
                 "name": "Demografia",
                 "file_name": "Demografia.png",
-                "mime_type": "image\/png",
+                "mime_type": "image/png",
                 "disk": "public",
                 "conversions_disk": "public",
                 "size": 210199,
@@ -271,7 +271,7 @@
                 "order_column": 1,
                 "created_at": "2026-10-11T15:59:29.000000Z",
                 "updated_at": "2026-10-11T15:59:29.000000Z",
-                "original_url": "http:\/\/localhost:8000\/storage\/7\/Demografia.png",
+                "original_url": "http://localhost:8000/storage/7/Demografia.png",
                 "preview_url": ""
             }
         ]
@@ -301,7 +301,7 @@
                     "id": "tEz_er5LEz",
                     "type": "paragraph",
                     "data": {
-                        "text": "Abarca programación lineal, no lineal, entera y mixta, optimización convexa y heurísticas\/metaheurísticas. Desarrolla algoritmos iterativos (métodos de gradiente descendente, Newton-Raphson, puntos interiores y simplex). Se aplica ampliamente en logística (rutas de transporte, asignación de recursos), diseño estructural, calibración de parámetros en modelos de machine learning y optimización de carteras de inversión."
+                        "text": "Abarca programación lineal, no lineal, entera y mixta, optimización convexa y heurísticas/metaheurísticas. Desarrolla algoritmos iterativos (métodos de gradiente descendente, Newton-Raphson, puntos interiores y simplex). Se aplica ampliamente en logística (rutas de transporte, asignación de recursos), diseño estructural, calibración de parámetros en modelos de machine learning y optimización de carteras de inversión."
                     }
                 }
             ],
@@ -310,7 +310,7 @@
         "li_slug": "optimizacion",
         "created_at": "2026-10-31T15:43:14.000000Z",
         "updated_at": "2026-10-31T15:47:34.000000Z",
-        "portada_url": "\/storage\/28\/Optimizacion.webp",
+        "portada_url": "/storage/28/Optimizacion.webp",
         "media": [
             {
                 "id": 28,
@@ -320,7 +320,7 @@
                 "collection_name": "li_imagen",
                 "name": "Optimizacion",
                 "file_name": "Optimizacion.webp",
-                "mime_type": "image\/webp",
+                "mime_type": "image/webp",
                 "disk": "public",
                 "conversions_disk": "public",
                 "size": 20318,
@@ -331,7 +331,7 @@
                 "order_column": 1,
                 "created_at": "2026-10-31T15:47:35.000000Z",
                 "updated_at": "2026-10-31T15:47:35.000000Z",
-                "original_url": "http:\/\/localhost:8000\/storage\/28\/Optimizacion.webp",
+                "original_url": "http://localhost:8000/storage/28/Optimizacion.webp",
                 "preview_url": ""
             }
         ]
@@ -367,10 +367,10 @@
             ],
             "version": "2.31.7"
         },
-        "li_slug": "estadistica-bayesiana",
+        "li_slug": "estadística-bayesiana",
         "created_at": "2026-10-31T15:50:38.000000Z",
         "updated_at": "2026-10-31T15:50:38.000000Z",
-        "portada_url": "\/storage\/29\/bayesiana.jpg",
+        "portada_url": "/storage/29/bayesiana.jpg",
         "media": [
             {
                 "id": 29,
@@ -380,7 +380,7 @@
                 "collection_name": "li_imagen",
                 "name": "bayesiana",
                 "file_name": "bayesiana.jpg",
-                "mime_type": "image\/jpeg",
+                "mime_type": "image/jpeg",
                 "disk": "public",
                 "conversions_disk": "public",
                 "size": 166951,
@@ -391,7 +391,7 @@
                 "order_column": 1,
                 "created_at": "2026-10-31T15:50:38.000000Z",
                 "updated_at": "2026-10-31T15:50:38.000000Z",
-                "original_url": "http:\/\/localhost:8000\/storage\/29\/bayesiana.jpg",
+                "original_url": "http://localhost:8000/storage/29/bayesiana.jpg",
                 "preview_url": ""
             }
         ]
@@ -421,7 +421,7 @@
                     "id": "cCq5H8rdba",
                     "type": "paragraph",
                     "data": {
-                        "text": "Desarrolla modelos estocásticos en tiempo discreto y continuo: cadenas de Markov, procesos de Poisson, caminatas aleatorias, movimientos brownianos y martingalas; así como modelos econométricos y de pronóstico (ARIMA, SARIMA, VAR, modelos de volatilidad ARCH\/GARCH y filtros de Kalman). Se emplea en econometría financiera, predicción climática, procesamiento de señales y análisis de tráfico en redes."
+                        "text": "Desarrolla modelos estocásticos en tiempo discreto y continuo: cadenas de Markov, procesos de Poisson, caminatas aleatorias, movimientos brownianos y martingalas; así como modelos econométricos y de pronóstico (ARIMA, SARIMA, VAR, modelos de volatilidad ARCH/GARCH y filtros de Kalman). Se emplea en econometría financiera, predicción climática, procesamiento de señales y análisis de tráfico en redes."
                     }
                 }
             ],
@@ -430,7 +430,7 @@
         "li_slug": "series-de-tiempo-y-procesos-estocasticos",
         "created_at": "2026-10-31T15:54:03.000000Z",
         "updated_at": "2026-10-31T15:54:54.000000Z",
-        "portada_url": "\/storage\/30\/series.webp",
+        "portada_url": "/storage/30/series.webp",
         "media": [
             {
                 "id": 30,
@@ -440,7 +440,7 @@
                 "collection_name": "li_imagen",
                 "name": "series",
                 "file_name": "series.webp",
-                "mime_type": "image\/webp",
+                "mime_type": "image/webp",
                 "disk": "public",
                 "conversions_disk": "public",
                 "size": 63176,
@@ -451,7 +451,7 @@
                 "order_column": 1,
                 "created_at": "2026-10-31T15:54:03.000000Z",
                 "updated_at": "2026-10-31T15:54:03.000000Z",
-                "original_url": "http:\/\/localhost:8000\/storage\/30\/series.webp",
+                "original_url": "http://localhost:8000/storage/30/series.webp",
                 "preview_url": ""
             }
         ]
@@ -487,10 +487,10 @@
             ],
             "version": "2.31.7"
         },
-        "li_slug": "teoria-de-la-medida-y-probabilidad",
+        "li_slug": "teoría-de-la-medida-y-probabilidad",
         "created_at": "2026-10-31T15:59:32.000000Z",
         "updated_at": "2026-10-31T15:59:32.000000Z",
-        "portada_url": "\/storage\/31\/media-y-propbablidad.jpg",
+        "portada_url": "/storage/31/media-y-propbablidad.jpg",
         "media": [
             {
                 "id": 31,
@@ -500,7 +500,7 @@
                 "collection_name": "li_imagen",
                 "name": "media y propbablidad",
                 "file_name": "media-y-propbablidad.jpg",
-                "mime_type": "image\/jpeg",
+                "mime_type": "image/jpeg",
                 "disk": "public",
                 "conversions_disk": "public",
                 "size": 11889,
@@ -511,7 +511,7 @@
                 "order_column": 1,
                 "created_at": "2026-10-31T15:59:32.000000Z",
                 "updated_at": "2026-10-31T15:59:32.000000Z",
-                "original_url": "http:\/\/localhost:8000\/storage\/31\/media-y-propbablidad.jpg",
+                "original_url": "http://localhost:8000/storage/31/media-y-propbablidad.jpg",
                 "preview_url": ""
             }
         ]
@@ -547,10 +547,10 @@
             ],
             "version": "2.31.7"
         },
-        "li_slug": "estadistica-en-epidemiologia",
+        "li_slug": "estadística-en-epidemiologia",
         "created_at": "2026-10-31T16:03:50.000000Z",
         "updated_at": "2026-10-31T16:03:50.000000Z",
-        "portada_url": "\/storage\/32\/medicina-y-estadtistca-.jpg",
+        "portada_url": "/storage/32/medicina-y-estadtistca-.jpg",
         "media": [
             {
                 "id": 32,
@@ -560,7 +560,7 @@
                 "collection_name": "li_imagen",
                 "name": "medicina y estadtistca ",
                 "file_name": "medicina-y-estadtistca-.jpg",
-                "mime_type": "image\/jpeg",
+                "mime_type": "image/jpeg",
                 "disk": "public",
                 "conversions_disk": "public",
                 "size": 11311,
@@ -571,7 +571,7 @@
                 "order_column": 1,
                 "created_at": "2026-10-31T16:03:50.000000Z",
                 "updated_at": "2026-10-31T16:03:50.000000Z",
-                "original_url": "http:\/\/localhost:8000\/storage\/32\/medicina-y-estadtistca-.jpg",
+                "original_url": "http://localhost:8000/storage/32/medicina-y-estadtistca-.jpg",
                 "preview_url": ""
             }
         ]
@@ -590,17 +590,17 @@
                         "style": "unordered",
                         "items": [
                             {
-                                "content": "<b>¿Qué es?:<\/b> Rama de la estadística que generaliza los métodos univariados y bivariados hacia vectores y matrices aleatorias de alta dimensión.",
+                                "content": "<b>¿Qué es?:</b> Rama de la estadística que generaliza los métodos univariados y bivariados hacia vectores y matrices aleatorias de alta dimensión.",
                                 "meta": {},
                                 "items": []
                             },
                             {
-                                "content": "<b>A qué se refiere:<\/b> Al estudio de estructuras de covarianza y correlación conjunta, buscando dependencias latentes, agrupamientos naturales o proyecciones en subespacios de menor dimensión sin pérdida crítica de información.",
+                                "content": "<b>A qué se refiere:</b> Al estudio de estructuras de covarianza y correlación conjunta, buscando dependencias latentes, agrupamientos naturales o proyecciones en subespacios de menor dimensión sin pérdida crítica de información.",
                                 "meta": {},
                                 "items": []
                             },
                             {
-                                "content": "<b>A qué se dedica:<\/b> Implementa métodos de reducción dimensional (Análisis de Componentes Principales - PCA, Análisis de Correspondencias), técnicas factoriales (Análisis Factorial Exploratorio y Confirmatorio), métodos de clasificación y discriminación (Análisis Discriminante Lineal - LDA, clustering jerárquico y k-means) y extensiones inferenciales (MANOVA). Se utiliza en genómica, quimiometría, psicometría y segmentación de mercado.",
+                                "content": "<b>A qué se dedica:</b> Implementa métodos de reducción dimensional (Análisis de Componentes Principales - PCA, Análisis de Correspondencias), técnicas factoriales (Análisis Factorial Exploratorio y Confirmatorio), métodos de clasificación y discriminación (Análisis Discriminante Lineal - LDA, clustering jerárquico y k-means) y extensiones inferenciales (MANOVA). Se utiliza en genómica, quimiometría, psicometría y segmentación de mercado.",
                                 "meta": {},
                                 "items": []
                             }
@@ -610,10 +610,10 @@
             ],
             "version": "2.31.7"
         },
-        "li_slug": "analisis-multivariado",
+        "li_slug": "análisis-multivariado",
         "created_at": "2026-10-31T16:11:21.000000Z",
         "updated_at": "2026-10-31T16:11:21.000000Z",
-        "portada_url": "\/storage\/33\/analisis-multivariado.jpg",
+        "portada_url": "/storage/33/análisis-multivariado.jpg",
         "media": [
             {
                 "id": 33,
@@ -623,7 +623,7 @@
                 "collection_name": "li_imagen",
                 "name": "analisis multivariado",
                 "file_name": "analisis-multivariado.jpg",
-                "mime_type": "image\/jpeg",
+                "mime_type": "image/jpeg",
                 "disk": "public",
                 "conversions_disk": "public",
                 "size": 67318,
@@ -634,7 +634,7 @@
                 "order_column": 1,
                 "created_at": "2026-10-31T16:11:21.000000Z",
                 "updated_at": "2026-10-31T16:11:21.000000Z",
-                "original_url": "http:\/\/localhost:8000\/storage\/33\/analisis-multivariado.jpg",
+                "original_url": "http://localhost:8000/storage/33/analisis-multivariado.jpg",
                 "preview_url": ""
             }
         ]
@@ -653,17 +653,17 @@
                         "style": "unordered",
                         "items": [
                             {
-                                "content": "<b>¿Qué es?:<\/b> La extensión formal de la regresión lineal ordinaria que permite que la variable dependiente pertenezca a cualquier distribución de la familia exponencial (Bernoulli, Poisson, Gamma, Binomial Negativa).",
+                                "content": "<b>¿Qué es?:</b> La extensión formal de la regresión lineal ordinaria que permite que la variable dependiente pertenezca a cualquier distribución de la familia exponencial (Bernoulli, Poisson, Gamma, Binomial Negativa).",
                                 "meta": {},
                                 "items": []
                             },
                             {
-                                "content": "<b>A qué se refiere:<\/b> Introduce el concepto de <i>función de enlace<\/i> (<i>link function<\/i>), conectando el predictor lineal $\\eta = X\\beta$ con la media condicional de la respuesta, superando la restricción de normalidad y homocedasticidad de los residuos.",
+                                "content": "<b>A qué se refiere:</b> Introduce el concepto de <i>función de enlace</i> (<i>link function</i>), conectando el predictor lineal $\\eta = X\\beta$ con la media condicional de la respuesta, superando la restricción de normalidad y homocedasticidad de los residuos.",
                                 "meta": {},
                                 "items": []
                             },
                             {
-                                "content": "<b>A qué se dedica:<\/b> Desarrolla teoría de estimación por máxima verosimilitud, análisis de residuales (<i>deviance<\/i>), criterios de selección de variables (AIC, BIC) y extensiones avanzadas (modelos aditivos generalizados - GAM, modelos mixtos y ecuaciones de estimación generalizadas - GEE). Es el núcleo del análisis cuantitativo en ecología, ciencias sociales, economía y bioestadística.",
+                                "content": "<b>A qué se dedica:</b> Desarrolla teoría de estimación por máxima verosimilitud, análisis de residuales (<i>deviance</i>), criterios de selección de variables (AIC, BIC) y extensiones avanzadas (modelos aditivos generalizados - GAM, modelos mixtos y ecuaciones de estimación generalizadas - GEE). Es el núcleo del análisis cuantitativo en ecología, ciencias sociales, economía y bioestadística.",
                                 "meta": {},
                                 "items": []
                             }
@@ -676,7 +676,7 @@
         "li_slug": "modelos-lineales-y-lineales-generalizados-glm",
         "created_at": "2026-10-31T16:13:05.000000Z",
         "updated_at": "2026-10-31T16:13:05.000000Z",
-        "portada_url": "\/storage\/34\/modelos-lineales.png",
+        "portada_url": "/storage/34/modelos-lineales.png",
         "media": [
             {
                 "id": 34,
@@ -686,7 +686,7 @@
                 "collection_name": "li_imagen",
                 "name": "modelos lineales",
                 "file_name": "modelos-lineales.png",
-                "mime_type": "image\/png",
+                "mime_type": "image/png",
                 "disk": "public",
                 "conversions_disk": "public",
                 "size": 19339,
@@ -697,7 +697,7 @@
                 "order_column": 1,
                 "created_at": "2026-10-31T16:13:05.000000Z",
                 "updated_at": "2026-10-31T16:13:05.000000Z",
-                "original_url": "http:\/\/localhost:8000\/storage\/34\/modelos-lineales.png",
+                "original_url": "http://localhost:8000/storage/34/modelos-lineales.png",
                 "preview_url": ""
             }
         ]
@@ -716,17 +716,17 @@
                         "style": "unordered",
                         "items": [
                             {
-                                "content": "<b>¿Qué es?:<\/b> La disciplina encargada de diseñar esquemas de captación de datos y construir estimadores insesgados y eficientes a partir de marcos muestrales definidos.",
+                                "content": "<b>¿Qué es?:</b> La disciplina encargada de diseñar esquemas de captación de datos y construir estimadores insesgados y eficientes a partir de marcos muestrales definidos.",
                                 "meta": {},
                                 "items": []
                             },
                             {
-                                "content": "<b>A qué se refiere:<\/b> A la cuantificación del error muestral y el control del error no muestral (sesgos de cobertura, no respuesta o medición), asegurando que cada elemento tenga una probabilidad de inclusión conocida y no nula.",
+                                "content": "<b>A qué se refiere:</b> A la cuantificación del error muestral y el control del error no muestral (sesgos de cobertura, no respuesta o medición), asegurando que cada elemento tenga una probabilidad de inclusión conocida y no nula.",
                                 "meta": {},
                                 "items": []
                             },
                             {
-                                "content": "<b>A qué se dedica:<\/b> Estudia esquemas clásicos y complejos: muestreo aleatorio simple, estratificado, por conglomerados, polietápico y muestreo con probabilidades proporcionales al tamaño (PPT); además de estimadores de calibración, regresión y técnicas de imputación de datos faltantes. Es fundamental para censos nacionales, encuestas de hogares, control de calidad y sondeos de opinión.",
+                                "content": "<b>A qué se dedica:</b> Estudia esquemas clásicos y complejos: muestreo aleatorio simple, estratificado, por conglomerados, polietápico y muestreo con probabilidades proporcionales al tamaño (PPT); además de estimadores de calibración, regresión y técnicas de imputación de datos faltantes. Es fundamental para censos nacionales, encuestas de hogares, control de calidad y sondeos de opinión.",
                                 "meta": {},
                                 "items": []
                             }
@@ -739,7 +739,7 @@
         "li_slug": "muestreo",
         "created_at": "2026-10-31T16:14:27.000000Z",
         "updated_at": "2026-10-31T16:14:27.000000Z",
-        "portada_url": "\/storage\/35\/muestreo.jpg",
+        "portada_url": "/storage/35/muestreo.jpg",
         "media": [
             {
                 "id": 35,
@@ -749,7 +749,7 @@
                 "collection_name": "li_imagen",
                 "name": "muestreo",
                 "file_name": "muestreo.jpg",
-                "mime_type": "image\/jpeg",
+                "mime_type": "image/jpeg",
                 "disk": "public",
                 "conversions_disk": "public",
                 "size": 143928,
@@ -760,7 +760,7 @@
                 "order_column": 1,
                 "created_at": "2026-10-31T16:14:27.000000Z",
                 "updated_at": "2026-10-31T16:14:27.000000Z",
-                "original_url": "http:\/\/localhost:8000\/storage\/35\/muestreo.jpg",
+                "original_url": "http://localhost:8000/storage/35/muestreo.jpg",
                 "preview_url": ""
             }
         ]
@@ -779,17 +779,17 @@
                         "style": "unordered",
                         "items": [
                             {
-                                "content": "<b>¿Qué es?:<\/b> Subcampo de las ciencias de la computación y la inteligencia artificial en profunda intersección con la estadística matemática moderna, centrado en el aprendizaje basado en datos.",
+                                "content": "<b>¿Qué es?:</b> Subcampo de las ciencias de la computación y la inteligencia artificial en profunda intersección con la estadística matemática moderna, centrado en el aprendizaje basado en datos.",
                                 "meta": {},
                                 "items": []
                             },
                             {
-                                "content": "<b>A qué se refiere:<\/b> A los paradigmas de aprendizaje supervisado, no supervisado, autosupervisado y por refuerzo, abordando el equilibrio entre sesgo y varianza (<i>bias-variance tradeoff<\/i>), generalización y sobreajuste (<i>overfitting<\/i>).",
+                                "content": "<b>A qué se refiere:</b> A los paradigmas de aprendizaje supervisado, no supervisado, autosupervisado y por refuerzo, abordando el equilibrio entre sesgo y varianza (<i>bias-variance tradeoff</i>), generalización y sobreajuste (<i>overfitting</i>).",
                                 "meta": {},
                                 "items": []
                             },
                             {
-                                "content": "<b>A qué se dedica:<\/b> Abarca algoritmos basados en árboles de decisión y ensambles (Random Forest, Gradient Boosting, XGBoost), máquinas de vectores de soporte (SVM), arquitecturas de redes neuronales profundas (Deep Learning) y algoritmos de reducción no lineal de dimensión (t-SNE, UMAP). Se aplica en procesamiento de lenguaje natural, visión por computadora, bioinformática y sistemas autónomos.",
+                                "content": "<b>A qué se dedica:</b> Abarca algoritmos basados en árboles de decisión y ensambles (Random Forest, Gradient Boosting, XGBoost), máquinas de vectores de soporte (SVM), arquitecturas de redes neuronales profundas (Deep Learning) y algoritmos de reducción no lineal de dimensión (t-SNE, UMAP). Se aplica en procesamiento de lenguaje natural, visión por computadora, bioinformática y sistemas autónomos.",
                                 "meta": {},
                                 "items": []
                             }
@@ -802,7 +802,7 @@
         "li_slug": "machine-learning",
         "created_at": "2026-10-31T16:17:18.000000Z",
         "updated_at": "2026-10-31T16:17:18.000000Z",
-        "portada_url": "\/storage\/36\/machinelearning.jpg",
+        "portada_url": "/storage/36/machinelearning.jpg",
         "media": [
             {
                 "id": 36,
@@ -812,7 +812,7 @@
                 "collection_name": "li_imagen",
                 "name": "machinelearning",
                 "file_name": "machinelearning.jpg",
-                "mime_type": "image\/jpeg",
+                "mime_type": "image/jpeg",
                 "disk": "public",
                 "conversions_disk": "public",
                 "size": 36937,
@@ -823,7 +823,7 @@
                 "order_column": 1,
                 "created_at": "2026-10-31T16:17:18.000000Z",
                 "updated_at": "2026-10-31T16:17:18.000000Z",
-                "original_url": "http:\/\/localhost:8000\/storage\/36\/machinelearning.jpg",
+                "original_url": "http://localhost:8000/storage/36/machinelearning.jpg",
                 "preview_url": ""
             }
         ]
@@ -842,17 +842,17 @@
                         "style": "unordered",
                         "items": [
                             {
-                                "content": "<b>¿Qué es?:<\/b> El conjunto de métodos diseñados para analizar datos ordinales, asimétricos o con distribuciones complejas donde no se puede asumir una forma paramétrica específica (como la normalidad).",
+                                "content": "<b>¿Qué es?:</b> El conjunto de métodos diseñados para analizar datos ordinales, asimétricos o con distribuciones complejas donde no se puede asumir una forma paramétrica específica (como la normalidad).",
                                 "meta": {},
                                 "items": []
                             },
                             {
-                                "content": "<b>A qué se refiere:<\/b> A construcciones inferenciales fundamentadas en el orden, rangos, signos y permutaciones de las observaciones, garantizando validez estadística aun en tamaños muestrales pequeños o con valores atípicos (<i>outliers<\/i>).",
+                                "content": "<b>A qué se refiere:</b> A construcciones inferenciales fundamentadas en el orden, rangos, signos y permutaciones de las observaciones, garantizando validez estadística aun en tamaños muestrales pequeños o con valores atípicos (<i>outliers</i>).",
                                 "meta": {},
                                 "items": []
                             },
                             {
-                                "content": "<b>A qué se dedica:<\/b> Desarrolla pruebas clásicas basadas en rangos (Mann-Whitney-Wilcoxon, Kruskal-Wallis, Friedman, Kolmogorov-Smirnov), estimación no paramétrica de densidades (estimadores de núcleo o <i>kernel density estimation<\/i>), regresión no paramétrica (splines, loess) y métodos computacionales de remuestreo intensivo (<i>Bootstrap<\/i> y <i>Jackknife<\/i>). Se utiliza con frecuencia en psicología, ciencias ambientales y evaluación sensorial.",
+                                "content": "<b>A qué se dedica:</b> Desarrolla pruebas clásicas basadas en rangos (Mann-Whitney-Wilcoxon, Kruskal-Wallis, Friedman, Kolmogorov-Smirnov), estimación no paramétrica de densidades (estimadores de núcleo o <i>kernel density estimation</i>), regresión no paramétrica (splines, loess) y métodos computacionales de remuestreo intensivo (<i>Bootstrap</i> y <i>Jackknife</i>). Se utiliza con frecuencia en psicología, ciencias ambientales y evaluación sensorial.",
                                 "meta": {},
                                 "items": []
                             }
@@ -862,10 +862,10 @@
             ],
             "version": "2.31.7"
         },
-        "li_slug": "estadistica-no-parametrica",
+        "li_slug": "estadística-no-parametrica",
         "created_at": "2026-10-31T16:18:36.000000Z",
         "updated_at": "2026-10-31T16:18:36.000000Z",
-        "portada_url": "\/storage\/37\/no-parametrica.jpg",
+        "portada_url": "/storage/37/no-parametrica.jpg",
         "media": [
             {
                 "id": 37,
@@ -875,7 +875,7 @@
                 "collection_name": "li_imagen",
                 "name": "no parametrica",
                 "file_name": "no-parametrica.jpg",
-                "mime_type": "image\/jpeg",
+                "mime_type": "image/jpeg",
                 "disk": "public",
                 "conversions_disk": "public",
                 "size": 180288,
@@ -886,7 +886,7 @@
                 "order_column": 1,
                 "created_at": "2026-10-31T16:18:36.000000Z",
                 "updated_at": "2026-10-31T16:18:36.000000Z",
-                "original_url": "http:\/\/localhost:8000\/storage\/37\/no-parametrica.jpg",
+                "original_url": "http://localhost:8000/storage/37/no-parametrica.jpg",
                 "preview_url": ""
             }
         ]

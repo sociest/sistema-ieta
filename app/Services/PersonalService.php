@@ -62,11 +62,14 @@ class PersonalService
         try {
             DB::beginTransaction();
 
+            $personaId = ! empty($data['persona_id']) ? (int) $data['persona_id'] : null;
+            $personaExistente = $personaId ? Persona::findOrFail($personaId) : null;
+
             $fullName = trim("{$data['p_nombre']} {$data['p_apellido_paterno']}".(! empty($data['p_apellido_materno']) ? " {$data['p_apellido_materno']}" : ''));
             $crearUsuario = filter_var($data['crear_usuario'] ?? false, FILTER_VALIDATE_BOOLEAN);
 
-            $userId = null;
-            if ($crearUsuario) {
+            $userId = $personaExistente?->user_id;
+            if ($crearUsuario && ! $userId) {
                 $password = ! empty($data['password']) ? Hash::make($data['password']) : Hash::make('Password123!');
                 $user = User::create([
                     'name' => $fullName,
@@ -81,16 +84,29 @@ class PersonalService
                 $userId = $user->id;
             }
 
-            // 2. Crear Persona vinculada
-            $persona = Persona::create([
-                'p_nombre' => $data['p_nombre'],
-                'p_apellido_paterno' => $data['p_apellido_paterno'],
-                'p_apellido_materno' => $data['p_apellido_materno'] ?? null,
-                'p_celular' => $data['p_celular'] ?? null,
-                'p_correo' => $data['p_correo'],
-                'p_sitio_web' => $data['p_sitio_web'] ?? null,
-                'user_id' => $userId,
-            ]);
+            // 2. Reutilizar Persona existente o crear una nueva
+            if ($personaExistente) {
+                $personaExistente->update([
+                    'p_nombre' => $data['p_nombre'],
+                    'p_apellido_paterno' => $data['p_apellido_paterno'],
+                    'p_apellido_materno' => $data['p_apellido_materno'] ?? null,
+                    'p_celular' => $data['p_celular'] ?? null,
+                    'p_correo' => $data['p_correo'] ?? $personaExistente->p_correo,
+                    'p_sitio_web' => $data['p_sitio_web'] ?? null,
+                    'user_id' => $userId,
+                ]);
+                $persona = $personaExistente;
+            } else {
+                $persona = Persona::create([
+                    'p_nombre' => $data['p_nombre'],
+                    'p_apellido_paterno' => $data['p_apellido_paterno'],
+                    'p_apellido_materno' => $data['p_apellido_materno'] ?? null,
+                    'p_celular' => $data['p_celular'] ?? null,
+                    'p_correo' => $data['p_correo'],
+                    'p_sitio_web' => $data['p_sitio_web'] ?? null,
+                    'user_id' => $userId,
+                ]);
+            }
 
             // Foto de perfil opcional con Spatie Media Library
             if (! empty($data['foto']) && $data['foto'] instanceof UploadedFile) {
@@ -98,15 +114,18 @@ class PersonalService
                 $persona->addMedia($data['foto'])->toMediaCollection('foto_perfil');
             }
 
-            // 3. Crear Personal
-            $registro = Personal::create([
-                'persona_id' => $persona->id,
-                'cargo_id' => $data['cargo_id'],
-                'pers_descripcion' => $data['pers_descripcion'] ?? null,
-                'pers_fecha_ingreso' => $data['pers_fecha_ingreso'] ?? null,
-                'pers_fecha_retiro' => $data['pers_fecha_retiro'] ?? null,
-                'pers_estado' => isset($data['pers_estado']) ? (bool) $data['pers_estado'] : true,
-            ]);
+            // 3. Crear o restaurar Personal vinculado a la Persona
+            $registro = Personal::withTrashed()->updateOrCreate(
+                ['persona_id' => $persona->id],
+                [
+                    'cargo_id' => $data['cargo_id'],
+                    'pers_descripcion' => $data['pers_descripcion'] ?? null,
+                    'pers_fecha_ingreso' => $data['pers_fecha_ingreso'] ?? null,
+                    'pers_fecha_retiro' => $data['pers_fecha_retiro'] ?? null,
+                    'pers_estado' => isset($data['pers_estado']) ? (bool) $data['pers_estado'] : true,
+                    'deleted_at' => null,
+                ]
+            );
 
             DB::commit();
 

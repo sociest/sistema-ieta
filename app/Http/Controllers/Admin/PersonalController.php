@@ -42,7 +42,9 @@ class PersonalController extends Controller
     public function create(): Response
     {
         return Inertia::render('Admin/Personal/Create', [
-            'personas' => Persona::orderBy('p_nombre')->get(),
+            'personas' => Persona::with(['user.roles', 'media', 'autor:id,persona_id', 'personal:id,persona_id,pers_estado'])
+                ->orderBy('p_nombre')
+                ->get(),
             'cargos' => CargoInstitucional::orderBy('ci_nombre')->get(),
             'roles' => Role::pluck('name'),
         ]);

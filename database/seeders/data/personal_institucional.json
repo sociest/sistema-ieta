@@ -2,14 +2,14 @@
     "cargos": [
         {
             "id": 1,
-            "ci_nombre": "Director Ieta",
+            "ci_nombre": "Director IETA",
             "ci_descripcion": null,
             "created_at": "2026-10-12T00:13:00.000000Z",
             "updated_at": "2026-10-12T00:13:00.000000Z"
         },
         {
             "id": 2,
-            "ci_nombre": "Secreatria",
+            "ci_nombre": "Secretaria",
             "ci_descripcion": null,
             "created_at": "2026-10-12T00:13:09.000000Z",
             "updated_at": "2026-10-12T00:13:09.000000Z"
@@ -35,7 +35,7 @@
             "cargo_id": null,
             "persona": {
                 "id": 14,
-                "p_nombre": "Ana Maria",
+                "p_nombre": "Ana María",
                 "p_apellido_paterno": "Panca",
                 "p_apellido_materno": "Perez",
                 "p_correo": "ampanca@umsa.bo",

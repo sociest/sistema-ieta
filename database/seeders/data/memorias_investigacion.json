@@ -56,7 +56,7 @@
     {
         "id": 94,
         "autor_id": 24,
-        "mdi_titulo": "Analisis de Datos Multi-via en R",
+        "mdi_titulo": "Análisis de Datos Multi-via en R",
         "mdi_descripcion": "Resolución HCF No. 885/2018 (aprobación de perfiles). Nota: solo se cuenta con la resolución de aprobación de los perfiles; no existe la resolución que apruebe el informe final de los proyectos. Solo Perfil.",
         "mdi_etiqueta": "Proyecto de Interacción Social",
         "mdi_enlace_url": null,
@@ -128,7 +128,7 @@
     {
         "id": 102,
         "autor_id": 37,
-        "mdi_titulo": "Analisis Estadístico para la investigación socioeconómicos",
+        "mdi_titulo": "Análisis Estadístico para la investigación socioeconómicos",
         "mdi_descripcion": "Resolución HCF No. 885/2018 (aprobación de perfiles). Nota: solo se cuenta con la resolución de aprobación de los perfiles; no existe la resolución que apruebe el informe final de los proyectos. Con Informe Final los proyectos de investigación. Proyecto de Interacción Social solo hay perfil.",
         "mdi_etiqueta": "Proyecto de Investigación",
         "mdi_enlace_url": null,
@@ -155,7 +155,7 @@
     {
         "id": 105,
         "autor_id": 39,
-        "mdi_titulo": "Diplomado en Analisis Estadístico para la Investigación Socioeconómica",
+        "mdi_titulo": "Diplomado en Análisis Estadístico para la Investigación Socioeconómica",
         "mdi_descripcion": "Resolución HCF No. 885/2018 (aprobación de perfiles). Nota: solo se cuenta con la resolución de aprobación de los perfiles; no existe la resolución que apruebe el informe final de los proyectos. Solo Perfil.",
         "mdi_etiqueta": "Proyecto de Interacción Social",
         "mdi_enlace_url": null,
@@ -209,7 +209,7 @@
     {
         "id": 111,
         "autor_id": 48,
-        "mdi_titulo": "Investigacion, Sistematización y Georreferenciación de la investigación Desarrollada en la Facultad de Ciencias Puras y Naturales",
+        "mdi_titulo": "Investigación, Sistematización y Georreferenciación de la investigación Desarrollada en la Facultad de Ciencias Puras y Naturales",
         "mdi_descripcion": "Resolución HCF No. 885/2018 (aprobación de perfiles). Nota: solo se cuenta con la resolución de aprobación de los perfiles; no existe la resolución que apruebe el informe final de los proyectos. Con informes finales del Proyectos de Investigación.",
         "mdi_etiqueta": "Proyecto de Investigación",
         "mdi_enlace_url": null,
@@ -641,7 +641,7 @@
     {
         "id": 159,
         "autor_id": 37,
-        "mdi_titulo": "Reacreditación - Postgrado. Maestria Autofinanciada en Ciencias de Datos",
+        "mdi_titulo": "Reacreditación - Postgrado. Maestría Autofinanciada en Ciencias de Datos",
         "mdi_descripcion": "Resolución HCF No. 1694/2021 (aprobación de informes finales de proyectos de investigación e interacción social). Con informe final de Proyecto de Interacción Social.",
         "mdi_etiqueta": "Proyecto de Interacción Social",
         "mdi_enlace_url": null,
@@ -659,7 +659,7 @@
     {
         "id": 161,
         "autor_id": 176,
-        "mdi_titulo": "Diseño Curricular Maestria en Ciencias y Analisis de datos Primera versión",
+        "mdi_titulo": "Diseño Curricular Maestría en Ciencias y Análisis de datos Primera versión",
         "mdi_descripcion": "Resolución HCF No. 1694/2021 (aprobación de informes finales de proyectos de investigación e interacción social). Con informe final de Proyecto de Interacción Social.",
         "mdi_etiqueta": "Proyecto de Interacción Social",
         "mdi_enlace_url": null,
@@ -668,7 +668,7 @@
     {
         "id": 162,
         "autor_id": 176,
-        "mdi_titulo": "Maestria Autofinanciada en Ciencia de Datos",
+        "mdi_titulo": "Maestría Autofinanciada en Ciencia de Datos",
         "mdi_descripcion": "Resolución HCF No. 1694/2021 (aprobación de informes finales de proyectos de investigación e interacción social). Con informe final de Proyecto de Interacción Social.",
         "mdi_etiqueta": "Proyecto de Interacción Social",
         "mdi_enlace_url": null,
@@ -686,7 +686,7 @@
     {
         "id": 164,
         "autor_id": 46,
-        "mdi_titulo": "Diagnostico de la Pobreza en el Área Rural Agropecuario de Bolivia",
+        "mdi_titulo": "Diagnóstico de la Pobreza en el Área Rural Agropecuario de Bolivia",
         "mdi_descripcion": "Resolución HCF No. 1694/2021 (aprobación de informes finales de proyectos de investigación e interacción social). Con informe final de Proyecto de Investigación e Interacción Social.",
         "mdi_etiqueta": "Proyecto de Investigación",
         "mdi_enlace_url": null,
@@ -695,7 +695,7 @@
     {
         "id": 165,
         "autor_id": 46,
-        "mdi_titulo": "Diagnostico de actividad académica en Tiempos de Pandemia",
+        "mdi_titulo": "Diagnóstico de actividad académica en Tiempos de Pandemia",
         "mdi_descripcion": "Resolución HCF No. 1694/2021 (aprobación de informes finales de proyectos de investigación e interacción social). Con informe final de Proyecto de Investigación e Interacción Social.",
         "mdi_etiqueta": "Proyecto de Interacción Social",
         "mdi_enlace_url": null,
@@ -785,7 +785,7 @@
     {
         "id": 175,
         "autor_id": 26,
-        "mdi_titulo": "Dossier sobre integración teoria y Técnicas aplicadas a la Estadistica",
+        "mdi_titulo": "Dossier sobre integración teoría y Técnicas aplicadas a la Estadística",
         "mdi_descripcion": "Resolución HCF No. 1667/2021. Nota: solo se cuenta con la resolución de aprobación de los perfiles; no existe la resolución que apruebe el informe final de los proyectos. Con informe final de Proyecto de Investigación e Interacción Social.",
         "mdi_etiqueta": "Proyecto de Investigación",
         "mdi_enlace_url": null,
@@ -1046,7 +1046,7 @@
     {
         "id": 204,
         "autor_id": 46,
-        "mdi_titulo": "Diagnostico de la bulimia psicológica en estudiantes de la universidad",
+        "mdi_titulo": "Diagnóstico de la bulimia psicológica en estudiantes de la universidad",
         "mdi_descripcion": "Resolución HCF No. 812/2024 (aprobación de perfil). Nota: solo se cuenta con la resolución de aprobación de los perfiles; no existe la resolución que apruebe el informe final de los proyectos. Con informe final de Proyecto de Investigación e Interacción Social.",
         "mdi_etiqueta": "Proyecto de Interacción Social",
         "mdi_enlace_url": null,
@@ -1199,7 +1199,7 @@
     {
         "id": 221,
         "autor_id": 11,
-        "mdi_titulo": "Analisis del crecimiento Economico de Bolivia mediante el PIB Anual (32 hrs.)",
+        "mdi_titulo": "Análisis del crecimiento Económico de Bolivia mediante el PIB Anual (32 hrs.)",
         "mdi_descripcion": null,
         "mdi_etiqueta": "Proyecto de Investigación",
         "mdi_enlace_url": null,
@@ -1217,7 +1217,7 @@
     {
         "id": 223,
         "autor_id": 21,
-        "mdi_titulo": "Analisis Causal de Educacion e Informalidad latente sobre el ingreso laboral en Bolivia. Uso de Ecuaciones estructurales con datos de la ECE, 2025 (32 horas)",
+        "mdi_titulo": "Análisis Causal de Educación e Informalidad latente sobre el ingreso laboral en Bolivia. Uso de Ecuaciones estructurales con datos de la ECE, 2025 (32 horas)",
         "mdi_descripcion": null,
         "mdi_etiqueta": "Proyecto de Investigación",
         "mdi_enlace_url": null,
@@ -1226,7 +1226,7 @@
     {
         "id": 224,
         "autor_id": 21,
-        "mdi_titulo": "Gestion de Datos y Elaboracion de Graficos en STATA (32 horas)",
+        "mdi_titulo": "Gestión de Datos y Elaboración de Gráficos en STATA (32 horas)",
         "mdi_descripcion": null,
         "mdi_etiqueta": "Proyecto de Interacción Social",
         "mdi_enlace_url": null,
@@ -1235,7 +1235,7 @@
     {
         "id": 225,
         "autor_id": 26,
-        "mdi_titulo": "Desarrrollo y validacion de indicadores compuestos para evaluar competencias digitales en educacion, para la Carrera de Estadistica (32 horas)",
+        "mdi_titulo": "Desarrollo y validación de indicadores compuestos para evaluar competencias digitales en educación, para la Carrera de Estadística (32 horas)",
         "mdi_descripcion": null,
         "mdi_etiqueta": "Proyecto de Investigación",
         "mdi_enlace_url": null,
@@ -1244,7 +1244,7 @@
     {
         "id": 226,
         "autor_id": 26,
-        "mdi_titulo": "Proyecto de Curso - Taller : Topicos Matematicos para la Estadistica. (32 horas)",
+        "mdi_titulo": "Proyecto de Curso - Taller : Tópicos Matemáticos para la Estadística. (32 horas)",
         "mdi_descripcion": null,
         "mdi_etiqueta": "Proyecto de Interacción Social",
         "mdi_enlace_url": null,
@@ -1271,7 +1271,7 @@
     {
         "id": 229,
         "autor_id": 46,
-        "mdi_titulo": "La eficiencia de los Estimadores por Tecnica de Grupos Aleatorios frente a otras tecnicas (32 horas)",
+        "mdi_titulo": "La eficiencia de los Estimadores por Técnica de Grupos Aleatorios frente a otras técnicas (32 horas)",
         "mdi_descripcion": null,
         "mdi_etiqueta": "Proyecto de Investigación",
         "mdi_enlace_url": null,
@@ -1280,7 +1280,7 @@
     {
         "id": 230,
         "autor_id": 46,
-        "mdi_titulo": "Analisis del Rendimiento Academico en la Educacion Superior del Area Rural de Bolivia (32 horas)",
+        "mdi_titulo": "Análisis del Rendimiento Académico en la Educación Superior del Área Rural de Bolivia (32 horas)",
         "mdi_descripcion": null,
         "mdi_etiqueta": "Proyecto de Interacción Social",
         "mdi_enlace_url": null,
@@ -1289,7 +1289,7 @@
     {
         "id": 231,
         "autor_id": 48,
-        "mdi_titulo": "Analisis Cualitativo Encuesta de Percepcion Universitaria (32 horas)",
+        "mdi_titulo": "Análisis Cualitativo Encuesta de Percepción Universitaria (32 horas)",
         "mdi_descripcion": null,
         "mdi_etiqueta": "Proyecto de Investigación",
         "mdi_enlace_url": null,
@@ -1307,7 +1307,7 @@
     {
         "id": 233,
         "autor_id": 55,
-        "mdi_titulo": "Diseño y Validacion de Material Didactivo para la 1ra. Olimpiada de Estadistica (32 horas)",
+        "mdi_titulo": "Diseño y Validación de Material Didáctico para la 1ra. Olimpiada de Estadística (32 horas)",
         "mdi_descripcion": null,
         "mdi_etiqueta": "Proyecto de Investigación",
         "mdi_enlace_url": null,
@@ -1316,7 +1316,7 @@
     {
         "id": 234,
         "autor_id": 55,
-        "mdi_titulo": "1ra. Olimpiada Estudiantil de Estadistica - OES 2026 (32 horas)",
+        "mdi_titulo": "1ra. Olimpiada Estudiantil de Estadística - OES 2026 (32 horas)",
         "mdi_descripcion": null,
         "mdi_etiqueta": "Proyecto de Interacción Social",
         "mdi_enlace_url": null,
@@ -1325,7 +1325,7 @@
     {
         "id": 235,
         "autor_id": 24,
-        "mdi_titulo": "Gestion Academica 2026 en la Carrera de Estadistica (Pregrado - Postgrado)",
+        "mdi_titulo": "Gestión Académica 2026 en la Carrera de Estadística (Pregrado - Postgrado)",
         "mdi_descripcion": null,
         "mdi_etiqueta": "Proyecto de Interacción Social",
         "mdi_enlace_url": null,
@@ -1334,7 +1334,7 @@
     {
         "id": 236,
         "autor_id": 24,
-        "mdi_titulo": "Rediseño curricular 2026 Carrera de Estadistica 2026 (32 horas)",
+        "mdi_titulo": "Rediseño curricular 2026 Carrera de Estadística 2026 (32 horas)",
         "mdi_descripcion": null,
         "mdi_etiqueta": "Proyecto de Interacción Social",
         "mdi_enlace_url": null,
@@ -1361,7 +1361,7 @@
     {
         "id": 240,
         "autor_id": 46,
-        "mdi_titulo": "APLICACIÓN DE MARCOS MUÉSTRALES DE POBLACIÓN Y VIVIENDA A ENCUESTAS AGROPECUARIAS",
+        "mdi_titulo": "APLICACIÓN DE MARCOS MUESTRALES DE POBLACIÓN Y VIVIENDA A ENCUESTAS AGROPECUARIAS",
         "mdi_descripcion": null,
         "mdi_etiqueta": "Investigación Institucional",
         "mdi_enlace_url": "https://drive.google.com/file/d/17Y2pt2KEB89pfAJm9nisN09vPLLRkokg/view",
@@ -1370,7 +1370,7 @@
     {
         "id": 241,
         "autor_id": 48,
-        "mdi_titulo": "ESTUDIOS DE INDICADORES SOCIO-ECONÓMICOS MUNICPALES MEDIANTE CORRELACIÓN CANÓNICA",
+        "mdi_titulo": "ESTUDIOS DE INDICADORES SOCIO-ECONÓMICOS MUNICIPALES MEDIANTE CORRELACIÓN CANÓNICA",
         "mdi_descripcion": null,
         "mdi_etiqueta": "Investigación Institucional",
         "mdi_enlace_url": "https://drive.google.com/file/d/1tXlpZnQi3xvJKx7NKTmpe0DEOiyGARgu/view",

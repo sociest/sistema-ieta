@@ -44,7 +44,7 @@
         },
         "created_at": "2026-10-10T22:41:57.000000Z",
         "updated_at": "2026-10-31T16:30:03.000000Z",
-        "imagen_url": "\/storage\/6\/consultoriaServ.png",
+        "imagen_url": "/storage/6/consultoriaServ.png",
         "media": [
             {
                 "id": 6,
@@ -54,7 +54,7 @@
                 "collection_name": "sv_imagen",
                 "name": "consultoriaServ",
                 "file_name": "consultoriaServ.png",
-                "mime_type": "image\/png",
+                "mime_type": "image/png",
                 "disk": "public",
                 "conversions_disk": "public",
                 "size": 237227,
@@ -65,7 +65,7 @@
                 "order_column": 1,
                 "created_at": "2026-10-10T22:41:57.000000Z",
                 "updated_at": "2026-10-10T22:41:57.000000Z",
-                "original_url": "http:\/\/localhost:8000\/storage\/6\/consultoriaServ.png",
+                "original_url": "http://localhost:8000/storage/6/consultoriaServ.png",
                 "preview_url": ""
             }
         ]
@@ -105,7 +105,7 @@
                         "withBackground": "0",
                         "stretched": "0",
                         "file": {
-                            "url": "\/storage\/editor\/TtqluGca4ZqXOyy92QMG9Ys0lZOPknJoqzB7noOZ.png"
+                            "url": "/storage/editor/TtqluGca4ZqXOyy92QMG9Ys0lZOPknJoqzB7noOZ.png"
                         }
                     }
                 }
@@ -114,7 +114,7 @@
         },
         "created_at": "2026-10-19T21:14:27.000000Z",
         "updated_at": "2026-10-31T16:30:52.000000Z",
-        "imagen_url": "\/storage\/21\/procesamiento.png",
+        "imagen_url": "/storage/21/procesamiento.png",
         "media": [
             {
                 "id": 21,
@@ -124,7 +124,7 @@
                 "collection_name": "sv_imagen",
                 "name": "procesamiento",
                 "file_name": "procesamiento.png",
-                "mime_type": "image\/png",
+                "mime_type": "image/png",
                 "disk": "public",
                 "conversions_disk": "public",
                 "size": 72148,
@@ -135,7 +135,7 @@
                 "order_column": 1,
                 "created_at": "2026-10-19T21:14:27.000000Z",
                 "updated_at": "2026-10-19T21:14:27.000000Z",
-                "original_url": "http:\/\/localhost:8000\/storage\/21\/procesamiento.png",
+                "original_url": "http://localhost:8000/storage/21/procesamiento.png",
                 "preview_url": ""
             }
         ]
@@ -163,7 +163,7 @@
                         "withBackground": "0",
                         "stretched": "0",
                         "file": {
-                            "url": "\/storage\/editor\/cRCGUMaz3D7IYkr2MUuppI9DpsshLepCqfmBPxiX.png"
+                            "url": "/storage/editor/cRCGUMaz3D7IYkr2MUuppI9DpsshLepCqfmBPxiX.png"
                         }
                     }
                 }
@@ -172,7 +172,7 @@
         },
         "created_at": "2026-10-31T16:24:40.000000Z",
         "updated_at": "2026-10-31T16:24:40.000000Z",
-        "imagen_url": "\/storage\/38\/procesamientoyanalisis2.png",
+        "imagen_url": "/storage/38/procesamientoyanalisis2.png",
         "media": [
             {
                 "id": 38,
@@ -182,7 +182,7 @@
                 "collection_name": "sv_imagen",
                 "name": "procesamientoyanalisis2",
                 "file_name": "procesamientoyanalisis2.png",
-                "mime_type": "image\/png",
+                "mime_type": "image/png",
                 "disk": "public",
                 "conversions_disk": "public",
                 "size": 48419,
@@ -193,14 +193,14 @@
                 "order_column": 1,
                 "created_at": "2026-10-31T16:24:40.000000Z",
                 "updated_at": "2026-10-31T16:24:40.000000Z",
-                "original_url": "http:\/\/localhost:8000\/storage\/38\/procesamientoyanalisis2.png",
+                "original_url": "http://localhost:8000/storage/38/procesamientoyanalisis2.png",
                 "preview_url": ""
             }
         ]
     },
     {
         "id": 5,
-        "sv_titulo": "Capacitacion Tecnica",
+        "sv_titulo": "Capacitación Técnica",
         "sv_descripcion": "Talleres de capacitación en el uso de metodología estadística en áreas de: muestreo, optimización, modelos estadísticos, probabilidad e inferencia, control de calidad, estadística no paramétrica, análisis multivariante y otros.",
         "sv_contenido": {
             "time": "1793463951986",
@@ -214,7 +214,7 @@
                         "withBackground": "0",
                         "stretched": "0",
                         "file": {
-                            "url": "\/storage\/editor\/yRHuMQEhgtmStPoonUSl4kcEYNxD17MbMDwKzYKW.png"
+                            "url": "/storage/editor/yRHuMQEhgtmStPoonUSl4kcEYNxD17MbMDwKzYKW.png"
                         }
                     }
                 }
@@ -223,7 +223,7 @@
         },
         "created_at": "2026-10-31T16:25:53.000000Z",
         "updated_at": "2026-10-31T16:25:53.000000Z",
-        "imagen_url": "\/storage\/39\/capacitacion2.png",
+        "imagen_url": "/storage/39/capacitacion2.png",
         "media": [
             {
                 "id": 39,
@@ -233,7 +233,7 @@
                 "collection_name": "sv_imagen",
                 "name": "capacitacion2",
                 "file_name": "capacitacion2.png",
-                "mime_type": "image\/png",
+                "mime_type": "image/png",
                 "disk": "public",
                 "conversions_disk": "public",
                 "size": 260254,
@@ -244,7 +244,7 @@
                 "order_column": 1,
                 "created_at": "2026-10-31T16:25:53.000000Z",
                 "updated_at": "2026-10-31T16:25:53.000000Z",
-                "original_url": "http:\/\/localhost:8000\/storage\/39\/capacitacion2.png",
+                "original_url": "http://localhost:8000/storage/39/capacitacion2.png",
                 "preview_url": ""
             }
         ]
@@ -265,7 +265,7 @@
                         "withBackground": "0",
                         "stretched": "0",
                         "file": {
-                            "url": "\/storage\/editor\/4BoQmmJyXZ7prXR57VFLtsejUK5VZFUNYsO50vR8.png"
+                            "url": "/storage/editor/4BoQmmJyXZ7prXR57VFLtsejUK5VZFUNYsO50vR8.png"
                         }
                     }
                 }
@@ -274,7 +274,7 @@
         },
         "created_at": "2026-10-31T16:28:37.000000Z",
         "updated_at": "2026-10-31T16:28:57.000000Z",
-        "imagen_url": "\/storage\/40\/ey-banner-curso-actualizacion-continua.jpg",
+        "imagen_url": "/storage/40/ey-banner-curso-actualizacion-continua.jpg",
         "media": [
             {
                 "id": 40,
@@ -284,7 +284,7 @@
                 "collection_name": "sv_imagen",
                 "name": "ey-banner-curso-actualizacion-continua",
                 "file_name": "ey-banner-curso-actualizacion-continua.jpg",
-                "mime_type": "image\/jpeg",
+                "mime_type": "image/jpeg",
                 "disk": "public",
                 "conversions_disk": "public",
                 "size": 278521,
@@ -295,7 +295,7 @@
                 "order_column": 1,
                 "created_at": "2026-10-31T16:28:37.000000Z",
                 "updated_at": "2026-10-31T16:28:37.000000Z",
-                "original_url": "http:\/\/localhost:8000\/storage\/40\/ey-banner-curso-actualizacion-continua.jpg",
+                "original_url": "http://localhost:8000/storage/40/ey-banner-curso-actualizacion-continua.jpg",
                 "preview_url": ""
             }
         ]
