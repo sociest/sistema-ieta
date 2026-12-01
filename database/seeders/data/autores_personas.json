@@ -46,7 +46,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 2,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "melisa-choque-melisa",
         "at_biografia": {
             "time": "1792453128564",
@@ -80,7 +80,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 2,
         "at_slug": "ivan-yony-aliaga",
         "at_biografia": {
             "time": 1792457658775,
@@ -112,7 +112,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "jose-anibal-angulo",
         "at_biografia": {
             "time": 1792457658804,
@@ -144,7 +144,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "david-barrera",
         "at_biografia": {
             "time": 1792457658828,
@@ -176,7 +176,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "victor-ruben-belmonte",
         "at_biografia": {
             "time": 1792457658853,
@@ -208,7 +208,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 8,
         "at_slug": "luis-alberto-castillo",
         "at_biografia": {
             "time": 1792457658877,
@@ -240,7 +240,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 2,
         "at_slug": "alvaro-limber-chirino",
         "at_biografia": {
             "time": 1792457658901,
@@ -273,7 +273,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 3,
         "at_slug": "omar-chocotea",
         "at_biografia": {
             "time": 1792457658923,
@@ -305,7 +305,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 8,
         "at_slug": "jaime-chumacero",
         "at_biografia": {
             "time": 1792457658946,
@@ -337,7 +337,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "ramiro-coa",
         "at_biografia": {
             "time": 1792457658968,
@@ -370,7 +370,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "ronal-edwin-condori",
         "at_biografia": {
             "blocks": []
@@ -394,7 +394,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "mercy-crespo",
         "at_biografia": {
             "blocks": []
@@ -417,7 +417,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "lucy-gabriela-cuarita",
         "at_biografia": {
             "time": 1792457659035,
@@ -449,7 +449,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "veronica-cuenca",
         "at_biografia": {
             "time": 1792457659060,
@@ -481,7 +481,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "raul-leon-delgado",
         "at_biografia": {
             "time": 1792457659088,
@@ -514,7 +514,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 2,
         "at_slug": "ricardo-francisco-douglas",
         "at_biografia": {
             "time": 1792457659110,
@@ -578,7 +578,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 2,
         "at_slug": "juan-carlos-flores",
         "at_biografia": {
             "time": 1792457659156,
@@ -610,7 +610,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "nilda-gloria-flores",
         "at_biografia": {
             "time": 1792457659177,
@@ -642,7 +642,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 3,
         "at_slug": "juan-godino",
         "at_biografia": {
             "time": 1792457659197,
@@ -674,7 +674,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "carlos-enrique-guzman",
         "at_biografia": {
             "blocks": []
@@ -697,7 +697,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "kjetil-halvorsen",
         "at_biografia": {
             "time": 1792457659240,
@@ -793,7 +793,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "patricia-loza",
         "at_biografia": {
             "blocks": []
@@ -816,7 +816,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "emma-martha-mancilla",
         "at_biografia": {
             "time": 1792457659320,
@@ -848,7 +848,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 2,
         "at_slug": "luis-martinez",
         "at_biografia": {
             "time": 1792457659338,
@@ -912,7 +912,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "deyvis-nina",
         "at_biografia": {
             "time": 1792457659380,
@@ -944,7 +944,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "ana-isabel-olmedo",
         "at_biografia": {
             "time": 1792457659402,
@@ -976,7 +976,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "edgar-osorio",
         "at_biografia": {
             "time": 1792457659422,
@@ -1008,7 +1008,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "martha-mabel-oviedo",
         "at_biografia": {
             "time": 1792457659444,
@@ -1040,7 +1040,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "marisol-paredes",
         "at_biografia": {
             "time": 1792457659465,
@@ -1072,7 +1072,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "pamela-eliana-pereyra",
         "at_biografia": {
             "time": 1792457659491,
@@ -1104,7 +1104,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "jaime-tito-pinto",
         "at_biografia": {
             "time": 1792457659513,
@@ -1137,7 +1137,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 2,
         "at_slug": "alizon-emilze-perez",
         "at_biografia": {
             "time": 1792457659537,
@@ -1169,7 +1169,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 2,
         "at_slug": "fernando-rivero",
         "at_biografia": {
             "time": 1792457659560,
@@ -1201,7 +1201,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 3,
         "at_slug": "gustavo-ruiz",
         "at_biografia": {
             "time": 1792457659593,
@@ -1233,7 +1233,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "astrid-keitel-ruiz",
         "at_biografia": {
             "time": 1792457659615,
@@ -1266,7 +1266,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 8,
         "at_slug": "carlos-fernando-silva",
         "at_biografia": {
             "time": 1792457659638,
@@ -1330,7 +1330,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 2,
         "at_slug": "daniel-sanchez",
         "at_biografia": {
             "time": 1792457659678,
@@ -1362,7 +1362,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "jorge-justo-troche",
         "at_biografia": {
             "time": 1792457659700,
@@ -1394,7 +1394,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 2,
         "at_slug": "dindo-valdez",
         "at_biografia": {
             "time": 1792457659720,
@@ -1426,7 +1426,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 3,
         "at_slug": "fernando-rodrigo-vargas",
         "at_biografia": {
             "blocks": []
@@ -1449,7 +1449,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 3,
-        "grado_academico_id": 5,
+        "grado_academico_id": 6,
         "at_slug": "wilma-penafiel",
         "at_biografia": {
             "blocks": []
@@ -1470,7 +1470,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "roberto-bula-magallon",
         "at_biografia": {
             "blocks": []
@@ -1493,7 +1493,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "elisa-aymet-mendoza-gonzales-2",
         "at_biografia": {
             "blocks": []
@@ -1516,7 +1516,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "sherli-reyna-mamani",
         "at_biografia": {
             "blocks": []
@@ -1539,7 +1539,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "beatriz-mamani",
         "at_biografia": {
             "blocks": []
@@ -1562,7 +1562,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "carmen-vega-flores",
         "at_biografia": {
             "blocks": []
@@ -1585,7 +1585,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "lourdes-carrasquilla",
         "at_biografia": {
             "blocks": []
@@ -1608,7 +1608,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 2,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "victor-hugo-quispe-bravo",
         "at_biografia": {
             "blocks": []
@@ -1629,7 +1629,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "benito-oscar-sinani-beltran",
         "at_biografia": {
             "blocks": []
@@ -1650,7 +1650,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 2,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "lizeth-mendoza-pinto",
         "at_biografia": {
             "blocks": []
@@ -1671,7 +1671,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "valentina-valdez-vega",
         "at_biografia": {
             "blocks": []
@@ -1692,7 +1692,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 2,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "vianey-parra-aguirre-cuellar",
         "at_biografia": {
             "blocks": []
@@ -1776,7 +1776,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "jose-alejandro-zegarra-espinoza",
         "at_biografia": {
             "blocks": []
@@ -1839,7 +1839,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 4,
-        "grado_academico_id": 1,
+        "grado_academico_id": 7,
         "at_slug": "valeria-cecilia-torrez-yanique",
         "at_biografia": {
             "blocks": []
@@ -1860,7 +1860,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 4,
-        "grado_academico_id": 1,
+        "grado_academico_id": 7,
         "at_slug": "oliver-adalid-sanga-castillo",
         "at_biografia": {
             "blocks": []
@@ -1881,7 +1881,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 4,
-        "grado_academico_id": 1,
+        "grado_academico_id": 7,
         "at_slug": "helen-noemi-mamani-choque",
         "at_biografia": {
             "blocks": []
@@ -1902,7 +1902,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 4,
-        "grado_academico_id": 1,
+        "grado_academico_id": 7,
         "at_slug": "mayra-lucia-sinani-mendoza",
         "at_biografia": {
             "blocks": []
@@ -1923,7 +1923,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 6,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "luis-zapata-escobar",
         "at_biografia": {
             "time": "1795895431000",
@@ -1954,7 +1954,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 2,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "h-g-wells",
         "at_biografia": {
             "time": "1795895431000",
@@ -1985,7 +1985,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 4,
-        "grado_academico_id": 1,
+        "grado_academico_id": 7,
         "at_slug": "ingrid-cabrera",
         "at_biografia": {
             "time": "1795895431000",
@@ -2016,7 +2016,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 4,
-        "grado_academico_id": 1,
+        "grado_academico_id": 7,
         "at_slug": "marianela-suxo",
         "at_biografia": {
             "time": "1795895431000",
@@ -2047,7 +2047,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 4,
-        "grado_academico_id": 1,
+        "grado_academico_id": 7,
         "at_slug": "eusebio-illimani",
         "at_biografia": {
             "time": "1795895431000",
@@ -2140,7 +2140,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 2,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "maria-eugenia-almeida-garcia",
         "at_biografia": {
             "time": "1795895432000",
@@ -2171,7 +2171,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 2,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "bladimir-morales-torrez",
         "at_biografia": {
             "time": "1795895432000",
@@ -2202,7 +2202,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 2,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "dafne-maritza-villa-cabero",
         "at_biografia": {
             "time": "1795895432000",
@@ -2233,7 +2233,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 2,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "edilberto-de-leon",
         "at_biografia": {
             "time": "1795895432000",
@@ -2264,7 +2264,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 2,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "pablo-moreira",
         "at_biografia": {
             "time": "1795895432000",
@@ -2295,7 +2295,7 @@
             "p_sitio_web": null
         },
         "tipo_autor_id": 2,
-        "grado_academico_id": 1,
+        "grado_academico_id": 6,
         "at_slug": "melanie-ortiz",
         "at_biografia": {
             "time": "1795895432000",

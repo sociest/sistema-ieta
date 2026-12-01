@@ -16,7 +16,7 @@ class CmsComiteEditorialService
 {
     public function obtenerTodos(?string $search = null, ?string $tipo = null, int $perPage = 10): LengthAwarePaginator
     {
-        $query = CmsComiteEditorial::with(['persona.media', 'cargo', 'institucion'])->latest('id');
+        $query = CmsComiteEditorial::with(['persona.media', 'persona.autor.gradoAcademico', 'cargo', 'institucion'])->latest('id');
 
         if ($tipo !== null && trim($tipo) !== '') {
             $query->where('ce_tipo', $tipo);
@@ -50,12 +50,12 @@ class CmsComiteEditorialService
 
     public function obtenerListado(): Collection
     {
-        return CmsComiteEditorial::with(['persona.media', 'cargo', 'institucion'])->get();
+        return CmsComiteEditorial::with(['persona.media', 'persona.autor.gradoAcademico', 'cargo', 'institucion'])->get();
     }
 
     public function obtenerPorId(int $id): CmsComiteEditorial
     {
-        return CmsComiteEditorial::with(['persona.user.roles', 'persona.media', 'cargo', 'institucion'])->findOrFail($id);
+        return CmsComiteEditorial::with(['persona.user.roles', 'persona.media', 'persona.autor.gradoAcademico', 'cargo', 'institucion'])->findOrFail($id);
     }
 
     public function guardar(array $data): CmsComiteEditorial
@@ -63,11 +63,14 @@ class CmsComiteEditorialService
         try {
             DB::beginTransaction();
 
+            $personaId = ! empty($data['persona_id']) ? (int) $data['persona_id'] : null;
+            $personaExistente = $personaId ? Persona::with('autor')->findOrFail($personaId) : null;
+
             $fullName = trim("{$data['p_nombre']} {$data['p_apellido_paterno']}".(! empty($data['p_apellido_materno']) ? " {$data['p_apellido_materno']}" : ''));
             $crearUsuario = filter_var($data['crear_usuario'] ?? false, FILTER_VALIDATE_BOOLEAN);
 
-            $userId = null;
-            if ($crearUsuario) {
+            $userId = $personaExistente?->user_id;
+            if ($crearUsuario && ! $userId) {
                 $password = ! empty($data['password']) ? Hash::make($data['password']) : Hash::make('Password123!');
                 $user = User::create([
                     'name' => $fullName,
@@ -82,16 +85,33 @@ class CmsComiteEditorialService
                 $userId = $user->id;
             }
 
-            // 2. Crear Persona
-            $persona = Persona::create([
-                'p_nombre' => $data['p_nombre'],
-                'p_apellido_paterno' => $data['p_apellido_paterno'],
-                'p_apellido_materno' => $data['p_apellido_materno'] ?? null,
-                'p_celular' => $data['p_celular'] ?? null,
-                'p_correo' => $data['p_correo'],
-                'p_sitio_web' => $data['p_sitio_web'] ?? null,
-                'user_id' => $userId,
-            ]);
+            // 2. Reutilizar Persona existente o crear una nueva
+            if ($personaExistente) {
+                $personaExistente->update([
+                    'p_nombre' => $data['p_nombre'],
+                    'p_apellido_paterno' => $data['p_apellido_paterno'],
+                    'p_apellido_materno' => $data['p_apellido_materno'] ?? null,
+                    'p_celular' => $data['p_celular'] ?? null,
+                    'p_correo' => $data['p_correo'] ?? $personaExistente->p_correo,
+                    'p_sitio_web' => $data['p_sitio_web'] ?? null,
+                    'user_id' => $userId,
+                ]);
+                $persona = $personaExistente;
+
+                if (! empty($data['grado_academico_id']) && $persona->autor) {
+                    $persona->autor->update(['grado_academico_id' => (int) $data['grado_academico_id']]);
+                }
+            } else {
+                $persona = Persona::create([
+                    'p_nombre' => $data['p_nombre'],
+                    'p_apellido_paterno' => $data['p_apellido_paterno'],
+                    'p_apellido_materno' => $data['p_apellido_materno'] ?? null,
+                    'p_celular' => $data['p_celular'] ?? null,
+                    'p_correo' => $data['p_correo'],
+                    'p_sitio_web' => $data['p_sitio_web'] ?? null,
+                    'user_id' => $userId,
+                ]);
+            }
 
             // Foto de perfil opcional con Spatie Media Library
             if (! empty($data['foto']) && $data['foto'] instanceof UploadedFile) {
@@ -109,7 +129,7 @@ class CmsComiteEditorialService
 
             DB::commit();
 
-            return $registro->load(['persona.user.roles', 'cargo', 'institucion']);
+            return $registro->load(['persona.user.roles', 'persona.autor.gradoAcademico', 'cargo', 'institucion']);
         } catch (Throwable $e) {
             DB::rollBack();
             throw $e;

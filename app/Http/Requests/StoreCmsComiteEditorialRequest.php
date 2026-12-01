@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Persona;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreCmsComiteEditorialRequest extends FormRequest
 {
@@ -40,11 +42,22 @@ class StoreCmsComiteEditorialRequest extends FormRequest
 
     public function rules(): array
     {
+        $personaId = $this->filled('persona_id') ? (int) $this->input('persona_id') : null;
+        $personaExistente = $personaId ? Persona::find($personaId) : null;
         $crearUsuario = $this->has('crear_usuario')
             ? filter_var($this->input('crear_usuario'), FILTER_VALIDATE_BOOLEAN)
             : false;
 
         $rules = [
+            // Vinculación opcional a Persona existente (ej: Autor/Investigador)
+            'persona_id' => [
+                'nullable',
+                'integer',
+                'exists:personas,id',
+                Rule::unique('cms_comite_editoriales', 'persona_id'),
+            ],
+            'grado_academico_id' => 'nullable|integer|exists:grado_academicos,id',
+
             // Datos de Persona
             'p_nombre' => 'required|string|max:150',
             'p_apellido_paterno' => 'required|string|max:150',
@@ -63,12 +76,14 @@ class StoreCmsComiteEditorialRequest extends FormRequest
             'ce_tipo' => 'required|in:Nacional,Internacional,Otro',
         ];
 
-        if ($crearUsuario) {
-            $rules['p_correo'] = 'required|email|max:255|unique:personas,p_correo|unique:users,email';
+        $uniquePersonaCorreo = Rule::unique('personas', 'p_correo')->ignore($personaId);
+
+        if ($crearUsuario && ! $personaExistente?->user_id) {
+            $rules['p_correo'] = ['required', 'email', 'max:255', $uniquePersonaCorreo, 'unique:users,email'];
             $rules['password'] = 'required|string|min:8';
             $rules['rol'] = 'nullable|string|exists:roles,name';
         } else {
-            $rules['p_correo'] = 'required|email|max:255|unique:personas,p_correo';
+            $rules['p_correo'] = [$personaId ? 'nullable' : 'required', 'email', 'max:255', $uniquePersonaCorreo];
             $rules['password'] = 'nullable|string';
             $rules['rol'] = 'nullable|string';
         }
@@ -79,6 +94,8 @@ class StoreCmsComiteEditorialRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'persona_id.exists' => 'La persona seleccionada no existe.',
+            'persona_id.unique' => 'Esta persona ya forma parte del Comité Editorial.',
             'p_nombre.required' => 'El nombre de la persona es obligatorio.',
             'p_apellido_paterno.required' => 'El apellido paterno es obligatorio.',
             'p_correo.required' => 'El correo electrónico es obligatorio.',

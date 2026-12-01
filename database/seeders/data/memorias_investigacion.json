@@ -254,7 +254,7 @@
     {
         "id": 116,
         "autor_id": 55,
-        "mdi_titulo": "Curso - Taller de SPSS nivel intermedio y análisis estadistico",
+        "mdi_titulo": "Curso - Taller de SPSS nivel intermedio y análisis estadístico",
         "mdi_descripcion": "Resolución HCF No. 885/2018 (aprobación de perfiles). Nota: solo se cuenta con la resolución de aprobación de los perfiles; no existe la resolución que apruebe el informe final de los proyectos. Con informe final de Proyecto de Investigación e Interacción Social.",
         "mdi_etiqueta": "Proyecto de Interacción Social",
         "mdi_enlace_url": null,
@@ -1208,7 +1208,7 @@
     {
         "id": 222,
         "autor_id": 11,
-        "mdi_titulo": "Curso de Programacion y Simulacion de Modelos de Prediccion Estocásticos (32 horas)",
+        "mdi_titulo": "Curso de Programación y Simulación de Modelos de Predicción Estocásticos (32 horas)",
         "mdi_descripcion": null,
         "mdi_etiqueta": "Proyecto de Interacción Social",
         "mdi_enlace_url": null,
@@ -1253,7 +1253,7 @@
     {
         "id": 227,
         "autor_id": 30,
-        "mdi_titulo": "Programacion Lineal Mixto - Logica (32 horas)",
+        "mdi_titulo": "Programación Lineal Mixto - Lógica (32 horas)",
         "mdi_descripcion": null,
         "mdi_etiqueta": "Proyecto de Investigación",
         "mdi_enlace_url": null,
@@ -1262,7 +1262,7 @@
     {
         "id": 228,
         "autor_id": 30,
-        "mdi_titulo": "Texto guia de ejercicios de programacion lineal (32 horas)",
+        "mdi_titulo": "Texto guía de ejercicios de programación lineal (32 horas)",
         "mdi_descripcion": null,
         "mdi_etiqueta": "Proyecto de Interacción Social",
         "mdi_enlace_url": null,

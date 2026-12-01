@@ -44,6 +44,29 @@ const form = useForm({
 });
 
 const imagePreview = ref(null);
+const esDocenteExterno = ref(false);
+const docenteExterno = ref('');
+
+const toggleDocenteExterno = () => {
+    if (esDocenteExterno.value) {
+        form.docente_id = '';
+    } else {
+        docenteExterno.value = '';
+    }
+};
+
+const syncDocenteExternoEnContenido = () => {
+    if (!esDocenteExterno.value || !docenteExterno.value.trim()) return;
+    const blocks = Array.isArray(form.ct_contenido?.blocks) ? [...form.ct_contenido.blocks] : [];
+    const textHtml = `<b>Dictado por:</b> ${docenteExterno.value.trim()}`;
+    const idx = blocks.findIndex((b) => typeof b?.data?.text === 'string' && /^Dictado\s+por:/i.test(b.data.text.replace(/<[^>]+>/g, '').trim()));
+    if (idx >= 0) {
+        blocks[idx] = { ...blocks[idx], data: { ...blocks[idx].data, text: textHtml } };
+    } else {
+        blocks.unshift({ id: `ext_${Date.now()}`, type: 'paragraph', data: { text: textHtml } });
+    }
+    form.ct_contenido = { ...(form.ct_contenido || {}), blocks };
+};
 
 const handleImageChange = (e) => {
     const file = e.target.files[0];
@@ -62,6 +85,7 @@ const getDocenteLabel = (doc) => {
 };
 
 const submit = () => {
+    syncDocenteExternoEnContenido();
     form.post(route('admin.cursos.store'), {
         forceFormData: true,
     });
@@ -162,15 +186,29 @@ onUnmounted(() => {
                             <InputError :message="form.errors.modalidad_curso_id" class="mt-2" />
                         </div>
 
-                        <!-- Docente Asignado (Select Dinámico) -->
+                        <!-- Docente Asignado (Select Dinámico + Switch Externo) -->
                         <div>
-                            <InputLabel for="docente_id" value="Docente / Instructor (Opcional)" class="font-bold text-[#14161C]" />
+                            <div class="flex items-center justify-between gap-2">
+                                <InputLabel for="docente_id" value="Docente / Instructor (Opcional)" class="font-bold text-[#14161C]" />
+                                <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                                    <input
+                                        type="checkbox"
+                                        v-model="esDocenteExterno"
+                                        @change="toggleDocenteExterno"
+                                        class="sr-only peer"
+                                    />
+                                    <div class="relative w-9 h-5 bg-gray-200 rounded-full peer peer-checked:bg-[#35449F] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div>
+                                    <span class="text-xs font-bold text-[#35449F]">Docente externo</span>
+                                </label>
+                            </div>
+
                             <select
+                                v-if="!esDocenteExterno"
                                 id="docente_id"
                                 v-model="form.docente_id"
                                 class="mt-1 block w-full rounded-xl border-gray-300 shadow-xs focus:border-[#35449F] focus:ring-2 focus:ring-[#35449F]/10 text-sm py-2.5"
                             >
-                                <option value="">Sin docente asignado (o docente externo)</option>
+                                <option value="">Sin docente asignado</option>
                                 <option
                                     v-for="doc in docentes"
                                     :key="doc.id"
@@ -179,9 +217,18 @@ onUnmounted(() => {
                                     {{ getDocenteLabel(doc) }}
                                 </option>
                             </select>
-                            <p class="text-[11px] text-gray-500 mt-1">
-                                Si el docente es externo o no figura en la lista de autores, déjalo sin asignar e inclúyelo en el Contenido Detallado (Editor.js).
-                            </p>
+
+                            <div v-else class="mt-1">
+                                <TextInput
+                                    v-model="docenteExterno"
+                                    type="text"
+                                    class="block w-full text-sm"
+                                    placeholder="Ej: M. Sc. Romer Machaca Aguilar (Instructor externo)"
+                                />
+                                <p class="text-[11px] text-gray-500 mt-1">
+                                    Este nombre se incluye en el contenido del curso para mostrarse en el detalle público sin alterar las tablas de autores.
+                                </p>
+                            </div>
                             <InputError :message="form.errors.docente_id" class="mt-2" />
                         </div>
 

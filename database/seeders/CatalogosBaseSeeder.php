@@ -44,6 +44,9 @@ class CatalogosBaseSeeder extends Seeder
             ['id' => 1, 'ga_nombre' => 'Licenciatura', 'ga_abreviatura' => 'Lic.', 'ga_descripcion' => 'Grado académico de pregrado.'],
             ['id' => 2, 'ga_nombre' => 'Maestría', 'ga_abreviatura' => 'M.Sc.', 'ga_descripcion' => 'Grado académico de postgrado maestría.'],
             ['id' => 3, 'ga_nombre' => 'Doctorado', 'ga_abreviatura' => 'Ph.D.', 'ga_descripcion' => 'Grado académico de doctorado.'],
+            ['id' => 6, 'ga_nombre' => 'Sin especificar', 'ga_abreviatura' => '', 'ga_descripcion' => 'Autor o investigador sin grado académico especificado en su trayectoria.'],
+            ['id' => 7, 'ga_nombre' => 'Estudiante Universitario', 'ga_abreviatura' => 'Univ.', 'ga_descripcion' => 'Estudiante universitario investigador de pregrado.'],
+            ['id' => 8, 'ga_nombre' => 'Profesional Independiente', 'ga_abreviatura' => '', 'ga_descripcion' => 'Profesional independiente o consultor externo.'],
         ];
         foreach ($grados as $item) {
             GradoAcademico::updateOrCreate(['id' => $item['id']], $item);

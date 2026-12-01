@@ -74,7 +74,22 @@ function formatDocenteValue(val: unknown): string {
 }
 
 const docenteName = computed(() => {
-  return formatDocenteValue(course.value?.docente)
+  const direct = formatDocenteValue(course.value?.docente)
+  if (direct) return direct
+
+  const blocks = (course.value?.contenido as { blocks?: Array<{ type?: string; data?: { text?: string } }> } | undefined)?.blocks
+  if (!Array.isArray(blocks)) return ''
+
+  for (const block of blocks) {
+    const rawText = block?.data?.text
+    if (typeof rawText !== 'string') continue
+    const plain = rawText.replace(/<[^>]+>/g, '').trim()
+    const match = plain.match(/^Dictado\s+por:\s*(.+)$/i)
+    if (match?.[1]) {
+      return match[1].trim()
+    }
+  }
+  return ''
 })
 
 useGsapReveal(courseRoot, {

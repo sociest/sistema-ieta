@@ -901,6 +901,7 @@ function isActive(to: string): boolean {
 @media (max-width: 1024px) {
   .app-header {
     height: 5.75rem;
+    overflow-x: clip;
   }
 
   .app-header--scrolled {

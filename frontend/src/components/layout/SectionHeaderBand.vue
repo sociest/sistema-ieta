@@ -141,6 +141,7 @@ withDefaults(defineProps<Props>(), {
   line-height: 1.15;
   color: var(--color-blanco);
   margin: 0;
+  overflow-wrap: break-word;
   animation: bandTextFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
@@ -150,6 +151,7 @@ withDefaults(defineProps<Props>(), {
   color: rgba(255, 255, 255, 0.88);
   margin: 0;
   max-width: 58ch;
+  overflow-wrap: break-word;
   animation: bandTextFade 0.5s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 

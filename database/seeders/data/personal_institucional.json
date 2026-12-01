@@ -29,6 +29,50 @@
             "updated_at": "2026-10-19T20:31:22.000000Z"
         }
     ],
+    "instituciones": [
+        {
+            "id": 1,
+            "inst_nombre": "Universidad Mayor de San Andrés (UMSA)",
+            "inst_pais": "Bolivia",
+            "inst_ciudad": "La Paz"
+        },
+        {
+            "id": 2,
+            "inst_nombre": "Universidad Anáhuac (Norte)",
+            "inst_pais": "México",
+            "inst_ciudad": "Ciudad de México"
+        },
+        {
+            "id": 3,
+            "inst_nombre": "Universidad de Bío-Bío",
+            "inst_pais": "Chile",
+            "inst_ciudad": "Concepción"
+        },
+        {
+            "id": 4,
+            "inst_nombre": "Universidad de Santiago de Chile",
+            "inst_pais": "Chile",
+            "inst_ciudad": "Santiago"
+        },
+        {
+            "id": 5,
+            "inst_nombre": "Universidad Nacional de Colombia",
+            "inst_pais": "Colombia",
+            "inst_ciudad": "Bogotá"
+        },
+        {
+            "id": 6,
+            "inst_nombre": "Universidad Nacional de Cuyo",
+            "inst_pais": "Argentina",
+            "inst_ciudad": "Mendoza"
+        },
+        {
+            "id": 7,
+            "inst_nombre": "Universidad Autónoma Juan Misael Saracho (UAJMS)",
+            "inst_pais": "Bolivia",
+            "inst_ciudad": "Tarija"
+        }
+    ],
     "personal": [
         {
             "id": 1,
@@ -57,17 +101,127 @@
             },
             "per_biografia": null,
             "per_estado": true
+        },
+        {
+            "id": 3,
+            "cargo_id": 1,
+            "persona": {
+                "id": 53,
+                "p_nombre": "Jaime Tito",
+                "p_apellido_paterno": "Pinto",
+                "p_apellido_materno": "Ajhuacho",
+                "p_correo": "titojaime_pinto@yahoo.com",
+                "p_telefono": null
+            },
+            "per_biografia": "Director del Instituto de Estadística Teórica y Aplicada (IETA), Carrera de Estadística - UMSA.",
+            "per_estado": true
         }
     ],
     "comite": [
         {
             "id": 1,
-            "persona_id": 15,
+            "persona_id": 53,
             "cargo_id": 1,
             "institucion_id": 1,
+            "ce_tipo": "Nacional"
+        },
+        {
+            "id": 2,
+            "persona_id": 280,
+            "cargo_id": 3,
+            "institucion_id": 2,
+            "ce_tipo": "Internacional"
+        },
+        {
+            "id": 3,
+            "cargo_id": 3,
+            "institucion_id": 3,
+            "ce_tipo": "Internacional",
+            "persona": {
+                "id": 281,
+                "p_nombre": "Yolanda M.",
+                "p_apellido_paterno": "Gómez",
+                "p_apellido_materno": "Olmos",
+                "p_correo": "ygomez@ubiobio.cl",
+                "p_telefono": null
+            }
+        },
+        {
+            "id": 4,
+            "persona_id": 26,
+            "cargo_id": 3,
+            "institucion_id": 4,
+            "ce_tipo": "Internacional"
+        },
+        {
+            "id": 5,
+            "cargo_id": 3,
+            "institucion_id": 5,
+            "ce_tipo": "Internacional",
+            "persona": {
+                "id": 282,
+                "p_nombre": "Luz Mery",
+                "p_apellido_paterno": "González",
+                "p_apellido_materno": "García",
+                "p_correo": "lgonzalezg@unal.edu.co",
+                "p_telefono": null
+            }
+        },
+        {
+            "id": 6,
+            "cargo_id": 3,
+            "institucion_id": 5,
+            "ce_tipo": "Internacional",
+            "persona": {
+                "id": 283,
+                "p_nombre": "Martha Patricia",
+                "p_apellido_paterno": "Bohorquez",
+                "p_apellido_materno": "Castañeda",
+                "p_correo": "mpbohorquezc@unal.edu.co",
+                "p_telefono": null
+            }
+        },
+        {
+            "id": 7,
+            "cargo_id": 3,
+            "institucion_id": 6,
+            "ce_tipo": "Internacional",
+            "persona": {
+                "id": 284,
+                "p_nombre": "Adriana",
+                "p_apellido_paterno": "D'Amelio",
+                "p_apellido_materno": null,
+                "p_correo": "estat06@hotmail.com",
+                "p_telefono": null
+            }
+        },
+        {
+            "id": 8,
+            "cargo_id": 3,
+            "institucion_id": 7,
             "ce_tipo": "Nacional",
-            "created_at": "2026-10-13T14:49:46.000000Z",
-            "updated_at": "2026-10-13T23:48:00.000000Z"
+            "persona": {
+                "id": 285,
+                "p_nombre": "María Eugenia",
+                "p_apellido_paterno": "Aparicio",
+                "p_apellido_materno": "Torrico",
+                "p_correo": "apariciouajms@gmail.com",
+                "p_telefono": null
+            }
+        },
+        {
+            "id": 9,
+            "cargo_id": 3,
+            "institucion_id": 7,
+            "ce_tipo": "Nacional",
+            "persona": {
+                "id": 286,
+                "p_nombre": "Arminda Flora",
+                "p_apellido_paterno": "Casso",
+                "p_apellido_materno": "Lisarazu",
+                "p_correo": "armindacasso@gmail.com",
+                "p_telefono": null
+            }
         }
     ]
 }

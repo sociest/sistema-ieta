@@ -221,27 +221,20 @@ const filteredIssues = computed(() => {
 })
 
 const selectedAuthorProgram = ref('')
-const selectedAuthorSpecialty = ref('')
 const authorSort = ref<'name-asc' | 'name-desc'>('name-asc')
 
 const authorPrograms = computed(() => {
   return [...new Set(authorsResource.items.value.map((a) => a.tipo_autor?.nombre).filter(Boolean))] as string[]
 })
 
-const authorSpecialties = computed(() => {
-  return [...new Set(authorsResource.items.value.map((a) => a.especialidad?.nombre).filter(Boolean))] as string[]
-})
-
 const displayedAuthors = computed(() => {
   const query = authorQuery.value.trim().toLocaleLowerCase()
   const prog = selectedAuthorProgram.value
-  const spec = selectedAuthorSpecialty.value
 
   let list = authorsResource.items.value.filter((author) => {
     const matchesQuery = !query || `${authorName(author)} ${author.intereses_cientificos ?? ''}`.toLocaleLowerCase().includes(query)
     const matchesProgram = !prog || author.tipo_autor?.nombre === prog
-    const matchesSpecialty = !spec || author.especialidad?.nombre === spec
-    return matchesQuery && matchesProgram && matchesSpecialty
+    return matchesQuery && matchesProgram
   })
 
   list = [...list].sort((a, b) => {
@@ -260,7 +253,6 @@ function authorPath(author: AuthorApiItem) {
 function clearAuthorFilters() {
   authorQuery.value = ''
   selectedAuthorProgram.value = ''
-  selectedAuthorSpecialty.value = ''
   authorSort.value = 'name-asc'
 }
 
@@ -274,11 +266,15 @@ const committeeGroups = computed(() => {
 })
 
 function memberName(member: EditorialMemberApiItem) {
-  return member.persona?.nombre_completo?.trim() ||
+  const base =
+    member.persona?.nombre_completo?.trim() ||
     [member.persona?.p_nombre, member.persona?.p_apellido_paterno, member.persona?.p_apellido_materno]
       .filter(Boolean)
       .join(' ') ||
     'Integrante del comité'
+
+  const abbr = (member as { grado_academico?: { abreviatura?: string | null } | null }).grado_academico?.abreviatura
+  return abbr ? `${base}, ${abbr}` : base
 }
 
 function memberInstitution(member: EditorialMemberApiItem) {
@@ -535,13 +531,6 @@ onMounted(() => {
                 <select v-model="selectedAuthorProgram" class="filter-select-input" aria-label="Filtrar por tipo de autor">
                   <option value="">Tipo de autor</option>
                   <option v-for="prog in authorPrograms" :key="prog" :value="prog">{{ prog }}</option>
-                </select>
-              </div>
-
-              <div class="filter-select-wrapper">
-                <select v-model="selectedAuthorSpecialty" class="filter-select-input" aria-label="Filtrar por disciplina científica">
-                  <option value="">Disciplina científica</option>
-                  <option v-for="spec in authorSpecialties" :key="spec" :value="spec">{{ spec }}</option>
                 </select>
               </div>
 

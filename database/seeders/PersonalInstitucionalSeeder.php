@@ -87,7 +87,20 @@ class PersonalInstitucionalSeeder extends Seeder
             }
         }
 
-        // 3. Comité Editorial
+        // 3. Instituciones y Comité Editorial
+        if (! empty($data['instituciones'])) {
+            foreach ($data['instituciones'] as $inst) {
+                Instituciones::updateOrCreate(
+                    ['id' => $inst['id']],
+                    [
+                        'inst_nombre' => $inst['inst_nombre'],
+                        'inst_pais' => $inst['inst_pais'] ?? null,
+                        'inst_ciudad' => $inst['inst_ciudad'] ?? null,
+                    ]
+                );
+            }
+        }
+
         if (! empty($data['comite'])) {
             $institucionDefault = Instituciones::find(1)?->id
                 ?? Instituciones::firstOrCreate(
@@ -97,7 +110,23 @@ class PersonalInstitucionalSeeder extends Seeder
 
             foreach ($data['comite'] as $c) {
                 $personaId = $c['persona_id'] ?? null;
-                if (! $personaId || ! Persona::withTrashed()->where('id', $personaId)->exists()) {
+
+                if (! empty($c['persona'])) {
+                    $pData = $c['persona'];
+                    $persona = Persona::withTrashed()->updateOrCreate(
+                        ['id' => $pData['id']],
+                        [
+                            'p_nombre' => $pData['p_nombre'],
+                            'p_apellido_paterno' => $pData['p_apellido_paterno'] ?? null,
+                            'p_apellido_materno' => $pData['p_apellido_materno'] ?? null,
+                            'p_correo' => $pData['p_correo'] ?? null,
+                            'p_celular' => $pData['p_celular'] ?? $pData['p_telefono'] ?? null,
+                            'p_sitio_web' => $pData['p_sitio_web'] ?? null,
+                            'deleted_at' => null,
+                        ]
+                    );
+                    $personaId = $persona->id;
+                } elseif (! $personaId || ! Persona::withTrashed()->where('id', $personaId)->exists()) {
                     $comitePersonaId = $c['persona_id'] ?? 15;
                     $persona = Persona::withTrashed()->updateOrCreate(
                         ['id' => $comitePersonaId],
@@ -140,6 +169,7 @@ class PersonalInstitucionalSeeder extends Seeder
             DB::statement("SELECT setval(pg_get_serial_sequence('personal', 'id'), COALESCE(MAX(id), 1)) FROM personal;");
             DB::statement("SELECT setval(pg_get_serial_sequence('personas', 'id'), COALESCE(MAX(id), 1)) FROM personas;");
             DB::statement("SELECT setval(pg_get_serial_sequence('cargo_institucionales', 'id'), COALESCE(MAX(id), 1)) FROM cargo_institucionales;");
+            DB::statement("SELECT setval(pg_get_serial_sequence('instituciones', 'id'), COALESCE(MAX(id), 1)) FROM instituciones;");
             DB::statement("SELECT setval(pg_get_serial_sequence('cms_comite_editoriales', 'id'), COALESCE(MAX(id), 1)) FROM cms_comite_editoriales;");
         }
     }

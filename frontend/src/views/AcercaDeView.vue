@@ -4,8 +4,6 @@ import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import {
   Compass,
-  Download,
-  ExternalLink,
   Eye,
   FileText,
   GraduationCap,
@@ -40,9 +38,7 @@ const missionImagePath = 'assets/images/acerca-de/mision.jpeg'
 const visionImagePath = 'assets/images/acerca-de/vision.jpeg'
 const objectivesImagePath = 'assets/images/acerca-de/objetivos.jpeg'
 
-const REGULATION_DRIVE_URL = 'https://drive.google.com/file/d/16txUClDbVJTTxl0bQp39WEylU3WaH2gU/view'
 const REGULATION_PREVIEW_URL = 'https://drive.google.com/file/d/16txUClDbVJTTxl0bQp39WEylU3WaH2gU/preview'
-const REGULATION_DOWNLOAD_URL = 'https://drive.google.com/uc?export=download&id=16txUClDbVJTTxl0bQp39WEylU3WaH2gU'
 
 const defaultMission =
   'El Instituto de Estadística Teórica y Aplicada (IETA) tiene como misión generar, desarrollar y difundir conocimiento científico riguroso en estadística y ciencia de datos, aportando soluciones metodológicas de alto impacto para la investigación interdisciplinaria y el progreso social y económico del país.'
@@ -298,8 +294,8 @@ onMounted(() => {
               <!-- Top Centered Intro -->
               <div class="about-intro-section">
                 <h2 class="about-intro-title">Instituto de Estadística Teórica y Aplicada</h2>
-                <p v-if="content.mision" class="about-intro-lead">
-                  {{ content.mision }}
+                <p class="about-intro-lead">
+                  El Instituto de Estadística Teórica y Aplicada tiene el objetivo de incentivar e innovar la investigación e interacción social en estudiantes y docentes sabiendo que la estadística se constituye en una ciencia científica transversal de uso y aplicación a todas las ciencias del conocimiento humano.
                 </p>
               </div>
 
@@ -571,51 +567,30 @@ onMounted(() => {
             </section>
 
             <!-- 5. REGLAMENTO -->
-            <section v-else-if="activeTab === 'reglamento'" class="about-panel about-panel--wide about-reveal">
+            <section v-else-if="activeTab === 'reglamento'" class="about-panel about-panel--wide about-reveal regulation-no-print">
               <header class="panel-header panel-header--centered">
                 <h2 class="panel-title">{{ t('tabs.regulations') }}</h2>
 
               </header>
 
-              <!-- Document Banner & Direct Drive Actions -->
+              <!-- Document Banner (solo visible en pantalla, no imprimible ni descargable) -->
               <div class="regulation-document-banner">
                 <div class="regulation-doc-info">
                   <div class="regulation-icon-badge">
                     <FileText :size="28" aria-hidden="true" />
                   </div>
                   <div>
-                    <span class="regulation-type-pill">Documento Oficial</span>
+                    <span class="regulation-type-pill">Documento Oficial · Solo Lectura</span>
                     <h3 class="regulation-title">Reglamento Interno y Estatutos del IETA</h3>
                     <p class="regulation-desc">
-                      Aprobado mediante la Resolución N° 082/94 del Honorable Consejo Universitario (HCU) y articulado a los estatutos de la Universidad Mayor de San Andrés (UMSA) y la Facultad de Ciencias Puras y Naturales (FCPN).
+                      Aprobado el 8 de diciembre de 2021 mediante Resolución HCU 715/2021 del Honorable Consejo Universitario (UMSA) y articulado a los estatutos de la Facultad de Ciencias Puras y Naturales (FCPN).
                     </p>
                   </div>
                 </div>
-
-                <div class="regulation-actions">
-                  <a
-                    :href="REGULATION_DOWNLOAD_URL"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-regulation-download"
-                  >
-                    <Download :size="16" aria-hidden="true" />
-                    <span>Descargar PDF</span>
-                  </a>
-                  <a
-                    :href="REGULATION_DRIVE_URL"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-regulation-drive"
-                  >
-                    <ExternalLink :size="16" aria-hidden="true" />
-                    <span>Abrir en Google Drive</span>
-                  </a>
-                </div>
               </div>
 
-              <!-- Interactive Google Drive Embedded PDF Viewer -->
-              <div class="regulation-pdf-frame-wrapper">
+              <!-- Interactive Google Drive Embedded PDF Viewer (solo lectura) -->
+              <div class="regulation-pdf-frame-wrapper" oncontextmenu="return false">
                 <div class="regulation-frame-header">
                 </div>
                 <iframe
@@ -1679,6 +1654,12 @@ onMounted(() => {
   .history-card,
   .regulation-card {
     flex-direction: column;
+  }
+}
+
+@media print {
+  .regulation-no-print {
+    display: none !important;
   }
 }
 </style>

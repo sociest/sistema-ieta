@@ -7,6 +7,7 @@ use App\Http\Requests\StoreCmsComiteEditorialRequest;
 use App\Http\Requests\UpdateCmsComiteEditorialRequest;
 use App\Models\CargoInstitucional;
 use App\Models\CmsComiteEditorial;
+use App\Models\GradoAcademico;
 use App\Models\Instituciones;
 use App\Models\Persona;
 use App\Services\CmsComiteEditorialService;
@@ -41,9 +42,12 @@ class CmsComiteEditorialController extends Controller
     public function create(): Response
     {
         return Inertia::render('Admin/ComiteEditorial/Create', [
-            'personas' => Persona::orderBy('p_nombre')->get(),
+            'personas' => Persona::with(['user.roles', 'media', 'autor.gradoAcademico', 'comitesEditoriales:id,persona_id'])
+                ->orderBy('p_nombre')
+                ->get(),
             'cargos' => CargoInstitucional::orderBy('ci_nombre')->get(),
             'instituciones' => Instituciones::orderBy('inst_nombre')->get(),
+            'grados' => GradoAcademico::orderBy('ga_nombre')->get(),
             'roles' => Role::pluck('name'),
         ]);
     }
