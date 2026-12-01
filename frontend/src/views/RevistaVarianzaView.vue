@@ -770,6 +770,34 @@ onMounted(() => {
             </div>
           </div>
 
+          <!-- Apartado de Documentos Oficiales para Autores -->
+          <div class="varianza-author-docs-banner" style="margin-bottom: 1.5rem; padding: 1.25rem 1.5rem; border-radius: 1rem; background: #f8fafc; border: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+            <div>
+              <h3 style="margin: 0; font-size: 1rem; font-weight: 800; color: #1e293b;">Documentos Oficiales para Postulación</h3>
+              <p style="margin: 0.25rem 0 0; font-size: 0.85rem; color: #475569;">Descarga o abre los formatos requeridos para remitir tu artículo a Revista Varianza.</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+              <a
+                href="https://docs.google.com/document/d/10cMoGiTLJpP3zK1xEpc9flzW2agmaJon/edit"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.95rem; border-radius: 0.65rem; background: #35449f; color: #ffffff; font-size: 0.82rem; font-weight: 700; text-decoration: none;"
+              >
+                <FileText :size="15" aria-hidden="true" />
+                <span>Nota de Presentación</span>
+              </a>
+              <a
+                href="https://docs.google.com/document/d/1vmPzLXqxGT5bJTfkfbgXeNXjlD6B-OCr/edit?usp=drive_link&ouid=109785919279048905847&rtpof=true&sd=true"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.95rem; border-radius: 0.65rem; background: #ffffff; color: #35449f; border: 1.5px solid #35449f; font-size: 0.82rem; font-weight: 700; text-decoration: none;"
+              >
+                <FileText :size="15" aria-hidden="true" />
+                <span>Nota de Autorización de Publicación</span>
+              </a>
+            </div>
+          </div>
+
           <!-- Loading & Error States -->
           <p v-if="guidelinesResource.loading.value && guidelinesResource.items.value.length === 0" class="varianza-resource-state" role="status">
             Cargando normas e instrucciones…

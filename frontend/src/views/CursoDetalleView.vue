@@ -92,6 +92,22 @@ const docenteName = computed(() => {
   return ''
 })
 
+const inversionDisplay = computed(() => {
+  const blocks = (course.value?.contenido as { blocks?: Array<{ data?: { text?: string } }> } | undefined)?.blocks
+  if (Array.isArray(blocks)) {
+    for (const block of blocks) {
+      const rawText = block?.data?.text
+      if (typeof rawText !== 'string') continue
+      const plain = rawText.replace(/<[^>]+>/g, '').trim()
+      const match = plain.match(/^Inversi[oó]n:\s*(.+)$/i)
+      if (match?.[1]) {
+        return match[1].trim()
+      }
+    }
+  }
+  return course.value?.costo ? String(course.value.costo) : ''
+})
+
 useGsapReveal(courseRoot, {
   selector: '.course-reveal',
   stagger: 0.08,
@@ -250,12 +266,12 @@ useGsapReveal(courseRoot, {
                 <dd class="factsheet-item__desc">{{ course.duracion }}</dd>
               </div>
 
-              <div v-if="course.costo" class="factsheet-item factsheet-item--cost">
+              <div v-if="inversionDisplay" class="factsheet-item factsheet-item--cost">
                 <dt class="factsheet-item__term">
                   <Banknote :size="16" class="term-icon" aria-hidden="true" />
                   <span>Inversión</span>
                 </dt>
-                <dd class="factsheet-item__desc cost-value">{{ course.costo }}</dd>
+                <dd class="factsheet-item__desc cost-value">{{ inversionDisplay }}</dd>
               </div>
             </dl>
 

@@ -34,13 +34,6 @@ const titleWithDegree = computed(() => {
   return name.value
 })
 
-const subtitle = computed(() => {
-  const parts = []
-  if (author.value?.tipo_autor?.nombre) parts.push(author.value.tipo_autor.nombre)
-  parts.push('Carrera de Estadística · UMSA')
-  return parts.join(' · ')
-})
-
 const photo = computed(() => mediaUrl(author.value?.persona?.foto_url))
 
 const leadSummary = computed(() => {
@@ -69,7 +62,6 @@ useGsapReveal(authorRoot, {
   <div ref="authorRoot">
     <SectionHeaderBand
       :title="titleWithDegree"
-      :subtitle="author?.especialidad?.nombre || 'Investigador / Autor de Revista Varianza'"
     />
 
     <main class="container view-body unified-profile">
@@ -115,7 +107,6 @@ useGsapReveal(authorRoot, {
           <!-- Left Column -->
           <div class="profile-hero__intro">
             <h1 class="profile-hero__name">{{ titleWithDegree }}</h1>
-            <p class="profile-hero__subtitle">{{ subtitle }}</p>
 
             <!-- Minimal black accent bar -->
             <div class="profile-hero__accent-bar" aria-hidden="true"></div>

@@ -46,6 +46,7 @@ const form = useForm({
 const imagePreview = ref(null);
 const esDocenteExterno = ref(false);
 const docenteExterno = ref('');
+const inversionTexto = ref('');
 
 const toggleDocenteExterno = () => {
     if (esDocenteExterno.value) {
@@ -55,16 +56,29 @@ const toggleDocenteExterno = () => {
     }
 };
 
-const syncDocenteExternoEnContenido = () => {
-    if (!esDocenteExterno.value || !docenteExterno.value.trim()) return;
+const syncExtrasEnContenido = () => {
     const blocks = Array.isArray(form.ct_contenido?.blocks) ? [...form.ct_contenido.blocks] : [];
-    const textHtml = `<b>Dictado por:</b> ${docenteExterno.value.trim()}`;
-    const idx = blocks.findIndex((b) => typeof b?.data?.text === 'string' && /^Dictado\s+por:/i.test(b.data.text.replace(/<[^>]+>/g, '').trim()));
-    if (idx >= 0) {
-        blocks[idx] = { ...blocks[idx], data: { ...blocks[idx].data, text: textHtml } };
-    } else {
-        blocks.unshift({ id: `ext_${Date.now()}`, type: 'paragraph', data: { text: textHtml } });
+
+    if (esDocenteExterno.value && docenteExterno.value.trim()) {
+        const textHtml = `<b>Dictado por:</b> ${docenteExterno.value.trim()}`;
+        const idx = blocks.findIndex((b) => typeof b?.data?.text === 'string' && /^Dictado\s+por:/i.test(b.data.text.replace(/<[^>]+>/g, '').trim()));
+        if (idx >= 0) {
+            blocks[idx] = { ...blocks[idx], data: { ...blocks[idx].data, text: textHtml } };
+        } else {
+            blocks.unshift({ id: `ext_${Date.now()}`, type: 'paragraph', data: { text: textHtml } });
+        }
     }
+
+    if (inversionTexto.value.trim()) {
+        const invHtml = `<b>Inversión:</b> ${inversionTexto.value.trim()}`;
+        const idxInv = blocks.findIndex((b) => typeof b?.data?.text === 'string' && /^Inversi[oó]n:/i.test(b.data.text.replace(/<[^>]+>/g, '').trim()));
+        if (idxInv >= 0) {
+            blocks[idxInv] = { ...blocks[idxInv], data: { ...blocks[idxInv].data, text: invHtml } };
+        } else {
+            blocks.push({ id: `inv_${Date.now()}`, type: 'paragraph', data: { text: invHtml } });
+        }
+    }
+
     form.ct_contenido = { ...(form.ct_contenido || {}), blocks };
 };
 
@@ -85,7 +99,7 @@ const getDocenteLabel = (doc) => {
 };
 
 const submit = () => {
-    syncDocenteExternoEnContenido();
+    syncExtrasEnContenido();
     form.post(route('admin.cursos.store'), {
         forceFormData: true,
     });
@@ -332,6 +346,21 @@ onUnmounted(() => {
                             />
                             <p class="text-[11px] text-gray-400 mt-1">Ingresa 0 para indicar que es de acceso libre o gratuito.</p>
                             <InputError :message="form.errors.ct_costo" class="mt-2" />
+                        </div>
+
+                        <!-- Inversión diferenciada (texto) -->
+                        <div class="sm:col-span-2 md:col-span-3">
+                            <InputLabel for="inversion_texto" value="Detalle de Inversión Diferenciada (Opcional)" class="font-bold text-[#14161C]" />
+                            <TextInput
+                                id="inversion_texto"
+                                v-model="inversionTexto"
+                                type="text"
+                                class="mt-1 block w-full"
+                                placeholder="Ej: 100 Bs. Estudiantes en General — 150 Bs. Profesionales"
+                            />
+                            <p class="text-[11px] text-gray-500 mt-1">
+                                Si se completa, se mostrará en la Ficha Informativa pública del curso en lugar del monto numérico simple (sin alterar la BD).
+                            </p>
                         </div>
                     </div>
                 </div>

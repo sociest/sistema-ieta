@@ -1,16 +1,15 @@
 <script setup lang="ts">
 import { computed, ref, onMounted, onUnmounted } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { ChevronDown, Globe } from '@lucide/vue'
+import { ChevronDown } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 import logoIeta from '@/assets/images/logoieta_400.png'
 import type { InstitutionConfigApiItem } from '@/api/types'
 import { mediaUrl } from '@/api/response'
-import apiClient from '@/services/api'
 
 const props = defineProps<{ institutionConfig?: InstitutionConfigApiItem | null }>()
 const route = useRoute()
-const { locale, t } = useI18n()
+const { t } = useI18n()
 
 const logoUrl = computed(() => mediaUrl(props.institutionConfig?.logo_principal_url) || logoIeta)
 const institutionName = computed(
@@ -42,36 +41,11 @@ function closeMenu() {
   menuOpen.value = false
 }
 
-// Language menu dropdown toggle
-const langOpen = ref(false)
-function toggleLang() {
-  langOpen.value = !langOpen.value
-}
-function selectLang(newLocale: string) {
-  locale.value = newLocale
-  apiClient.defaults.headers.common['Accept-Language'] = newLocale
-  try {
-    localStorage.setItem('ieta-locale', newLocale)
-  } catch {
-    // safe fallback
-  }
-  langOpen.value = false
-}
-
-function handleClickOutside(event: MouseEvent) {
-  const target = event.target as HTMLElement
-  if (!target.closest('.lang-dropdown-wrapper')) {
-    langOpen.value = false
-  }
-}
-
 onMounted(() => {
   window.addEventListener('scroll', handleScroll, { passive: true })
-  document.addEventListener('click', handleClickOutside)
 })
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
-  document.removeEventListener('click', handleClickOutside)
 })
 
 interface NavSubItem {
@@ -200,42 +174,6 @@ function isActive(to: string): boolean {
           >
             {{ t('nav.contact') }}
           </RouterLink>
-
-          <!-- Language Selector Pill -->
-          <div class="lang-dropdown-wrapper">
-            <button
-              type="button"
-              class="lang-pill"
-              :aria-expanded="langOpen"
-              aria-label="Seleccionar idioma"
-              @click="toggleLang"
-            >
-              <span>{{ locale.toUpperCase() }}</span>
-              <ChevronDown
-                :size="13"
-                class="lang-pill__chevron"
-                :class="{ 'lang-pill__chevron--open': langOpen }"
-              />
-            </button>
-            <div v-if="langOpen" class="lang-dropdown">
-              <button
-                type="button"
-                class="lang-opt"
-                :class="{ 'lang-opt--active': locale === 'es' }"
-                @click="selectLang('es')"
-              >
-                Español (ES)
-              </button>
-              <button
-                type="button"
-                class="lang-opt"
-                :class="{ 'lang-opt--active': locale === 'en' }"
-                @click="selectLang('en')"
-              >
-                English (EN)
-              </button>
-            </div>
-          </div>
         </div>
 
         <!-- Main Navigation Bar with Tab Dropdowns -->
@@ -298,13 +236,6 @@ function isActive(to: string): boolean {
           <RouterLink to="/contacto" class="mobile-utility-link" @click="closeMenu">
             {{ t('nav.contact') }}
           </RouterLink>
-          <button
-            type="button"
-            class="lang-pill"
-            @click="selectLang(locale === 'es' ? 'en' : 'es')"
-          >
-            <span>{{ locale === 'es' ? 'EN (English)' : 'ES (Español)' }}</span>
-          </button>
         </div>
 
         <div v-for="item in navItems" :key="item.to" class="mobile-nav-group">

@@ -1187,17 +1187,6 @@ onMounted(() => {
           </a>
 
           <a
-            v-if="selectedDataset.bdd_url"
-            class="dataset-modal-btn dataset-modal-btn--secondary"
-            :href="mediaUrl(selectedDataset.bdd_url)"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Database :size="16" aria-hidden="true" />
-            <span>Descargar Base de Datos</span>
-          </a>
-
-          <a
             v-if="selectedDataset.url"
             class="dataset-modal-btn dataset-modal-btn--outline"
             :href="selectedDataset.url"

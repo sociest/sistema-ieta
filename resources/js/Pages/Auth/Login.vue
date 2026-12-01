@@ -194,13 +194,9 @@ const submit = () => {
             </p>
         </form>
 
-        <!-- FOOTER: ENLACE AL PORTAL INSTITUCIONAL -->
+        <!-- FOOTER -->
         <template #footer>
-            <div class="flex items-center justify-center gap-4 text-[13.5px] font-semibold text-slate-600">
-                <Link href="/" class="hover:text-[#35449F] transition flex items-center gap-1.5">
-                    <span>← Volver al Portal Académico</span>
-                </Link>
-                <span>•</span>
+            <div class="flex items-center justify-center text-[13.5px] font-semibold text-slate-600">
                 <span class="text-slate-500">IETA UMSA © 2026</span>
             </div>
         </template>

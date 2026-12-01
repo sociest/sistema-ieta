@@ -606,5 +606,46 @@
         "deleted_at": null,
         "created_at": "2026-11-28T14:27:54.000000Z",
         "updated_at": "2026-11-28T14:27:54.000000Z"
+    },
+    {
+        "id": 10,
+        "ia_titulo_seccion": "DOCUMENTOS Y FORMATOS PARA AUTORES",
+        "ia_contenido": {
+            "time": 1796155200000,
+            "blocks": [
+                {
+                    "id": "doc_autores_intro",
+                    "type": "paragraph",
+                    "data": {
+                        "text": "Para completar el envío de su manuscrito a la Revista Varianza, descargue, complete y adjunte los siguientes documentos oficiales:"
+                    }
+                },
+                {
+                    "id": "doc_autores_list",
+                    "type": "list",
+                    "data": {
+                        "style": "unordered",
+                        "items": [
+                            {
+                                "content": "<b>Nota de Presentación:</b> <a href=\"https://docs.google.com/document/d/10cMoGiTLJpP3zK1xEpc9flzW2agmaJon/edit\" target=\"_blank\" rel=\"noopener noreferrer\">Abrir / Descargar Nota de Presentación (Word / Google Docs)</a>",
+                                "meta": {},
+                                "items": []
+                            },
+                            {
+                                "content": "<b>Nota de Autorización de Publicación:</b> <a href=\"https://docs.google.com/document/d/1vmPzLXqxGT5bJTfkfbgXeNXjlD6B-OCr/edit?usp=drive_link&ouid=109785919279048905847&rtpof=true&sd=true\" target=\"_blank\" rel=\"noopener noreferrer\">Abrir / Descargar Nota de Autorización de Publicación (Word / Google Docs)</a>",
+                                "meta": {},
+                                "items": []
+                            }
+                        ]
+                    }
+                }
+            ],
+            "version": "2.31.7"
+        },
+        "ia_orden": 10,
+        "ia_activo": true,
+        "deleted_at": null,
+        "created_at": "2026-12-01T16:20:00.000000Z",
+        "updated_at": "2026-12-01T16:20:00.000000Z"
     }
 ]

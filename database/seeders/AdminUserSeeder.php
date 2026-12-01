@@ -21,6 +21,9 @@ class AdminUserSeeder extends Seeder
 
         $adminRole = Role::firstOrCreate(['name' => 'administrador', 'guard_name' => 'web']);
 
+        // Eliminar usuario de prueba heredado si existiera en producción
+        User::whereRaw('LOWER(name) LIKE ?', ['%cermiedo%'])->delete();
+
         $users = User::all();
         if ($users->isNotEmpty()) {
             foreach ($users as $user) {
