@@ -164,9 +164,8 @@ function isActive(to: string): boolean {
 
       <!-- ── Right Column: Utilities Top + Navigation Bottom ─── -->
       <div class="header-right-col">
-        <!-- Top Utility Row: Ingresar, Contacto, Idioma -->
+        <!-- Top Utility Row: Contacto -->
         <div class="header-utility-row">
-          <a href="/login" class="utility-link">{{ t('nav.login') }}</a>
           <RouterLink
             to="/contacto"
             class="utility-link"
@@ -276,10 +275,6 @@ function isActive(to: string): boolean {
             </RouterLink>
           </div>
         </div>
-
-        <a href="/login" class="header-mobile-nav__ingresar" @click="closeMenu">
-          {{ t('nav.login') }}
-        </a>
       </nav>
     </Transition>
   </header>

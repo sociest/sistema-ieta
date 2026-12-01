@@ -15,15 +15,17 @@ class CmsComiteEditorialResource extends JsonResource
             'cargo_id' => $this->cargo_id,
             'institucion_id' => $this->institucion_id,
             'tipo' => $this->ce_tipo,
-            'grado_academico' => $this->whenLoaded('persona', function () {
-                $grado = $this->persona?->autor?->gradoAcademico;
+            'grado_academico' => (function () {
+                $grado = $this->relationLoaded('gradoAcademico') && $this->gradoAcademico
+                    ? $this->gradoAcademico
+                    : ($this->relationLoaded('persona') ? $this->persona?->autor?->gradoAcademico : null);
 
                 return $grado ? [
                     'id' => $grado->id,
                     'nombre' => $grado->ga_nombre,
                     'abreviatura' => $grado->ga_abreviatura,
                 ] : null;
-            }),
+            })(),
             'persona' => $this->whenLoaded('persona'),
             'cargo' => new CargoInstitucionalResource($this->whenLoaded('cargo')),
             'institucion' => new InstitucionResource($this->whenLoaded('institucion')),

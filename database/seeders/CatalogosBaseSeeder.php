@@ -26,14 +26,14 @@ class CatalogosBaseSeeder extends Seeder
     {
         Model::unguard();
 
-        // 1. Tipos de Autor / Investigador
+        // 1. Tipos de Autor / Investigador (simplificados a 3 categorías activas)
         $tiposAutor = [
-            ['id' => 1, 'ta_nombre' => 'Docente Titular', 'ta_descripcion' => 'Docente titular e investigador de planta.', 'ta_estado' => true],
-            ['id' => 2, 'ta_nombre' => 'Docente Externo', 'ta_descripcion' => 'Docente o investigador colaborador externo.', 'ta_estado' => true],
-            ['id' => 3, 'ta_nombre' => 'Docente Investigador', 'ta_descripcion' => 'Docente enfocado primordialmente a proyectos de investigación.', 'ta_estado' => true],
+            ['id' => 1, 'ta_nombre' => 'Docente Titular', 'ta_descripcion' => 'Docente titular e investigador de planta.', 'ta_estado' => false],
+            ['id' => 2, 'ta_nombre' => 'Profesional Externo', 'ta_descripcion' => 'Profesional independiente o investigador colaborador externo.', 'ta_estado' => true],
+            ['id' => 3, 'ta_nombre' => 'Docente Investigador', 'ta_descripcion' => 'Docente enfocado primordialmente a proyectos de investigación.', 'ta_estado' => false],
             ['id' => 4, 'ta_nombre' => 'Estudiante Investigador', 'ta_descripcion' => 'Estudiante de grado o postgrado en rol de tesista o auxiliar.', 'ta_estado' => true],
-            ['id' => 5, 'ta_nombre' => 'Docente Emérito', 'ta_descripcion' => 'Docente emérito destacado de la carrera.', 'ta_estado' => true],
-            ['id' => 6, 'ta_nombre' => 'Docente', 'ta_descripcion' => 'Docente o autor general sin categoría específica asignada.', 'ta_estado' => true],
+            ['id' => 5, 'ta_nombre' => 'Docente Emérito', 'ta_descripcion' => 'Docente emérito destacado de la carrera.', 'ta_estado' => false],
+            ['id' => 6, 'ta_nombre' => 'Docente', 'ta_descripcion' => 'Docente de la Carrera de Estadística / IETA.', 'ta_estado' => true],
         ];
         foreach ($tiposAutor as $item) {
             TipoAutor::updateOrCreate(['id' => $item['id']], $item);

@@ -336,9 +336,9 @@ watch(newsId, loadNews, { immediate: true })
 
 .article-cover {
   width: 100%;
-  max-height: 32rem;
+  height: auto;
   border-radius: var(--radius-md);
-  object-fit: cover;
+  object-fit: contain;
   box-shadow: 0 4px 18px rgba(20, 22, 28, 0.08);
 }
 

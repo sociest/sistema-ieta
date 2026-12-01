@@ -220,21 +220,13 @@ const filteredIssues = computed(() => {
   })
 })
 
-const selectedAuthorProgram = ref('')
 const authorSort = ref<'name-asc' | 'name-desc'>('name-asc')
-
-const authorPrograms = computed(() => {
-  return [...new Set(authorsResource.items.value.map((a) => a.tipo_autor?.nombre).filter(Boolean))] as string[]
-})
 
 const displayedAuthors = computed(() => {
   const query = authorQuery.value.trim().toLocaleLowerCase()
-  const prog = selectedAuthorProgram.value
 
   let list = authorsResource.items.value.filter((author) => {
-    const matchesQuery = !query || `${authorName(author)} ${author.intereses_cientificos ?? ''}`.toLocaleLowerCase().includes(query)
-    const matchesProgram = !prog || author.tipo_autor?.nombre === prog
-    return matchesQuery && matchesProgram
+    return !query || `${authorName(author)} ${author.intereses_cientificos ?? ''}`.toLocaleLowerCase().includes(query)
   })
 
   list = [...list].sort((a, b) => {
@@ -252,7 +244,6 @@ function authorPath(author: AuthorApiItem) {
 
 function clearAuthorFilters() {
   authorQuery.value = ''
-  selectedAuthorProgram.value = ''
   authorSort.value = 'name-asc'
 }
 
@@ -522,18 +513,6 @@ onMounted(() => {
           <!-- Top Filter Bar (Reference Image 1 Style) -->
           <div class="people-filter-bar">
             <div class="people-filter-bar__left">
-              <div class="filter-by-label">
-                <SlidersHorizontal :size="16" aria-hidden="true" />
-                <span>Filtrar por</span>
-              </div>
-
-              <div class="filter-select-wrapper">
-                <select v-model="selectedAuthorProgram" class="filter-select-input" aria-label="Filtrar por tipo de autor">
-                  <option value="">Tipo de autor</option>
-                  <option v-for="prog in authorPrograms" :key="prog" :value="prog">{{ prog }}</option>
-                </select>
-              </div>
-
               <div class="filter-search-wrapper">
                 <Search :size="15" class="filter-search-icon" aria-hidden="true" />
                 <input

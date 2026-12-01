@@ -13,8 +13,14 @@ class CmsComiteEditorial extends Model
         'persona_id',
         'cargo_id',
         'institucion_id',
+        'grado_academico_id',
         'ce_tipo',
     ];
+
+    public function gradoAcademico(): BelongsTo
+    {
+        return $this->belongsTo(GradoAcademico::class, 'grado_academico_id');
+    }
 
     public function persona(): BelongsTo
     {

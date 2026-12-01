@@ -16,7 +16,7 @@ class CmsComiteEditorialService
 {
     public function obtenerTodos(?string $search = null, ?string $tipo = null, int $perPage = 10): LengthAwarePaginator
     {
-        $query = CmsComiteEditorial::with(['persona.media', 'persona.autor.gradoAcademico', 'cargo', 'institucion'])->latest('id');
+        $query = CmsComiteEditorial::with(['persona.media', 'persona.autor.gradoAcademico', 'gradoAcademico', 'cargo', 'institucion'])->latest('id');
 
         if ($tipo !== null && trim($tipo) !== '') {
             $query->where('ce_tipo', $tipo);
@@ -50,12 +50,12 @@ class CmsComiteEditorialService
 
     public function obtenerListado(): Collection
     {
-        return CmsComiteEditorial::with(['persona.media', 'persona.autor.gradoAcademico', 'cargo', 'institucion'])->get();
+        return CmsComiteEditorial::with(['persona.media', 'persona.autor.gradoAcademico', 'gradoAcademico', 'cargo', 'institucion'])->get();
     }
 
     public function obtenerPorId(int $id): CmsComiteEditorial
     {
-        return CmsComiteEditorial::with(['persona.user.roles', 'persona.media', 'persona.autor.gradoAcademico', 'cargo', 'institucion'])->findOrFail($id);
+        return CmsComiteEditorial::with(['persona.user.roles', 'persona.media', 'persona.autor.gradoAcademico', 'gradoAcademico', 'cargo', 'institucion'])->findOrFail($id);
     }
 
     public function guardar(array $data): CmsComiteEditorial

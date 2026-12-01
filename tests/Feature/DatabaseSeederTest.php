@@ -18,6 +18,6 @@ test('la suite completa de DatabaseSeeder se ejecuta al 100% sin errores de colu
     $this->assertDatabaseCount('cms_noticias', 4);
     $this->assertDatabaseCount('cms_galerias', 6);
     $this->assertDatabaseHas('personas', ['p_nombre' => 'Ramiro', 'p_apellido_paterno' => 'Coa']);
-    $this->assertDatabaseHas('users', ['email' => 'admin@ieta.edu.bo']);
+    $this->assertDatabaseHas('users', ['email' => 'ieta@umsa.bo']);
     $this->assertDatabaseHas('cms_lineas_investigaciones', ['id' => 1]);
 });

@@ -123,14 +123,16 @@
             "persona_id": 53,
             "cargo_id": 1,
             "institucion_id": 1,
-            "ce_tipo": "Nacional"
+            "ce_tipo": "Nacional",
+            "grado_academico_id": 6
         },
         {
             "id": 2,
             "persona_id": 280,
             "cargo_id": 3,
             "institucion_id": 2,
-            "ce_tipo": "Internacional"
+            "ce_tipo": "Internacional",
+            "grado_academico_id": 3
         },
         {
             "id": 3,
@@ -144,14 +146,16 @@
                 "p_apellido_materno": "Olmos",
                 "p_correo": "ygomez@ubiobio.cl",
                 "p_telefono": null
-            }
+            },
+            "grado_academico_id": 3
         },
         {
             "id": 4,
             "persona_id": 26,
             "cargo_id": 3,
             "institucion_id": 4,
-            "ce_tipo": "Internacional"
+            "ce_tipo": "Internacional",
+            "grado_academico_id": 3
         },
         {
             "id": 5,
@@ -165,7 +169,8 @@
                 "p_apellido_materno": "García",
                 "p_correo": "lgonzalezg@unal.edu.co",
                 "p_telefono": null
-            }
+            },
+            "grado_academico_id": 3
         },
         {
             "id": 6,
@@ -179,7 +184,8 @@
                 "p_apellido_materno": "Castañeda",
                 "p_correo": "mpbohorquezc@unal.edu.co",
                 "p_telefono": null
-            }
+            },
+            "grado_academico_id": 3
         },
         {
             "id": 7,
@@ -193,7 +199,8 @@
                 "p_apellido_materno": null,
                 "p_correo": "estat06@hotmail.com",
                 "p_telefono": null
-            }
+            },
+            "grado_academico_id": 2
         },
         {
             "id": 8,
@@ -207,7 +214,8 @@
                 "p_apellido_materno": "Torrico",
                 "p_correo": "apariciouajms@gmail.com",
                 "p_telefono": null
-            }
+            },
+            "grado_academico_id": 2
         },
         {
             "id": 9,
@@ -221,7 +229,8 @@
                 "p_apellido_materno": "Lisarazu",
                 "p_correo": "armindacasso@gmail.com",
                 "p_telefono": null
-            }
+            },
+            "grado_academico_id": 2
         }
     ]
 }

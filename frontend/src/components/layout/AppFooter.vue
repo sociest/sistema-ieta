@@ -170,6 +170,8 @@ function formatTime(value: string) {
       <div class="container footer-bottom__inner">
         <p class="footer-bottom__copy">
           {{ institutionCopyright }}
+          <span class="footer-bottom__sep" aria-hidden="true">·</span>
+          <a href="/login" class="footer-bottom__admin-link">Acceder</a>
         </p>
         <!-- Redes sociales — íconos funcionales con aria-label — Guía §9 -->
         <div class="footer-social" role="list" aria-label="Redes sociales">
@@ -589,6 +591,28 @@ function formatTime(value: string) {
 .app-footer--editorial .footer-bottom__copy {
   color: #555;
   font-size: 0.6875rem;
+}
+
+.footer-bottom__sep {
+  margin-inline: 0.45rem;
+  opacity: 0.5;
+}
+
+.footer-bottom__admin-link {
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.72;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.footer-bottom__admin-link:hover {
+  opacity: 1;
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.app-footer--editorial .footer-bottom__admin-link:hover {
+  color: #f30060;
 }
 
 /* ── Breakpoints Responsive ──────────────────────────────────── */

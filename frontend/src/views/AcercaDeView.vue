@@ -1627,6 +1627,17 @@ onMounted(() => {
   }
   .objectives-showcase-container {
     grid-template-columns: 1fr;
+    padding: 1.25rem;
+    gap: 1.5rem;
+  }
+  .objectives-img-frame {
+    min-height: 14rem;
+    max-height: 20rem;
+  }
+  .objectives-content-col,
+  .objectives-editor-box {
+    min-width: 0;
+    overflow-wrap: break-word;
   }
 }
 

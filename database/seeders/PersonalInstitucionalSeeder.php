@@ -156,6 +156,7 @@ class PersonalInstitucionalSeeder extends Seeder
                         'persona_id' => $personaId,
                         'cargo_id' => $cargoId,
                         'institucion_id' => $institucionId,
+                        'grado_academico_id' => $c['grado_academico_id'] ?? null,
                         'ce_tipo' => in_array($c['ce_tipo'] ?? '', ['Nacional', 'Internacional', 'Otro']) ? $c['ce_tipo'] : 'Nacional',
                     ]
                 );

@@ -37,7 +37,7 @@ class AdminUserSeeder extends Seeder
             }
         } else {
             $admin = User::firstOrCreate(
-                ['email' => 'admin@ieta.edu.bo'],
+                ['email' => 'ieta@umsa.bo'],
                 [
                     'name' => 'Administrador IETA',
                     'password' => Hash::make('Admin*2026'),
