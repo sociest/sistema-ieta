@@ -1,50 +1,5 @@
 [
     {
-        "id": 1,
-        "ct_titulo": "Curso de Machine Learning",
-        "tipo_curso_id": 2,
-        "modalidad_curso_id": 2,
-        "docente_id": 12,
-        "ct_fecha_inicio": "2026-01-01",
-        "ct_fecha_fin": "2026-01-02",
-        "ct_hora_inicio": null,
-        "ct_hora_fin": null,
-        "ct_duracion": "40",
-        "ct_descripcion": "La carrera de Computación de la Sede Quito invita a participar del curso de formación continua: Machine Learning a estudiantes, graduados y al público interesado en el aprendizaje automático.",
-        "ct_contenido": {
-            "time": "1794089074250",
-            "blocks": [
-                {
-                    "id": "PwIigIRgg0",
-                    "type": "paragraph",
-                    "data": {
-                        "text": "Machine Learning (aprendizaje automático) es la ciencia detrás de los algoritmos que permite como a Facebook reconocer un rostro, y a Shazam identificar una canción y a Watson realizar un diagnóstico médico."
-                    }
-                },
-                {
-                    "id": "T5_-gg6a1H",
-                    "type": "paragraph",
-                    "data": {
-                        "text": "Los participantes aprenderán el funcionamiento de los algoritmos como: k-NN, Support Vector Machines, Redes Neuronales, k-means, por medio de prácticas en MATLAB, así como la comprensión de sus fundamentos matemáticos."
-                    }
-                },
-                {
-                    "id": "PKCUMOkuuO",
-                    "type": "paragraph",
-                    "data": {
-                        "text": "El curso tendrá una duración de 40 horas y tiene el valor de 200 dólares para estudiantes y graduados y 250 dólares para público externo."
-                    }
-                }
-            ],
-            "version": "2.31.7"
-        },
-        "ct_email_info": null,
-        "ct_telefono_ref": null,
-        "ct_slug": "curso-de-machine-learning",
-        "ct_activo": true,
-        "ct_costo": "250.00"
-    },
-    {
         "id": 2,
         "ct_titulo": "Análisis Exploratorio de Datos con el paquete DPLYR de R Studio",
         "tipo_curso_id": 2,

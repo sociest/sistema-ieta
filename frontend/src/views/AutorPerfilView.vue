@@ -120,10 +120,24 @@ useGsapReveal(authorRoot, {
             <!-- Minimal black accent bar -->
             <div class="profile-hero__accent-bar" aria-hidden="true"></div>
 
-            <!-- Lead Quote / Summary -->
-            <p class="profile-hero__lead">
-              {{ leadSummary }}
+            <!-- Intereses científicos si existen -->
+            <p v-if="author.intereses_cientificos" class="profile-hero__lead mb-5">
+              {{ author.intereses_cientificos }}
             </p>
+
+            <!-- Trayectoria e Investigación directamente en el bloque principal -->
+            <div class="profile-body__section mt-4">
+              <h2 class="profile-body__heading">
+                Trayectoria e Investigación
+              </h2>
+
+              <div v-if="author.biografia" class="profile-bio-content">
+                <EditorJsContent :content="author.biografia" />
+              </div>
+              <p v-else class="profile-body__text">
+                Docente e investigador comprometido con el avance de las ciencias estadísticas y metodológicas en Bolivia y la región. Sus contribuciones forman parte del acervo científico de la Revista Varianza y de las líneas de investigación activas en el IETA.
+              </p>
+            </div>
           </div>
 
           <!-- Right Column: Photo + Metadata Box directly below -->
@@ -190,20 +204,6 @@ useGsapReveal(authorRoot, {
 
         <!-- 2. LOWER CONTENT BODY -->
         <section class="profile-body">
-          <!-- Biography / Trajectory -->
-          <div class="profile-body__section">
-            <h2 class="profile-body__heading">
-              Trayectoria e Investigación
-            </h2>
-
-            <div v-if="author.biografia" class="profile-bio-content">
-              <EditorJsContent :content="author.biografia" />
-            </div>
-            <p v-else class="profile-body__text">
-              Docente e investigador comprometido con el avance de las ciencias estadísticas y metodológicas en Bolivia y la región. Sus contribuciones forman parte del acervo científico de la Revista Varianza y de las líneas de investigación activas en el IETA.
-            </p>
-          </div>
-
           <!-- Published Articles in Varianza -->
           <div class="profile-body__section">
             <h2 class="profile-body__heading">

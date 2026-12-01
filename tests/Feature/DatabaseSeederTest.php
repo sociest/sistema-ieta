@@ -13,7 +13,7 @@ test('la suite completa de DatabaseSeeder se ejecuta al 100% sin errores de colu
     $this->assertDatabaseCount('cms_autores', 82);
     $this->assertDatabaseCount('ediciones_varianzas', 27);
     $this->assertDatabaseCount('articulos', 189);
-    $this->assertDatabaseCount('cms_cursos', 2);
+    $this->assertDatabaseCount('cms_cursos', 1);
     $this->assertDatabaseCount('cms_comunicados', 2);
     $this->assertDatabaseCount('cms_noticias', 4);
     $this->assertDatabaseCount('cms_galerias', 6);

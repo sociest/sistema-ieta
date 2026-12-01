@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import AuthSplitLayout from './AuthSplitLayout.vue';
 
@@ -15,16 +15,42 @@ const form = useForm({
 });
 
 const showPassword = ref(false);
+const showErrorModal = ref(false);
+
+const normalizeAuthError = (msg) => {
+    if (!msg) return '';
+    if (msg.includes('do not match our records')) {
+        return 'Credenciales incorrectas. Verifica tu correo electrónico y contraseña e inténtalo nuevamente.';
+    }
+    if (msg.includes('Too many login attempts')) {
+        return 'Demasiados intentos de inicio de sesión. Por favor, espera unos segundos antes de volver a intentarlo.';
+    }
+    return msg;
+};
+
+const errorModalMessage = computed(() => {
+    return normalizeAuthError(form.errors.email || form.errors.password || '');
+});
 
 const togglePassword = () => {
     showPassword.value = !showPassword.value;
 };
 
+const closeErrorModal = () => {
+    showErrorModal.value = false;
+};
+
 const submit = () => {
+    showErrorModal.value = false;
     form.transform((data) => ({
         ...data,
         remember: form.remember ? 'on' : '',
     })).post(route('login'), {
+        onError: () => {
+            if (form.errors.email || form.errors.password) {
+                showErrorModal.value = true;
+            }
+        },
         onFinish: () => form.reset('password'),
     });
 };
@@ -76,7 +102,7 @@ const submit = () => {
                     />
                 </div>
                 <p v-if="form.errors.email" class="mt-1.5 text-[13.5px] font-semibold text-red-600">
-                    {{ form.errors.email }}
+                    {{ normalizeAuthError(form.errors.email) }}
                 </p>
             </div>
 
@@ -179,4 +205,38 @@ const submit = () => {
             </div>
         </template>
     </AuthSplitLayout>
+
+    <!-- POPUP CLÁSICO DE CREDENCIALES INCORRECTAS -->
+    <div
+        v-if="showErrorModal && errorModalMessage"
+        class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4"
+        @click.self="closeErrorModal"
+    >
+        <div
+            role="alertdialog"
+            aria-modal="true"
+            class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-red-100 text-center"
+        >
+            <div class="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-red-100 text-red-600">
+                <svg class="size-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008v.008H12v-.008zm9.303-3.376c.866 1.5-.217 3.374-1.948 3.374H4.645c-1.73 0-2.813-1.874-1.948-3.374l7.355-12.742c.866-1.5 3.03-1.5 3.896 0l7.355 12.742z" />
+                </svg>
+            </div>
+            <h3 class="text-lg font-black text-slate-900">
+                Acceso Denegado
+            </h3>
+            <p class="mt-2 text-[14.5px] font-medium text-slate-600 leading-relaxed">
+                {{ errorModalMessage }}
+            </p>
+            <div class="mt-6">
+                <button
+                    type="button"
+                    @click="closeErrorModal"
+                    class="w-full rounded-xl bg-[#35449F] hover:bg-[#283685] px-4 py-2.5 text-[14.5px] font-bold text-white transition cursor-pointer"
+                >
+                    Entendido
+                </button>
+            </div>
+        </div>
+    </div>
 </template>

@@ -25,6 +25,9 @@ class CmsCursosSeeder extends Seeder
 
         Model::unguard();
 
+        // Eliminar el curso de prueba ("Curso de Machine Learning") si existiera en BD
+        CmsCursos::where('ct_slug', 'curso-de-machine-learning')->delete();
+
         foreach ($cursos as $item) {
             $docenteId = ! empty($item['docente_id']) && Persona::withTrashed()->where('id', $item['docente_id'])->exists()
                 ? $item['docente_id']

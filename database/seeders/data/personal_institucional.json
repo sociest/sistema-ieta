@@ -32,12 +32,12 @@
     "personal": [
         {
             "id": 1,
-            "cargo_id": null,
+            "cargo_id": 2,
             "persona": {
                 "id": 14,
                 "p_nombre": "Ana María",
                 "p_apellido_paterno": "Panca",
-                "p_apellido_materno": "Perez",
+                "p_apellido_materno": "Pérez",
                 "p_correo": "ampanca@umsa.bo",
                 "p_telefono": null
             },
@@ -46,7 +46,7 @@
         },
         {
             "id": 2,
-            "cargo_id": null,
+            "cargo_id": 4,
             "persona": {
                 "id": 17,
                 "p_nombre": "Lidia",
