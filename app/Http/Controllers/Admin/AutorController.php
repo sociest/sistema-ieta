@@ -45,7 +45,7 @@ class AutorController extends Controller
     public function create(): Response
     {
         return Inertia::render('Admin/Autores/Create', [
-            'personas' => Persona::orderBy('p_nombre')->get(),
+            'personas' => Persona::buscadorListado(),
             'tipos' => TipoAutor::where('ta_estado', true)->orderBy('ta_nombre')->get(),
             'especialidades' => Especialidades::where('ep_estado', true)->orderBy('ep_nombre')->get(),
             'grados' => GradoAcademico::orderBy('ga_nombre')->get(),

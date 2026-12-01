@@ -165,6 +165,8 @@ class PersonalInstitucionalSeeder extends Seeder
 
         Model::reguard();
 
+        Persona::deduplicarRegistros();
+
         // 4. Sincronizar secuencias de PostgreSQL
         if (DB::getDriverName() === 'pgsql') {
             DB::statement("SELECT setval(pg_get_serial_sequence('personal', 'id'), COALESCE(MAX(id), 1)) FROM personal;");

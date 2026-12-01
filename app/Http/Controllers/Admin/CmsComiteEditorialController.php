@@ -42,9 +42,7 @@ class CmsComiteEditorialController extends Controller
     public function create(): Response
     {
         return Inertia::render('Admin/ComiteEditorial/Create', [
-            'personas' => Persona::with(['user.roles', 'media', 'autor.gradoAcademico', 'comitesEditoriales:id,persona_id'])
-                ->orderBy('p_nombre')
-                ->get(),
+            'personas' => Persona::buscadorListado(),
             'cargos' => CargoInstitucional::orderBy('ci_nombre')->get(),
             'instituciones' => Instituciones::orderBy('inst_nombre')->get(),
             'grados' => GradoAcademico::orderBy('ga_nombre')->get(),

@@ -14,6 +14,7 @@ import EditorJsContent from '@/components/common/EditorJsContent.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import SectionHeaderBand from '@/components/layout/SectionHeaderBand.vue'
 import { LineasInvestigacionRepository } from '@/api/repositories.js'
+import { mediaUrl } from '@/api/response'
 import { useGsapReveal } from '@/composables/useGsapReveal'
 
 interface ResearchLine {
@@ -46,15 +47,7 @@ useGsapReveal(lineRoot, {
   y: 18,
 })
 
-const imageUrl = computed(() => {
-  if (!line.value?.imagen_url) return undefined
-  try {
-    const url = new URL(line.value.imagen_url, apiBaseUrl)
-    return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : undefined
-  } catch {
-    return undefined
-  }
-})
+const imageUrl = computed(() => mediaUrl(line.value?.imagen_url))
 
 async function loadLine(id: string) {
   const sequence = ++requestSequence

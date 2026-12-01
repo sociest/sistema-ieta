@@ -6,6 +6,7 @@ import EmptyState from '@/components/common/EmptyState.vue'
 import SectionHeaderBand from '@/components/layout/SectionHeaderBand.vue'
 import TabNav from '@/components/common/TabNav.vue'
 import { LineasInvestigacionRepository } from '@/api/repositories.js'
+import { mediaUrl } from '@/api/response'
 import { useGsapReveal } from '@/composables/useGsapReveal'
 
 const router = useRouter()
@@ -43,7 +44,6 @@ interface LinesResponse {
 const lines = ref<ResearchLine[]>([])
 const loading = ref(true)
 const error = ref(false)
-const apiBaseUrl = import.meta.env.VITE_API_URL
 
 useGsapReveal(researchRoot, {
   selector: '.research-reveal',
@@ -71,13 +71,7 @@ function detailPath(line: ResearchLine): string {
 }
 
 function imageUrl(path?: string | null): string | undefined {
-  if (!path) return undefined
-  try {
-    const url = new URL(path, apiBaseUrl)
-    return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : undefined
-  } catch {
-    return undefined
-  }
+  return mediaUrl(path)
 }
 
 onMounted(() => loadLines())
