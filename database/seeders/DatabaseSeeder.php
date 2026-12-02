@@ -16,7 +16,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        Model::unguard();
+        if (! config('app.run_seeders', true)) {
+            $this->command?->info('Seeders desactivados (RUN_SEEDERS=false). Omitiendo DatabaseSeeder.');
+
+            return;
+        }
 
         Model::unguard();
 

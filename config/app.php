@@ -123,4 +123,6 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    'run_seeders' => filter_var(env('RUN_SEEDERS', true), FILTER_VALIDATE_BOOLEAN),
+
 ];
