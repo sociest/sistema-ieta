@@ -65,7 +65,7 @@ class UpdateAutorRequest extends FormRequest
 
             // Datos de Autor
             'tipo_autor_id' => 'required|integer|exists:tipo_autores,id',
-            'especialidades' => 'required|array|min:1',
+            'especialidades' => 'nullable|array',
             'especialidades.*' => 'integer|exists:especialidades,id',
             'grado_academico_id' => 'required|integer|exists:grado_academicos,id',
             'at_biografia' => 'nullable|array',

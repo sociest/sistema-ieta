@@ -60,6 +60,7 @@ class CatalogosBaseSeeder extends Seeder
             ['id' => 4, 'ep_nombre' => 'Econometría Financiera', 'ep_descripcion' => 'Riesgo financiero, series temporales y volatilidad.', 'ep_estado' => true],
             ['id' => 5, 'ep_nombre' => 'Muestreo y Encuestas', 'ep_descripcion' => 'Diseño muestral complejo, inferencia y encuestas de hogares.', 'ep_estado' => true],
             ['id' => 6, 'ep_nombre' => 'Series de Tiempo', 'ep_descripcion' => 'Pronósticos, modelos ARIMA/GARCH y análisis espectral.', 'ep_estado' => true],
+            ['id' => 7, 'ep_nombre' => 'Sin especificar', 'ep_descripcion' => 'Especialidad o disciplina científica aún no especificada.', 'ep_estado' => true],
         ];
         foreach ($especialidades as $item) {
             Especialidades::updateOrCreate(['id' => $item['id']], $item);

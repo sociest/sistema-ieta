@@ -113,14 +113,6 @@ const navItems = computed<NavItem[]>(() => [
       { label: 'Revistas de Estadística', to: '/recursos/revistas-de-estadistica' },
     ],
   },
-  {
-    label: 'Galería',
-    to: '/multimedia',
-  },
-  {
-    label: t('nav.news'),
-    to: '/noticias',
-  },
 ])
 
 function isActive(to: string): boolean {
@@ -164,8 +156,22 @@ function isActive(to: string): boolean {
 
       <!-- ── Right Column: Utilities Top + Navigation Bottom ─── -->
       <div class="header-right-col">
-        <!-- Top Utility Row: Contacto -->
+        <!-- Top Utility Row: Galería, Noticias, Contacto -->
         <div class="header-utility-row">
+          <RouterLink
+            to="/multimedia"
+            class="utility-link"
+            :class="{ 'utility-link--active': isActive('/multimedia') }"
+          >
+            Galería
+          </RouterLink>
+          <RouterLink
+            to="/noticias"
+            class="utility-link"
+            :class="{ 'utility-link--active': isActive('/noticias') }"
+          >
+            {{ t('nav.news') }}
+          </RouterLink>
           <RouterLink
             to="/contacto"
             class="utility-link"
@@ -232,6 +238,12 @@ function isActive(to: string): boolean {
         aria-label="Navegación principal (móvil)"
       >
         <div class="mobile-nav__utility-row">
+          <RouterLink to="/multimedia" class="mobile-utility-link" @click="closeMenu">
+            Galería
+          </RouterLink>
+          <RouterLink to="/noticias" class="mobile-utility-link" @click="closeMenu">
+            {{ t('nav.news') }}
+          </RouterLink>
           <RouterLink to="/contacto" class="mobile-utility-link" @click="closeMenu">
             {{ t('nav.contact') }}
           </RouterLink>

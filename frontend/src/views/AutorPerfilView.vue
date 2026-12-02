@@ -44,11 +44,23 @@ const leadSummary = computed(() => {
 })
 
 const specialtyName = computed(() => {
-  if (author.value?.especialidad?.nombre) return author.value.especialidad.nombre
-  if (author.value?.especialidades?.length) {
-    return author.value.especialidades.map((s) => s.nombre).join(', ')
+  const isUnassigned = (name?: string | null) => {
+    const normalized = (name ?? '').trim().toLowerCase()
+    return !normalized || normalized === 'sin especificar' || normalized === 'sin asignar'
   }
-  return 'Estadística Teórica y Aplicada'
+
+  if (author.value?.especialidades?.length) {
+    const valid = author.value.especialidades
+      .map((s) => s.nombre)
+      .filter((name) => !isUnassigned(name))
+    return valid.length ? valid.join(', ') : null
+  }
+
+  if (author.value?.especialidad?.nombre && !isUnassigned(author.value.especialidad.nombre)) {
+    return author.value.especialidad.nombre
+  }
+
+  return null
 })
 
 useGsapReveal(authorRoot, {
@@ -155,7 +167,7 @@ useGsapReveal(authorRoot, {
                 </dd>
               </div>
 
-              <div class="aside-meta-item">
+              <div v-if="specialtyName" class="aside-meta-item">
                 <dt class="aside-meta-label">Disciplinas Científicas</dt>
                 <dd class="aside-meta-val">
                   <span>{{ specialtyName }}</span>

@@ -84,7 +84,7 @@ class AutoresPersonasSeeder extends Seeder
             if (! empty($item['especialidades_ids']) && is_array($item['especialidades_ids'])) {
                 $validEspecialidades = Especialidades::whereIn('id', $item['especialidades_ids'])->pluck('id')->toArray();
                 if (! empty($validEspecialidades)) {
-                    $autor->especialidades()->syncWithoutDetaching($validEspecialidades);
+                    $autor->especialidades()->sync($validEspecialidades);
                 }
             }
         }

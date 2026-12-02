@@ -425,7 +425,7 @@ const submit = () => {
 
                                 <div>
                                     <div class="flex items-center justify-between mb-1.5">
-                                        <InputLabel value="Especialidades *" class="text-[15.5px] font-bold text-gray-900" />
+                                        <InputLabel value="Especialidades (Opcional)" class="text-[15.5px] font-bold text-gray-900" />
                                         <span class="text-xs text-indigo-600 font-bold bg-indigo-50 px-2 py-0.5 rounded-full">
                                             {{ form.especialidades.length }} seleccionada(s)
                                         </span>

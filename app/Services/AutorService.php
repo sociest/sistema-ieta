@@ -273,10 +273,10 @@ class AutorService
             ]);
 
             // Sincronizar especialidades N:M
-            if (isset($data['especialidades'])) {
-                $registro->especialidades()->sync($data['especialidades']);
+            if (array_key_exists('especialidades', $data)) {
+                $registro->especialidades()->sync($data['especialidades'] ?? []);
             } elseif (isset($data['especialidad_id'])) {
-                $registro->especialidades()->sync([$data['especialidad_id']]);
+                $registro->especialidades()->sync($data['especialidad_id'] ? [$data['especialidad_id']] : []);
             }
 
             DB::commit();
