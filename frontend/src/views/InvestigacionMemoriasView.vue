@@ -359,6 +359,7 @@ onMounted(() => {
   font-size: 1.08rem;
   font-weight: 700;
   line-height: 1.35;
+  text-transform: uppercase;
   margin: 0;
 }
 

@@ -547,7 +547,6 @@ onMounted(() => {
               :key="author.id"
               :name="authorName(author)"
               :degree="author.grado_academico?.abreviatura || undefined"
-              :institution="'Carrera de Estadística · UMSA'"
               :image="mediaUrl(author.persona?.foto_url)"
               :to="authorPath(author)"
               :compact="authorViewMode === 'list'"

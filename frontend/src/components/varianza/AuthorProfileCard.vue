@@ -30,10 +30,6 @@ const displayName = computed(() => {
     </div>
     <div class="author-card__copy">
       <h3 class="author-card__name">{{ displayName }}</h3>
-      <p v-if="role || specialty" class="author-card__role">{{ role || specialty }}</p>
-      <p v-if="institution || (role && specialty)" class="author-card__institution">
-        {{ institution || specialty }}
-      </p>
     </div>
   </RouterLink>
 </template>

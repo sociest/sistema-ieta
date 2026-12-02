@@ -98,14 +98,6 @@ const navItems = computed<NavItem[]>(() => [
     ],
   },
   {
-    label: 'Cursos',
-    to: '/cursos',
-  },
-  {
-    label: t('nav.services'),
-    to: '/servicios',
-  },
-  {
     label: t('nav.resources'),
     to: '/recursos',
     children: [
@@ -113,6 +105,15 @@ const navItems = computed<NavItem[]>(() => [
       { label: 'Revistas de Estadística', to: '/recursos/revistas-de-estadistica' },
     ],
   },
+  {
+    label: 'Cursos',
+    to: '/cursos',
+  },
+  {
+    label: t('nav.services'),
+    to: '/servicios',
+  },
+
 ])
 
 function isActive(to: string): boolean {
