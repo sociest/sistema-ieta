@@ -534,8 +534,8 @@ const onImgError = (id) => {
             </div>
 
             <!-- Paginación -->
-            <div v-if="props.revistas?.links && list.length > 0" class="flex justify-center pt-2">
-                <Pagination :links="props.revistas.links" />
+            <div v-if="props.revistas?.links && list.length > 0" class="pt-2">
+                <Pagination :meta="props.revistas" />
             </div>
         </div>
 

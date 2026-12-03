@@ -15,7 +15,18 @@ const props = defineProps({
 
 const formatDate = (dateStr) => {
     if (!dateStr) return 'No especificado';
-    return new Date(dateStr).toLocaleDateString('es-ES', {
+    const match = /^(\d{4}-\d{2}-\d{2})/.exec(String(dateStr).trim());
+    if (match) {
+        const [year, month, day] = match[1].split('-').map(Number);
+        return new Date(year, month - 1, day).toLocaleDateString('es-ES', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+        });
+    }
+    const parsed = new Date(dateStr);
+    if (Number.isNaN(parsed.getTime())) return String(dateStr);
+    return parsed.toLocaleDateString('es-ES', {
         year: 'numeric',
         month: 'long',
         day: 'numeric',

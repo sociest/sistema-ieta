@@ -30,6 +30,7 @@ class AutorController extends Controller
 
     public function index(Request $request): Response
     {
+        $user = $request->user();
         $search = $request->input('search');
         $perPage = (int) $request->input('per_page', 10);
 
@@ -39,6 +40,7 @@ class AutorController extends Controller
                 'search' => $search,
                 'per_page' => $perPage,
             ],
+            'puede_gestionar' => $user && ($user->hasRole('administrador') || $user->can('autores.gestionar')),
         ]);
     }
 
@@ -61,12 +63,14 @@ class AutorController extends Controller
             ->with('success', 'Autor registrado correctamente.');
     }
 
-    public function show(int|Autor $autore): Response
+    public function show(Request $request, int|Autor $autore): Response
     {
         $id = $autore instanceof Autor ? $autore->id : (int) $autore;
+        $user = $request->user();
 
         return Inertia::render('Admin/Autores/Show', [
             'autor' => $this->autorService->obtenerPorId($id),
+            'puede_gestionar' => $user && ($user->hasRole('administrador') || $user->can('autores.gestionar')),
         ]);
     }
 

@@ -24,6 +24,11 @@ const isAdmin = computed(() => {
     return !!page.props.auth?.user?.is_admin;
 });
 
+const isComiteEditorial = computed(() => {
+    const user = page.props.auth?.user;
+    return !!(user?.is_comite_editorial && !user?.is_admin);
+});
+
 watch(
     () => page.props.flash,
     (flash) => {
@@ -134,6 +139,21 @@ const openGroups = ref({
 const toggleGroup = (group) => {
     openGroups.value[group] = !openGroups.value[group];
 };
+
+const supportVideos = [
+    {
+        title: 'Registrar Nuevas Revistas Varianza',
+        url: 'https://youtu.be/iESvmKeTvSQ',
+    },
+    {
+        title: 'Registrar Nuevos Artículos',
+        url: 'https://youtu.be/NiwhlvWP1XI',
+    },
+    {
+        title: 'Registrar Autores de Varianza',
+        url: 'https://youtu.be/bDp04aeIgK4',
+    },
+];
 </script>
 
 <template>
@@ -230,6 +250,118 @@ const toggleGroup = (group) => {
                                 <span>Mis Artículos Científicos</span>
                             </Link>
 
+                            <Link
+                                :href="route('profile.show')"
+                                :class="[
+                                    route().current('profile.show')
+                                        ? 'bg-[#35449F] text-white font-bold shadow-xs'
+                                        : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100/80 font-medium'
+                                ]"
+                                class="flex items-center space-x-3.5 px-4 py-2.5 rounded-xl text-[15px] font-semibold transition-all duration-200 group"
+                            >
+                                <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                </svg>
+                                <span>Mi Perfil</span>
+                            </Link>
+
+                            <Link
+                                :href="route('two-factor.setup')"
+                                :class="[
+                                    route().current('two-factor.setup')
+                                        ? 'bg-[#35449F] text-white font-bold shadow-xs'
+                                        : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100/80 font-medium'
+                                ]"
+                                class="flex items-center space-x-3.5 px-4 py-2.5 rounded-xl text-[15px] font-semibold transition-all duration-200 group"
+                            >
+                                <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                </svg>
+                                <span>Seguridad / 2FA</span>
+                            </Link>
+                        </nav>
+                    </div>
+                </template>
+
+                <!-- MENÚ PARA ROL COMITÉ EDITORIAL -->
+                <template v-else-if="isComiteEditorial">
+                    <div>
+                        <div class="flex items-center justify-between px-3 mb-2">
+                            <p class="text-[12px] font-extrabold uppercase tracking-wider text-slate-400">
+                                Panel Editorial
+                            </p>
+                            <span class="px-1.5 py-0.5 text-[9px] font-bold tracking-wider uppercase bg-indigo-100 text-[#35449F] rounded">
+                                Comité Editorial
+                            </span>
+                        </div>
+                        <nav class="space-y-1">
+                            <Link
+                                :href="route('dashboard')"
+                                :class="[
+                                    route().current('dashboard')
+                                        ? 'bg-[#35449F] text-white font-bold shadow-xs'
+                                        : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100/80 font-medium'
+                                ]"
+                                class="flex items-center space-x-3.5 px-4 py-2.5 rounded-xl text-[15px] font-semibold transition-all duration-200 group"
+                            >
+                                <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                                </svg>
+                                <span>Dashboard</span>
+                            </Link>
+
+                            <Link
+                                :href="route('admin.ediciones-varianza.index')"
+                                :class="[
+                                    route().current('admin.ediciones-varianza.*')
+                                        ? 'bg-[#35449F] text-white font-bold shadow-xs'
+                                        : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100/80 font-medium'
+                                ]"
+                                class="flex items-center space-x-3.5 px-4 py-2.5 rounded-xl text-[15px] font-semibold transition-all duration-200 group"
+                            >
+                                <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                </svg>
+                                <span>Revistas Varianza</span>
+                            </Link>
+
+                            <Link
+                                :href="route('admin.articulos.index')"
+                                :class="[
+                                    route().current('admin.articulos.*')
+                                        ? 'bg-[#35449F] text-white font-bold shadow-xs'
+                                        : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100/80 font-medium'
+                                ]"
+                                class="flex items-center space-x-3.5 px-4 py-2.5 rounded-xl text-[15px] font-semibold transition-all duration-200 group"
+                            >
+                                <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                </svg>
+                                <span>Artículos Científicos</span>
+                            </Link>
+
+                            <Link
+                                :href="route('admin.autores.index')"
+                                :class="[
+                                    route().current('admin.autores.*')
+                                        ? 'bg-[#35449F] text-white font-bold shadow-xs'
+                                        : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100/80 font-medium'
+                                ]"
+                                class="flex items-center space-x-3.5 px-4 py-2.5 rounded-xl text-[15px] font-semibold transition-all duration-200 group"
+                            >
+                                <svg class="size-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                </svg>
+                                <span>Autores & Investigadores</span>
+                            </Link>
+                        </nav>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-3">
+                        <p class="px-3 mb-2 text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+                            Mi Cuenta
+                        </p>
+                        <nav class="space-y-1">
                             <Link
                                 :href="route('profile.show')"
                                 :class="[
@@ -1019,8 +1151,67 @@ const toggleGroup = (group) => {
                     </span>
                 </div>
 
-                <!-- Área Derecha de Topbar: Notificaciones + Dropdown de Usuario -->
+                <!-- Área Derecha de Topbar: Videos de Apoyo + Notificaciones + Dropdown de Usuario -->
                 <div class="shrink-0 flex items-center space-x-2.5 sm:space-x-3">
+                    <!-- Dropdown: Videos de Apoyo -->
+                    <Dropdown align="right" width="72">
+                        <template #trigger>
+                            <button
+                                type="button"
+                                class="inline-flex items-center space-x-2 px-3 py-2 border border-slate-200 text-xs sm:text-[13px] font-bold rounded-xl text-slate-700 bg-white hover:text-[#35449F] hover:bg-slate-50 transition cursor-pointer"
+                                title="Videos de Apoyo para el manejo del CMS"
+                            >
+                                <svg class="size-4 text-[#F30060] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span class="hidden md:inline">Videos de Apoyo</span>
+                                <svg class="size-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                                </svg>
+                            </button>
+                        </template>
+
+                        <template #content>
+                            <div class="px-4 py-2.5 text-[11px] font-extrabold text-slate-500 uppercase tracking-wider border-b border-slate-100">
+                                Videos de Apoyo (CMS)
+                            </div>
+
+                            <a
+                                v-for="(video, idx) in supportVideos"
+                                :key="video.url"
+                                :href="video.url"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="flex items-center justify-between gap-2 px-4 py-2.5 text-[13px] font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#35449F] transition"
+                            >
+                                <span class="truncate">{{ idx + 1 }}. {{ video.title }}</span>
+                                <svg class="size-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                </svg>
+                            </a>
+
+                            <div class="border-t border-slate-100 mt-1 pt-1">
+                                <a
+                                    href="/manual-usuario.html"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="flex items-center justify-between gap-2 px-4 py-2.5 text-[13px] font-semibold text-[#35449F] hover:bg-slate-50 transition"
+                                >
+                                    <span class="truncate flex items-center gap-2">
+                                        <svg class="size-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                                        </svg>
+                                        Manual de Usuario
+                                    </span>
+                                    <svg class="size-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </template>
+                    </Dropdown>
+
                     <!-- Botón de Notificaciones con Badge -->
                     <button
                         @click="notificationsOpen = true"

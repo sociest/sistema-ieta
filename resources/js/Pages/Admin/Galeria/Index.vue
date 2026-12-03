@@ -701,8 +701,8 @@ const formatDate = (dateString) => {
             </div>
 
             <!-- Paginación -->
-            <div v-if="props.imagenes?.links && list.length > 0" class="flex justify-center pt-2">
-                <Pagination :links="props.imagenes.links" />
+            <div v-if="props.imagenes?.links && list.length > 0" class="pt-2">
+                <Pagination :meta="props.imagenes" />
             </div>
         </div>
 

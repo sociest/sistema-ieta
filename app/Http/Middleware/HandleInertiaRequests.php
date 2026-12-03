@@ -53,6 +53,7 @@ class HandleInertiaRequests extends Middleware
                     'permissions' => $user->getAllPermissions()->pluck('name'),
                     'is_admin' => $user->hasRole('administrador'),
                     'is_autor' => $user->hasRole('autor'),
+                    'is_comite_editorial' => $user->hasRole('comite-editorial'),
                     'two_factor_enabled' => ! is_null($user->two_factor_secret),
                     'two_factor_confirmed' => ! is_null($user->two_factor_confirmed_at),
                 ] : null,

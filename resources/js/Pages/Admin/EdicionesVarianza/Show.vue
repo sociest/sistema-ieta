@@ -11,6 +11,18 @@ const props = defineProps({
         type: Object,
         required: true,
     },
+    puede_gestionar: {
+        type: Boolean,
+        default: false,
+    },
+    puede_crear_articulo: {
+        type: Boolean,
+        default: false,
+    },
+    puede_editar_articulo: {
+        type: Boolean,
+        default: false,
+    },
 });
 
 const activeTab = ref('articulos'); // 'articulos' | 'presentacion' | 'ficha'
@@ -128,12 +140,12 @@ const formatDateShort = (val) => {
                         </svg>
                         Enlace Externo
                     </a>
-                    <Link :href="route('admin.articulos.create')">
+                    <Link v-if="puede_crear_articulo" :href="route('admin.articulos.create')">
                         <SecondaryButton class="cursor-pointer">
                             + Añadir Artículo
                         </SecondaryButton>
                     </Link>
-                    <Link :href="route('admin.ediciones-varianza.edit', edicion.id)">
+                    <Link v-if="puede_gestionar" :href="route('admin.ediciones-varianza.edit', edicion.id)">
                         <PrimaryButton class="cursor-pointer">
                             <svg class="size-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -297,7 +309,7 @@ const formatDateShort = (val) => {
                         </button>
                     </div>
 
-                    <Link :href="route('admin.articulos.create')">
+                    <Link v-if="puede_crear_articulo" :href="route('admin.articulos.create')">
                         <PrimaryButton class="text-xs">
                             + Subir Artículo a esta Edición
                         </PrimaryButton>
@@ -384,6 +396,7 @@ const formatDateShort = (val) => {
                                             </svg>
                                         </Link>
                                         <Link
+                                            v-if="puede_editar_articulo"
                                             :href="route('admin.articulos.edit', art.id)"
                                             class="p-1.5 text-slate-500 hover:text-[#35449F] hover:bg-slate-100 rounded-lg inline-flex items-center transition"
                                             title="Editar artículo"
@@ -422,7 +435,7 @@ const formatDateShort = (val) => {
                 </div>
                 <div v-else class="text-center py-12 text-slate-400">
                     <p class="italic text-sm">No se ha redactado una presentación editorial para esta edición.</p>
-                    <Link :href="route('admin.ediciones-varianza.edit', edicion.id)" class="text-xs text-[#35449F] hover:underline font-bold mt-2 inline-block">
+                    <Link v-if="puede_gestionar" :href="route('admin.ediciones-varianza.edit', edicion.id)" class="text-xs text-[#35449F] hover:underline font-bold mt-2 inline-block">
                         Redactar presentación ahora ↗
                     </Link>
                 </div>

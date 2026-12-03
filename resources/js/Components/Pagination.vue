@@ -39,10 +39,23 @@ const hasPagination = computed(() => {
 const cleanLabel = (label) => {
     if (!label) return '';
     return label
+        .replace(/pagination\.previous/gi, '‹ Anterior')
+        .replace(/pagination\.next/gi, 'Siguiente ›')
         .replace('&laquo;', '‹')
         .replace('&raquo;', '›')
         .replace('Previous', 'Anterior')
         .replace('Next', 'Siguiente');
+};
+
+const normalizeUrl = (rawUrl) => {
+    if (!rawUrl) return null;
+    try {
+        const base = typeof window !== 'undefined' ? window.location.origin : 'http://localhost';
+        const parsed = new URL(rawUrl, base);
+        return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+    } catch {
+        return rawUrl;
+    }
 };
 </script>
 
@@ -66,7 +79,7 @@ const cleanLabel = (label) => {
                 <!-- Enlace activo o navegable -->
                 <Link
                     v-if="link.url"
-                    :href="link.url"
+                    :href="normalizeUrl(link.url)"
                     preserve-scroll
                     preserve-state
                     class="relative inline-flex items-center px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors duration-150 border border-gray-200"

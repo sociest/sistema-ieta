@@ -83,6 +83,22 @@ Route::middleware([
                 ->name('articulos.import');
             Route::resource('articulos', ArticuloController::class);
 
+            // Consulta en solo lectura de Autores y Ediciones Varianza (Administradores y Comité Editorial)
+            Route::middleware(['role_or_permission:administrador|autores.gestionar|autores.ver'])->group(function () {
+                Route::get('autores', [AutorController::class, 'index'])->name('autores.index');
+                Route::get('autores/exportar-excel', [AutorController::class, 'export'])->name('autores.export');
+                Route::get('autores/{autore}', [AutorController::class, 'show'])
+                    ->whereNumber('autore')
+                    ->name('autores.show');
+            });
+
+            Route::middleware(['role_or_permission:administrador|ediciones.gestionar|ediciones.ver'])->group(function () {
+                Route::get('ediciones-varianza', [EdicionVarianzaController::class, 'index'])->name('ediciones-varianza.index');
+                Route::get('ediciones-varianza/{ediciones_varianza}', [EdicionVarianzaController::class, 'show'])
+                    ->whereNumber('ediciones_varianza')
+                    ->name('ediciones-varianza.show');
+            });
+
             // MÓDULOS EXCLUSIVOS PARA ADMINISTRADOR
             Route::middleware(['role:administrador'])->group(function () {
                 // Subida de imágenes para Editor nurvito
@@ -131,13 +147,11 @@ Route::middleware([
                 Route::resource('grado-academicos', GradoAcademicoController::class);
                 Route::resource('tipo-autores', TipoAutorController::class);
                 Route::resource('tipo-participaciones', TipoParticipacionController::class);
-                Route::get('autores/exportar-excel', [AutorController::class, 'export'])
-                    ->name('autores.export');
                 Route::get('autores/plantilla-excel', [AutorController::class, 'plantilla'])
                     ->name('autores.plantilla');
                 Route::post('autores/importar-excel', [AutorController::class, 'import'])
                     ->name('autores.import');
-                Route::resource('autores', AutorController::class);
+                Route::resource('autores', AutorController::class)->except(['index', 'show']);
 
                 // Módulo Etiquetas de Artículos (N:M)
                 Route::post('etiquetas-art/store-rapida', [EtiquetaArtController::class, 'storeRapida'])
@@ -154,7 +168,7 @@ Route::middleware([
                     ->name('revista-varianza.edit');
                 Route::put('/revista-varianza', [CmsRevistaVarianzaController::class, 'update'])
                     ->name('revista-varianza.update');
-                Route::resource('ediciones-varianza', EdicionVarianzaController::class);
+                Route::resource('ediciones-varianza', EdicionVarianzaController::class)->except(['index', 'show']);
 
                 // Módulo Instrucciones para Autores (Directrices Revista Varianza)
                 Route::patch('instrucciones-autores/{id}/toggle-activo', [InstruccionAutorController::class, 'toggleActivo'])

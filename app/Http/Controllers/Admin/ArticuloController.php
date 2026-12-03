@@ -38,8 +38,9 @@ class ArticuloController extends Controller
 
         $user = $request->user();
         $isAutor = $user && $user->hasRole('autor');
-        $autorId = $isAutor ? $user->autor()?->id : null;
-        $userId = $isAutor ? $user->id : null;
+        $soloArticulosPropios = $isAutor && ! $user->hasRole('administrador') && ! $user->can('articulos.ver-todos');
+        $autorId = $soloArticulosPropios ? $user->autor()?->id : null;
+        $userId = $soloArticulosPropios ? $user->id : null;
 
         $search = $request->input('search');
         $tipoId = $request->filled('tipo_id') ? (int) $request->input('tipo_id') : null;
@@ -67,6 +68,9 @@ class ArticuloController extends Controller
                 'per_page' => $perPage,
             ],
             'puede_revisar' => $user && ($user->hasRole('administrador') || $user->can('articulos.revisar')),
+            'puede_editar' => $user && ($user->hasRole('administrador') || $user->hasRole('autor') || $user->can('articulos.gestionar-todos')),
+            'puede_eliminar' => $user && ($user->hasRole('administrador') || $user->hasRole('autor') || $user->can('articulos.eliminar')),
+            'puede_importar' => $user && ($user->hasRole('administrador') || $user->can('articulos.gestionar-todos')),
             'es_autor' => $isAutor,
         ]);
     }
@@ -124,6 +128,8 @@ class ArticuloController extends Controller
             'similares' => $this->articuloService->obtenerSimilares($articuloModel, 4),
             'mas_leidos_autor' => $this->articuloService->obtenerMasLeidosMismoAutor($articuloModel, 4),
             'puede_revisar' => $user && ($user->hasRole('administrador') || $user->can('articulos.revisar')),
+            'puede_editar' => $user && Gate::forUser($user)->allows('update', $articuloModel),
+            'puede_eliminar' => $user && Gate::forUser($user)->allows('delete', $articuloModel),
             'es_autor' => $user && $user->hasRole('autor'),
         ]);
     }
@@ -223,13 +229,20 @@ class ArticuloController extends Controller
         return Excel::download(new ArticulosExport($request), 'articulos_'.date('Y-m-d').'.xlsx');
     }
 
-    public function plantilla(): BinaryFileResponse
+    public function plantilla(Request $request): BinaryFileResponse
     {
+        if (! $request->user() || (! $request->user()->hasRole('administrador') && ! $request->user()->can('articulos.gestionar-todos'))) {
+            abort(403, 'No tienes los permisos necesarios para descargar la plantilla de importación.');
+        }
+
         return Excel::download(new ArticulosPlantillaExport, 'plantilla_articulos.xlsx');
     }
 
     public function import(Request $request): RedirectResponse
     {
+        if (! $request->user() || (! $request->user()->hasRole('administrador') && ! $request->user()->can('articulos.gestionar-todos'))) {
+            abort(403, 'No tienes los permisos necesarios para importar artículos masivamente.');
+        }
         $request->validate([
             'archivo_excel' => ['required', 'file', 'mimes:xlsx,xls,csv', 'max:10240'],
         ], [

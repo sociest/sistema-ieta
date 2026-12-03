@@ -10,6 +10,7 @@ import TextInput from '@/Components/TextInput.vue';
 import InputError from '@/Components/InputError.vue';
 import Modal from '@/Components/Modal.vue';
 import ConfirmationModal from '@/Components/ConfirmationModal.vue';
+import Pagination from '@/Components/Pagination.vue';
 
 const props = defineProps({
     usuarios: {
@@ -342,23 +343,8 @@ const deleteUser = () => {
                 </div>
 
                 <!-- Pagination -->
-                <div v-if="usuarios.links && usuarios.links.length > 3" class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
-                    <div class="text-xs text-slate-500">
-                        Mostrando {{ usuarios.from }} a {{ usuarios.to }} de {{ usuarios.total }} usuarios
-                    </div>
-                    <div class="flex space-x-1">
-                        <Link
-                            v-for="(link, i) in usuarios.links"
-                            :key="i"
-                            :href="link.url || '#'"
-                            :class="[
-                                'px-3 py-1 text-xs rounded-lg transition-colors',
-                                link.active ? 'bg-blue-600 text-white font-bold' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800',
-                                !link.url ? 'opacity-40 cursor-not-allowed' : ''
-                            ]"
-                            v-html="link.label"
-                        />
-                    </div>
+                <div v-if="usuarios?.meta || usuarios?.links" class="px-6 bg-slate-50/50 dark:bg-slate-900/30">
+                    <Pagination :meta="usuarios" />
                 </div>
             </div>
         </div>

@@ -30,6 +30,14 @@ const props = defineProps({
         type: Boolean,
         default: false,
     },
+    puede_editar: {
+        type: Boolean,
+        default: false,
+    },
+    puede_eliminar: {
+        type: Boolean,
+        default: false,
+    },
     es_autor: {
         type: Boolean,
         default: false,
@@ -189,7 +197,7 @@ const getParticipationName = (autor) => {
                         </svg>
                         Enlace Externo
                     </a>
-                    <Link :href="route('admin.articulos.edit', articulo.id)">
+                    <Link v-if="puede_editar" :href="route('admin.articulos.edit', articulo.id)">
                         <PrimaryButton class="cursor-pointer">
                             <svg class="size-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -198,7 +206,7 @@ const getParticipationName = (autor) => {
                         </PrimaryButton>
                     </Link>
                     <button
-                        v-if="!es_autor || articulo.estado_revision === 'borrador'"
+                        v-if="puede_eliminar && (!es_autor || articulo.estado_revision === 'borrador')"
                         @click="confirmingDeletion = true"
                         type="button"
                         class="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition cursor-pointer"

@@ -428,8 +428,8 @@ const formatModuleName = (name) => {
                     </div>
 
                     <!-- Paginación -->
-                    <div v-if="traducciones.links && traducciones.links.length > 3" class="p-4 border-t border-slate-100">
-                        <Pagination :links="traducciones.links" />
+                    <div v-if="traducciones?.meta || traducciones?.links" class="p-4 border-t border-slate-100">
+                        <Pagination :meta="traducciones" />
                     </div>
                 </div>
             </div>

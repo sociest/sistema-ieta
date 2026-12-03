@@ -12,7 +12,11 @@ class ArticuloPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->hasRole('administrador') || $user->hasRole('autor');
+        return $user->hasRole('administrador')
+            || $user->hasRole('autor')
+            || $user->can('articulos.ver-todos')
+            || $user->can('articulos.gestionar-todos')
+            || $user->can('articulos.revisar');
     }
 
     /**
@@ -20,7 +24,7 @@ class ArticuloPolicy
      */
     public function view(User $user, Articulo $articulo): bool
     {
-        if ($user->hasRole('administrador')) {
+        if ($user->hasRole('administrador') || $user->can('articulos.ver-todos') || $user->can('articulos.gestionar-todos')) {
             return true;
         }
 
@@ -36,7 +40,7 @@ class ArticuloPolicy
      */
     public function create(User $user): bool
     {
-        return $user->hasRole('administrador') || $user->hasRole('autor');
+        return $user->hasRole('administrador') || $user->hasRole('autor') || $user->can('articulos.crear');
     }
 
     /**
@@ -44,7 +48,7 @@ class ArticuloPolicy
      */
     public function update(User $user, Articulo $articulo): bool
     {
-        if ($user->hasRole('administrador')) {
+        if ($user->hasRole('administrador') || $user->can('articulos.gestionar-todos')) {
             return true;
         }
 

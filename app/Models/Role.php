@@ -19,7 +19,7 @@ class Role extends SpatieRole
      */
     public function isProtected(): bool
     {
-        return in_array(strtolower($this->name), ['administrador', 'autor'], true);
+        return in_array(strtolower($this->name), ['administrador', 'autor', 'comite-editorial'], true);
     }
 
     /**

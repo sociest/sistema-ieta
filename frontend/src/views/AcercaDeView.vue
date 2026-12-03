@@ -155,9 +155,12 @@ function extractImagesFromEditorJs(contentData: unknown): ExtractedImage[] {
     if (b.type === 'image') {
       const rawUrl = b.data?.file?.url || b.data?.url
       if (rawUrl) {
+        const rawCaption = typeof b.data?.caption === 'string'
+          ? b.data.caption.replaceAll('&nbsp;', ' ').replaceAll('\u00a0', ' ').replace(/<[^>]*>/g, '').trim()
+          : ''
         images.push({
           url: rawUrl,
-          caption: b.data?.caption || '',
+          caption: rawCaption,
         })
       }
     }
@@ -211,21 +214,6 @@ function filterOutMediaFromEditorJs(contentData: unknown): unknown {
 const founderImages = computed(() => extractImagesFromEditorJs(content.value?.contenido))
 const institutionVideoUrl = computed(() => extractVideoFromEditorJs(content.value?.contenido))
 const remainingContent = computed(() => filterOutMediaFromEditorJs(content.value?.contenido))
-
-const raulImage = computed(() => {
-  const match = founderImages.value.find((img) => /raul|marquiegui/i.test(img.caption || ''))
-  return match?.url || founderImages.value[0]?.url
-})
-
-const zapataImage = computed(() => {
-  const match = founderImages.value.find((img) => /zapata|luis/i.test(img.caption || ''))
-  return match?.url || (founderImages.value.length > 1 ? founderImages.value[1]?.url : undefined)
-})
-
-const ramosImage = computed(() => {
-  const match = founderImages.value.find((img) => /ramos|pablo/i.test(img.caption || ''))
-  return match?.url || (founderImages.value.length > 2 ? founderImages.value[2]?.url : undefined)
-})
 
 useGsapReveal(aboutRoot, {
   selector: '.about-reveal',
@@ -322,46 +310,22 @@ onMounted(() => {
                     </div>
                   </div>
 
-                  <!-- Right: Founders Cards -->
-                  <div class="about-history-banner__founders">
-                    <div class="founder-card">
+                  <!-- Right: History EditorJS Photos & Captions -->
+                  <div v-if="founderImages.length" class="about-history-banner__founders">
+                    <div
+                      v-for="(img, index) in founderImages"
+                      :key="`${img.url}-${index}`"
+                      class="founder-card"
+                      :class="{ 'founder-card--no-caption': !img.caption }"
+                    >
                       <div class="founder-card__avatar">
                         <img
-                          v-if="raulImage"
-                          :src="mediaUrl(raulImage)"
-                          alt="Lic. Raúl Marquiegui Navarro"
-                          class="founder-photo"
-                        />
-                        <span v-else class="founder-initials">RM</span>
-                      </div>
-                      <span class="founder-card__name">Lic. Raúl Marquiegui Navarro</span>
-                      <span class="founder-card__role">Jefe de Carrera (1985)</span>
-                    </div>
-
-                    <div class="founder-card">
-                      <div class="founder-card__avatar">
-                        <img
-                          v-if="zapataImage"
-                          :src="mediaUrl(zapataImage)"
-                          alt="Lic. Luís Zapata Escobar"
-                          class="founder-photo"
-                        />
-                        <span v-else class="founder-initials">LZ</span>
-                      </div>
-                      <span class="founder-card__name">Lic. Luís Zapata Escobar</span>
-                      <span class="founder-card__role">Decano FCPN (1985)</span>
-                    </div>
-
-                    <div v-if="ramosImage" class="founder-card">
-                      <div class="founder-card__avatar">
-                        <img
-                          :src="mediaUrl(ramosImage)"
-                          alt="Lic. Pablo Ramos Sánchez"
+                          :src="mediaUrl(img.url)"
+                          :alt="img.caption || 'Imagen histórica del IETA'"
                           class="founder-photo"
                         />
                       </div>
-                      <span class="founder-card__name">Lic. Pablo Ramos Sánchez</span>
-                      <span class="founder-card__role">Rector UMSA (1985)</span>
+                      <span v-if="img.caption" class="founder-card__name">{{ img.caption }}</span>
                     </div>
                   </div>
                 </div>
@@ -843,6 +807,10 @@ onMounted(() => {
   justify-content: center;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
   margin-bottom: 0.35rem;
+}
+
+.founder-card--no-caption .founder-card__avatar {
+  margin-bottom: 0;
 }
 
 .founder-initials {

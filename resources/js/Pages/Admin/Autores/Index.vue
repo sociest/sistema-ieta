@@ -19,6 +19,10 @@ const props = defineProps({
         type: Object,
         default: () => ({ search: '', per_page: 10 }),
     },
+    puede_gestionar: {
+        type: Boolean,
+        default: false,
+    },
 });
 
 const list = computed(() => {
@@ -221,6 +225,7 @@ const exportUrl = computed(() => {
 
                     <!-- Importar Excel / Plantilla -->
                     <button
+                        v-if="puede_gestionar"
                         type="button"
                         @click="showImportModal = true"
                         class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl shadow-xs transition-colors whitespace-nowrap cursor-pointer"
@@ -234,7 +239,7 @@ const exportUrl = computed(() => {
                     </button>
 
                     <!-- Nuevo Autor -->
-                    <Link :href="route('admin.autores.create')">
+                    <Link v-if="puede_gestionar" :href="route('admin.autores.create')">
                         <PrimaryButton class="cursor-pointer gap-1.5 whitespace-nowrap">
                             <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -468,6 +473,7 @@ const exportUrl = computed(() => {
                                 Ver Perfil
                             </Link>
                             <IconButton
+                                v-if="puede_gestionar"
                                 as="Link"
                                 :href="route('admin.autores.edit', item.id)"
                                 variant="warning"
@@ -479,6 +485,7 @@ const exportUrl = computed(() => {
                                 </svg>
                             </IconButton>
                             <IconButton
+                                v-if="puede_gestionar"
                                 @click="confirmDelete(item)"
                                 variant="danger"
                                 size="sm"
@@ -603,6 +610,7 @@ const exportUrl = computed(() => {
                                         </IconButton>
 
                                         <IconButton
+                                            v-if="puede_gestionar"
                                             as="Link"
                                             :href="route('admin.autores.edit', item.id)"
                                             variant="warning"
@@ -615,6 +623,7 @@ const exportUrl = computed(() => {
                                         </IconButton>
 
                                         <IconButton
+                                            v-if="puede_gestionar"
                                             @click="confirmDelete(item)"
                                             variant="danger"
                                             size="sm"

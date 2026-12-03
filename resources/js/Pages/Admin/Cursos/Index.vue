@@ -83,13 +83,79 @@ const formatCurrency = (val) => {
     return `Bs. ${Number(val).toFixed(2)}`;
 };
 
+const normalizeDateValue = (val) => {
+    if (!val) return '';
+    const match = /^(\d{4}-\d{2}-\d{2})/.exec(String(val).trim());
+    return match ? match[1] : '';
+};
+
 const formatDate = (val) => {
     if (!val) return 'Por definir';
-    return new Date(val).toLocaleDateString('es-ES', {
+    const isoDate = normalizeDateValue(val);
+    if (isoDate) {
+        const [year, month, day] = isoDate.split('-').map(Number);
+        return new Date(year, month - 1, day).toLocaleDateString('es-ES', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+        });
+    }
+    const parsed = new Date(val);
+    if (Number.isNaN(parsed.getTime())) return String(val);
+    return parsed.toLocaleDateString('es-ES', {
         day: '2-digit',
         month: 'short',
         year: 'numeric',
     });
+};
+
+const formatDateRange = (inicio, fin) => {
+    const startNorm = normalizeDateValue(inicio);
+    const endNorm = normalizeDateValue(fin);
+    if (!startNorm && !endNorm) return 'Por definir';
+    if (startNorm && (!endNorm || startNorm === endNorm)) return formatDate(startNorm);
+    if (!startNorm) return formatDate(endNorm);
+    return `${formatDate(startNorm)} — ${formatDate(endNorm)}`;
+};
+
+const togglingId = ref(null);
+
+const toggleActivo = (item) => {
+    if (togglingId.value === item.id) return;
+    togglingId.value = item.id;
+
+    const contenido = item.ct_contenido && typeof item.ct_contenido === 'object' && Object.keys(item.ct_contenido).length > 0
+        ? item.ct_contenido
+        : { blocks: [] };
+
+    router.put(
+        route('admin.cursos.update', item.id),
+        {
+            ct_titulo: item.ct_titulo,
+            tipo_curso_id: item.tipo_curso_id,
+            modalidad_curso_id: item.modalidad_curso_id,
+            docente_id: item.docente_id || null,
+            ct_fecha_inicio: normalizeDateValue(item.ct_fecha_inicio),
+            ct_fecha_fin: normalizeDateValue(item.ct_fecha_fin) || normalizeDateValue(item.ct_fecha_inicio),
+            ct_hora_inicio: item.ct_hora_inicio || null,
+            ct_hora_fin: item.ct_hora_fin || null,
+            ct_duracion: item.ct_duracion || null,
+            ct_descripcion: item.ct_descripcion || null,
+            ct_contenido: contenido,
+            ct_email_info: item.ct_email_info || null,
+            ct_telefono_ref: item.ct_telefono_ref || null,
+            ct_slug: item.ct_slug || null,
+            ct_costo: item.ct_costo ?? 0,
+            ct_activo: !Boolean(item.ct_activo),
+        },
+        {
+            preserveScroll: true,
+            preserveState: true,
+            onFinish: () => {
+                togglingId.value = null;
+            },
+        }
+    );
 };
 
 const getDocenteName = (docente) => {
@@ -258,7 +324,7 @@ const getDocenteName = (docente) => {
                                 <td class="py-4 px-6">
                                     <div class="text-xs text-gray-600 space-y-0.5">
                                         <div>
-                                            {{ formatDate(item.ct_fecha_inicio) }}
+                                            {{ formatDateRange(item.ct_fecha_inicio, item.ct_fecha_fin) }}
                                         </div>
                                         <div class="font-bold text-[#14161C]">
                                             {{ formatCurrency(item.ct_costo) }}
@@ -268,17 +334,34 @@ const getDocenteName = (docente) => {
 
                                 <!-- Estado -->
                                 <td class="py-4 px-6 text-center">
-                                    <span
-                                        :class="[
-                                            item.ct_activo
-                                                ? 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20'
-                                                : 'bg-gray-100 text-gray-600 ring-1 ring-gray-400/20'
-                                        ]"
-                                        class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold"
+                                    <button
+                                        type="button"
+                                        role="switch"
+                                        :aria-checked="Boolean(item.ct_activo)"
+                                        :aria-label="item.ct_activo ? `Deshabilitar curso ${item.ct_titulo}` : `Habilitar curso ${item.ct_titulo}`"
+                                        :disabled="togglingId === item.id"
+                                        @click="toggleActivo(item)"
+                                        class="inline-flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                                        :title="item.ct_activo ? 'Clic para deshabilitar' : 'Clic para habilitar'"
                                     >
-                                        <span :class="item.ct_activo ? 'bg-emerald-500' : 'bg-gray-400'" class="size-1.5 rounded-full mr-1.5"></span>
-                                        {{ item.ct_activo ? 'Activo' : 'Inactivo' }}
-                                    </span>
+                                        <span
+                                            :class="[
+                                                item.ct_activo ? 'bg-emerald-500' : 'bg-gray-300',
+                                            ]"
+                                            class="relative inline-flex h-5 w-9 shrink-0 rounded-full transition-colors duration-200"
+                                        >
+                                            <span
+                                                :class="item.ct_activo ? 'translate-x-4' : 'translate-x-0.5'"
+                                                class="inline-block size-4 transform rounded-full bg-white shadow-xs transition duration-200 mt-0.5"
+                                            ></span>
+                                        </span>
+                                        <span
+                                            :class="item.ct_activo ? 'text-emerald-700' : 'text-gray-500'"
+                                            class="text-xs font-bold"
+                                        >
+                                            {{ item.ct_activo ? 'Activo' : 'Inactivo' }}
+                                        </span>
+                                    </button>
                                 </td>
 
                                 <!-- Acciones -->

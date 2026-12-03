@@ -481,7 +481,7 @@ const getPersonaNombre = (persona) => {
 
                 <!-- Paginación -->
                 <div v-if="noticias?.links && list.length > 0" class="p-4 border-t border-slate-100 bg-slate-50/50">
-                    <Pagination :links="noticias.links" />
+                    <Pagination :meta="noticias" />
                 </div>
             </div>
         </div>

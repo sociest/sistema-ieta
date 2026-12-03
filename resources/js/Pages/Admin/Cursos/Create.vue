@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onUnmounted } from 'vue';
+import { ref, watch, onUnmounted } from 'vue';
 import { Link, useForm } from '@inertiajs/vue3';
 import AppLayout from '@/Layouts/AppLayout.vue';
 import InputLabel from '@/Components/InputLabel.vue';
@@ -98,7 +98,26 @@ const getDocenteLabel = (doc) => {
     return `${doc.p_nombre} ${doc.p_apellido_paterno || ''} ${doc.p_apellido_materno || ''}`.trim();
 };
 
+const normalizeDateInput = (dateStr) => {
+    if (!dateStr) return '';
+    const match = /^(\d{4}-\d{2}-\d{2})/.exec(String(dateStr).trim());
+    return match ? match[1] : '';
+};
+
+watch(
+    () => form.ct_fecha_inicio,
+    (newStart) => {
+        const start = normalizeDateInput(newStart);
+        const end = normalizeDateInput(form.ct_fecha_fin);
+        if (start && end && end < start) {
+            form.ct_fecha_fin = start;
+        }
+    }
+);
+
 const submit = () => {
+    form.ct_fecha_inicio = normalizeDateInput(form.ct_fecha_inicio);
+    form.ct_fecha_fin = normalizeDateInput(form.ct_fecha_fin);
     syncExtrasEnContenido();
     form.post(route('admin.cursos.store'), {
         forceFormData: true,
@@ -248,13 +267,16 @@ onUnmounted(() => {
 
                         <!-- Estado Activo / Visible -->
                         <div class="flex items-center pt-6">
-                            <label class="flex items-center gap-3 cursor-pointer select-none">
+                            <label class="inline-flex items-center gap-3 cursor-pointer select-none">
                                 <input
                                     type="checkbox"
                                     v-model="form.ct_activo"
-                                    class="rounded-md border-gray-300 text-[#35449F] focus:ring-[#35449F] size-5"
+                                    class="sr-only peer"
                                 />
-                                <span class="text-sm font-bold text-[#14161C]">Publicar inmediatamente (Activo)</span>
+                                <div class="relative w-11 h-6 bg-gray-200 rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                                <span class="text-sm font-bold text-[#14161C]">
+                                    {{ form.ct_activo ? 'Curso habilitado (Activo)' : 'Curso deshabilitado (Inactivo)' }}
+                                </span>
                             </label>
                             <InputError :message="form.errors.ct_activo" class="mt-2" />
                         </div>
@@ -289,6 +311,7 @@ onUnmounted(() => {
                                 id="ct_fecha_fin"
                                 v-model="form.ct_fecha_fin"
                                 type="date"
+                                :min="form.ct_fecha_inicio || undefined"
                                 class="mt-1 block w-full"
                                 required
                             />

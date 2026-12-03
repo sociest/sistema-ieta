@@ -69,6 +69,34 @@ class Persona extends Model implements HasMedia
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    /**
+     * Sincroniza los campos descompuestos de Persona desde el nombre completo y correo de User.
+     */
+    public function syncFromUserAccount(string $fullName, ?string $email = null): void
+    {
+        $parts = preg_split('/\s+/', trim($fullName)) ?: [];
+
+        if (count($parts) === 1 && $parts[0] !== '') {
+            $this->p_nombre = $parts[0];
+            $this->p_apellido_paterno = '';
+            $this->p_apellido_materno = null;
+        } elseif (count($parts) === 2) {
+            $this->p_nombre = $parts[0];
+            $this->p_apellido_paterno = $parts[1];
+            $this->p_apellido_materno = null;
+        } elseif (count($parts) >= 3) {
+            $this->p_nombre = implode(' ', array_slice($parts, 0, -2));
+            $this->p_apellido_paterno = $parts[count($parts) - 2];
+            $this->p_apellido_materno = $parts[count($parts) - 1];
+        }
+
+        if ($email !== null) {
+            $this->p_correo = $email;
+        }
+
+        $this->save();
+    }
+
     public function autor(): HasOne
     {
         return $this->hasOne(Autor::class, 'persona_id');

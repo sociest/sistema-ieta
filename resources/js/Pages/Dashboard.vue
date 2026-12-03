@@ -277,6 +277,7 @@ const formatNum = (num) => {
 
                     <!-- Botón de Banco de Datos -->
                     <Link
+                        v-if="$page.props.auth?.user?.is_admin"
                         :href="route('admin.banco-datos.create')"
                         class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#35449F] hover:bg-[#2a3680] text-white text-xs font-bold shadow-xs transition cursor-pointer"
                     >

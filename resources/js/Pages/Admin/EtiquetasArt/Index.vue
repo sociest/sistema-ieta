@@ -6,6 +6,7 @@ import PrimaryButton from '@/Components/PrimaryButton.vue';
 import SecondaryButton from '@/Components/SecondaryButton.vue';
 import DangerButton from '@/Components/DangerButton.vue';
 import ConfirmationModal from '@/Components/ConfirmationModal.vue';
+import Pagination from '@/Components/Pagination.vue';
 
 const props = defineProps({
     etiquetas: {
@@ -235,23 +236,8 @@ const formatDate = (dateString) => {
                 </div>
 
                 <!-- Paginación -->
-                <div v-if="etiquetas.links && etiquetas.links.length > 3" class="px-6 py-4 border-t border-gray-100 flex items-center justify-between">
-                    <p class="text-xs text-gray-500 font-medium">
-                        Mostrando del {{ etiquetas.from || 0 }} al {{ etiquetas.to || 0 }} de {{ etiquetas.total }} resultados
-                    </p>
-                    <div class="flex items-center gap-1">
-                        <Link
-                            v-for="(link, i) in etiquetas.links"
-                            :key="i"
-                            :href="link.url || '#'"
-                            :class="[
-                                link.active ? 'bg-[#35449F] text-white font-bold' : 'text-gray-600 hover:bg-gray-100',
-                                !link.url ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'
-                            ]"
-                            class="px-3 py-1.5 rounded-lg text-xs transition"
-                            v-html="link.label"
-                        />
-                    </div>
+                <div v-if="etiquetas?.meta || etiquetas?.links" class="px-6 bg-gray-50/50">
+                    <Pagination :meta="etiquetas" />
                 </div>
             </div>
         </div>

@@ -20,6 +20,7 @@ class EdicionVarianzaController extends Controller
 
     public function index(Request $request): Response
     {
+        $user = $request->user();
         $search = $request->input('search');
         $anio = $request->filled('anio') ? (int) $request->input('anio') : null;
         $perPage = (int) $request->input('per_page', 10);
@@ -42,6 +43,9 @@ class EdicionVarianzaController extends Controller
                 'publicadas' => EdicionVarianza::where('ev_estado', true)->count(),
                 'borradores' => EdicionVarianza::where('ev_estado', false)->count(),
             ],
+            'puede_gestionar' => $user && ($user->hasRole('administrador') || $user->can('ediciones.gestionar')),
+            'puede_ver_perfil_revista' => $user && ($user->hasRole('administrador') || $user->can('revista.gestionar')),
+            'puede_crear_articulo' => $user && ($user->hasRole('administrador') || $user->hasRole('autor') || $user->can('articulos.crear')),
         ]);
     }
 
@@ -62,12 +66,16 @@ class EdicionVarianzaController extends Controller
             ->with('success', 'Edición de Revista Varianza registrada exitosamente.');
     }
 
-    public function show(int|EdicionVarianza $edicion): Response
+    public function show(Request $request, int|EdicionVarianza $edicion): Response
     {
         $id = $edicion instanceof EdicionVarianza ? $edicion->id : (int) $edicion;
+        $user = $request->user();
 
         return Inertia::render('Admin/EdicionesVarianza/Show', [
             'edicion' => $this->edicionService->obtenerPorId($id),
+            'puede_gestionar' => $user && ($user->hasRole('administrador') || $user->can('ediciones.gestionar')),
+            'puede_crear_articulo' => $user && ($user->hasRole('administrador') || $user->hasRole('autor') || $user->can('articulos.crear')),
+            'puede_editar_articulo' => $user && ($user->hasRole('administrador') || $user->can('articulos.gestionar-todos')),
         ]);
     }
 

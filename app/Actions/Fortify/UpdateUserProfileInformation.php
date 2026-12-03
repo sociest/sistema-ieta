@@ -62,20 +62,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
                 $persona->user_id = $user->id;
             }
 
-            $parts = preg_split('/\s+/', trim($input['name']));
-            if (count($parts) === 1) {
-                $persona->p_nombre = $parts[0];
-            } elseif (count($parts) === 2) {
-                $persona->p_nombre = $parts[0];
-                $persona->p_apellido_paterno = $parts[1];
-            } elseif (count($parts) >= 3) {
-                $persona->p_nombre = implode(' ', array_slice($parts, 0, -2));
-                $persona->p_apellido_paterno = $parts[count($parts) - 2];
-                $persona->p_apellido_materno = $parts[count($parts) - 1];
-            }
-
-            $persona->p_correo = $input['email'];
-            $persona->save();
+            $persona->syncFromUserAccount($input['name'], $input['email']);
 
             if (isset($input['photo']) && method_exists($persona, 'addMedia')) {
                 try {

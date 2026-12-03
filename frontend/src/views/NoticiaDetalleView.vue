@@ -36,6 +36,11 @@ const apiBaseUrl = import.meta.env.VITE_API_URL
 const newsId = computed(() => String(route.params.slug ?? ''))
 const title = computed(() => newsTitle(article.value ?? { id: 0 }) || 'Noticia')
 const image = computed(() => mediaUrl(article.value?.portada_url))
+const coverCaption = computed(() => {
+  const item = article.value as (NewsApiItem & { caption?: string | null; portada_caption?: string | null }) | null
+  const raw = item?.portada_caption || item?.caption || ''
+  return typeof raw === 'string' ? raw.trim() : ''
+})
 const summary = computed(() => (article.value ? newsSummary(article.value) : ''))
 const rawContent = computed(() => (article.value ? newsContent(article.value) : null))
 
@@ -165,8 +170,8 @@ watch(newsId, loadNews, { immediate: true })
         <!-- Cover Image -->
         <figure v-if="image" class="article-cover-figure article-reveal">
           <img class="article-cover" :src="image" :alt="title" />
-          <figcaption class="article-cover-caption">
-            Foto: Archivo y Divulgación IETA
+          <figcaption v-if="coverCaption" class="article-cover-caption">
+            {{ coverCaption }}
           </figcaption>
         </figure>
 

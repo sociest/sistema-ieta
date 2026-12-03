@@ -33,6 +33,18 @@ const props = defineProps({
         type: Boolean,
         default: false,
     },
+    puede_editar: {
+        type: Boolean,
+        default: false,
+    },
+    puede_eliminar: {
+        type: Boolean,
+        default: false,
+    },
+    puede_importar: {
+        type: Boolean,
+        default: false,
+    },
     es_autor: {
         type: Boolean,
         default: false,
@@ -339,6 +351,7 @@ const exportUrl = computed(() => {
 
                     <!-- Importar Excel / Plantilla -->
                     <button
+                        v-if="puede_importar"
                         type="button"
                         @click="showImportModal = true"
                         class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl shadow-xs transition-colors whitespace-nowrap cursor-pointer"
@@ -777,6 +790,7 @@ const exportUrl = computed(() => {
                                         </IconButton>
 
                                         <IconButton
+                                            v-if="puede_editar"
                                             as="Link"
                                             :href="route('admin.articulos.edit', item.id)"
                                             variant="warning"
@@ -789,7 +803,7 @@ const exportUrl = computed(() => {
                                         </IconButton>
 
                                         <IconButton
-                                            v-if="!es_autor || item.estado_revision === 'borrador'"
+                                            v-if="puede_eliminar && (!es_autor || item.estado_revision === 'borrador')"
                                             @click="confirmDelete(item)"
                                             variant="danger"
                                             size="sm"

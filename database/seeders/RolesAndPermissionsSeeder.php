@@ -36,6 +36,11 @@ class RolesAndPermissionsSeeder extends Seeder
                 'description' => 'Ver y monitorear el estado de artículos propios',
             ],
             [
+                'name' => 'articulos.ver-todos',
+                'modulo' => 'Artículos',
+                'description' => 'Ver y consultar todos los artículos científicos en modo lectura',
+            ],
+            [
                 'name' => 'articulos.revisar',
                 'modulo' => 'Artículos',
                 'description' => 'Aprobar, observar o rechazar artículos en revisión',
@@ -80,6 +85,11 @@ class RolesAndPermissionsSeeder extends Seeder
                 'description' => 'Gestionar perfil institucional de Revista Varianza y directrices',
             ],
             [
+                'name' => 'ediciones.ver',
+                'modulo' => 'Revista y Publicaciones',
+                'description' => 'Consultar el listado y detalle de ediciones de Revista Varianza en modo lectura',
+            ],
+            [
                 'name' => 'ediciones.gestionar',
                 'modulo' => 'Revista y Publicaciones',
                 'description' => 'Crear y administrar volúmenes y ediciones de la revista',
@@ -93,6 +103,11 @@ class RolesAndPermissionsSeeder extends Seeder
                 'name' => 'memorias.gestionar',
                 'modulo' => 'Revista y Publicaciones',
                 'description' => 'Gestionar memorias de investigación y congresos científicos',
+            ],
+            [
+                'name' => 'autores.ver',
+                'modulo' => 'Revista y Publicaciones',
+                'description' => 'Consultar el directorio y perfil de autores e investigadores en modo lectura',
             ],
             [
                 'name' => 'autores.gestionar',
@@ -213,6 +228,21 @@ class RolesAndPermissionsSeeder extends Seeder
             'articulos.crear',
             'articulos.editar-propios',
             'articulos.ver-propios',
+            'perfil.editar-propio',
+        ]);
+
+        $comiteEditorialRole = Role::updateOrCreate(
+            ['name' => 'comite-editorial', 'guard_name' => 'web'],
+            [
+                'description' => 'Acceso para miembros del Comité Editorial: consulta en solo lectura de Revista Varianza y autores, creación y dictamen (aprobación/rechazo) de artículos, y gestión de perfil propio.',
+            ]
+        );
+        $comiteEditorialRole->syncPermissions([
+            'articulos.crear',
+            'articulos.ver-todos',
+            'articulos.revisar',
+            'ediciones.ver',
+            'autores.ver',
             'perfil.editar-propio',
         ]);
 

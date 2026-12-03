@@ -87,7 +87,10 @@ function normalizeEditorJs(content: unknown): RenderBlock[] {
       const rawUrl = data.file.url
       const resolvedUrl = mediaUrl(rawUrl) || rawUrl
       const imageUrl = escapeHtml(resolvedUrl)
-      const caption = typeof data.caption === 'string' ? escapeHtml(data.caption) : ''
+      const rawCaption = typeof data.caption === 'string'
+        ? normalizeNbsp(data.caption).replace(/<[^>]*>/g, '').trim()
+        : ''
+      const caption = rawCaption ? escapeHtml(rawCaption) : ''
       const html = `<figure class="editor-figure editor-figure--image"><img src="${imageUrl}" alt="${caption}" loading="lazy" />${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`
       return [{ key, html }]
     }

@@ -227,6 +227,12 @@ class UserController extends Controller
             }
         }
 
+        // Sincronizar cambios de nombre y correo hacia la entidad Persona vinculada (si existe)
+        $personaVinculada = $usuario->fresh()->persona;
+        if ($personaVinculada) {
+            $personaVinculada->syncFromUserAccount($usuario->name, $usuario->email);
+        }
+
         return redirect()->route('admin.usuarios.index')
             ->with('success', "Usuario '{$usuario->name}' actualizado exitosamente.");
     }

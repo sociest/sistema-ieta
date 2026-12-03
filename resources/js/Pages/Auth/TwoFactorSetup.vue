@@ -32,6 +32,7 @@ const twoFactorConfirmed = computed(
 
 const roleName = computed(() => {
     if (user.value?.is_admin) return 'Administrador';
+    if (user.value?.is_comite_editorial) return 'Comité Editorial';
     if (user.value?.is_autor) return 'Autor / Investigador';
     const roles = user.value?.roles || [];
     return roles.length > 0 ? roles[0] : 'Usuario';

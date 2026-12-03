@@ -105,4 +105,9 @@ class User extends Authenticatable
     {
         return $this->hasRole('autor');
     }
+
+    public function isComiteEditorial(): bool
+    {
+        return $this->hasRole('comite-editorial');
+    }
 }
