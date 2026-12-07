@@ -30,7 +30,7 @@ const { data: author, loading, error, reload } = useApiResource<AuthorApiItem>(
 const name = computed(() => (author.value ? authorName(author.value) : 'Perfil de Autor'))
 const degree = computed(() => author.value?.grado_academico?.abreviatura || '')
 const titleWithDegree = computed(() => {
-  if (degree.value) return `${name.value}, ${degree.value}`
+  if (degree.value) return `${degree.value} ${name.value}`
   return name.value
 })
 

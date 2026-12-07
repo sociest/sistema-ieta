@@ -15,7 +15,7 @@ const props = defineProps<{
 }>()
 
 const displayName = computed(() => {
-  if (props.degree) return `${props.name}, ${props.degree}`
+  if (props.degree) return `${props.degree} ${props.name}`
   return props.name
 })
 </script>
